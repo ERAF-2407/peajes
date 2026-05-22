@@ -1,0 +1,825 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+        <!-- users -->
+        <record id="vta_group_create_user" model="res.groups">
+            <field name="name">Users: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">14403bd05a8457bd033b613da3ab800c1742b00e</field>
+        </record>
+
+        <record id="vta_group_read_user" model="res.groups">
+            <field name="name">Users: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">24efb7a9d792b39fa02fb2235179f37ec156f972</field>
+        </record>
+
+        <record id="vta_group_unlink_user" model="res.groups">
+            <field name="name">Users: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">a1d71d97267b8a86561acbe1efcfc2eca868dbde</field>
+        </record>
+
+        <record id="vta_group_write_user" model="res.groups">
+            <field name="name">Users: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">b94c77b0c2154bb29179a356ba6777d2af0e5010</field>
+        </record>
+
+        <!-- Channel -->
+        <record id="vta_group_create_channel" model="res.groups">
+            <field name="name">Channel: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">61abd5ec1ace7c4b5e66b87bb1f5f51c418816e0</field>
+        </record>
+
+        <record id="vta_group_read_channel" model="res.groups">
+            <field name="name">Channel: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">b3f0c67bc19f846ea12fa318efca050a34140e3d</field>
+        </record>
+
+        <record id="vta_group_unlink_channel" model="res.groups">
+            <field name="name">Channel: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1009565a5777e9f37dddde25eebcb2bd60c1ea54</field>
+        </record>
+
+        <record id="vta_group_write_channel" model="res.groups">
+            <field name="name">Channel: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">58e23e83bce7464030f7425c6c7604f446d30d2e</field>
+        </record>
+
+        <!-- Mostrar menu del modulo de punto de Venta -->
+        <record id="menu_point_of_sale_access" model="res.groups">
+            <field name="name">Point of Sale Access</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">fb0dcd2528ad86913ddd074d2e58e73861e30dad</field>
+        </record>   
+
+        <record id="menu_point_of_sale_orders" model="res.groups">
+            <field name="name">Show orders in POS</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">94b393f6c9986c6a2ff81975eb98617f168cd5bb</field>
+        </record>
+
+        <record id="menu_point_of_sale_products" model="res.groups">
+            <field name="name">Show Products in POS</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">5b5660505132fc3f42b2dbc26569c17ffbb88be3</field>
+        </record>
+
+        <record id="menu_point_of_sale_reports" model="res.groups">
+            <field name="name">Show reports in POS</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">eefb21d4e8d0875211557de297fd8f6500fa69bb</field>
+        </record>
+
+        <!-- Mostrar menu del modulo de conversaciones -->
+        <record id="menu_Discussions" model="res.groups">
+            <field name="name">Show discuss</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">5f2775b83a0c5b79bcaa5f32662a6c53f67a9ae4</field>
+        </record>   
+
+        <!-- Mostrar menu del modulo de Website -->
+        <record id="menu_website" model="res.groups">
+            <field name="name">Show website</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">737a087a9ea36408f1582137026f92beea761e63</field>
+        </record>   
+
+        <!-- Mostrar menu del modulo de Facturacion -->
+        <record id="menu_invoicing" model="res.groups">
+            <field name="name">Show invoicing</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">12d7735a8c6254b53ab6ae7820808a5cebd7ecf6</field>
+        </record>   
+
+        <!-- Cierre de Recaudacion Diaria -->
+        <record id="vta_group_closing_daily_collection" model="res.groups">
+             <field name="name">Closing of Daily Collection</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1422c9aaa34148e4ee07356dded2d620af0b1fb0</field>
+        </record>
+
+        <!-- Detector -->
+        <record id="vta_group_create_detector" model="res.groups">
+            <field name="name">Detector: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">5d9ed4cd6488366732129b0972fde7dc847a215a</field>
+        </record>
+
+        <record id="vta_group_read_detector" model="res.groups">
+            <field name="name">Detector: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">ceed8888859aabedc6dc3996736f84c5b78e5173</field>
+        </record>
+
+        <record id="vta_group_unlink_detector" model="res.groups">
+            <field name="name">Detector: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">251ef78ae8a383895d28fc3b749b90213f946518</field>
+        </record>
+
+        <record id="vta_group_write_detector" model="res.groups">
+            <field name="name">Detector: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">c7f1733741cc918ad3f9c2e230f1df0f0b6f506d</field>
+        </record>
+
+        <!-- Res Company -->
+        <record id="vta_group_create_res_company" model="res.groups">
+            <field name="name">Company: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/> 
+            <field name="token">ee992528ac42ed30b40adf9b16cd21208e5a46df</field>
+        </record>
+
+        <record id="vta_group_read_res_company" model="res.groups">
+            <field name="name">Company: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">ad24bc50b50478ba1f9642a7acfae9f27ed47620</field>
+        </record>
+
+        <record id="vta_group_unlink_res_company" model="res.groups">
+            <field name="name">Company: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">15206dc879083fbe1e8eb4fc57b7d46a5cf5d8cc</field>
+        </record>
+
+        <record id="vta_group_write_res_company" model="res.groups">
+            <field name="name">Company: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">84336f6671327c0b9ae7bc0f6ec7af4cf809ebe7</field>
+        </record>
+
+        <!-- Vehicle -->
+        <record id="vta_group_create_vehicle" model="res.groups">
+            <field name="name">Vehicle: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">ea74d9b80231d950b0d4bbe2df092a9fd7ba6aee</field>
+        </record>
+
+        <record id="vta_group_read_vehicle" model="res.groups">
+            <field name="name">Vehicle: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">08192e56735f436f0105616a980eb155a1dcd9b1</field>
+        </record>
+
+        <record id="vta_group_unlink_vehicle" model="res.groups">
+            <field name="name">Vehicle: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">c4f6b22acd821280ab71d0685cc86eb63b9b13e1</field>
+        </record>
+
+        <record id="vta_group_write_vehicle" model="res.groups">
+            <field name="name">Vehicle: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1dcc01bdaa307233cdd01f7facd1e86d59513522</field>
+        </record>
+
+        <!-- Vehicle Brand -->
+        <record id="vta_group_create_vehicle_brand" model="res.groups">
+            <field name="name">Vehicle Brand: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">f147a3b8f3ab2da3d727f0d9eff01df2981326d7</field>
+        </record>
+
+        <record id="vta_group_read_vehicle_brand" model="res.groups">
+            <field name="name">Vehicle Brand: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">0ab850fd8fcbf7e2f10af9fdcc499ed54b711ac3</field>
+        </record>
+
+        <record id="vta_group_unlink_vehicle_brand" model="res.groups">
+            <field name="name">Vehicle Brand: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">e5713699454360d5d999a21735d302981fee979e</field>
+        </record>
+
+        <record id="vta_group_write_vehicle_brand" model="res.groups">
+            <field name="name">Vehicle Brand: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">de6a83625daf2e104fc54f185fe886d1a53d7db5</field>
+        </record>
+
+        <!-- Vehicle type -->
+        <record id="vta_group_create_vehicle_type" model="res.groups">
+            <field name="name">Vehicle Type: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1c9763bd965a842061f89a0f40e216f434401148</field>
+        </record>
+
+        <record id="vta_group_read_vehicle_type" model="res.groups">
+            <field name="name">Vehicle Type: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">db1ce787bbba0bd4c6e743d6132e6125685bb6ba</field>
+        </record>
+
+        <record id="vta_group_unlink_vehicle_type" model="res.groups">
+            <field name="name">Vehicle Type: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">11589f75a50969c1e327ef6fb29682dfec59ebb5</field>
+        </record>
+
+        <record id="vta_group_write_vehicle_type" model="res.groups">
+            <field name="name">Vehicle Type: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">35dc7b6c26953779923e1dec7da8225f392c56d5</field>
+        </record>
+
+        <!-- Vehicle category -->
+        <record id="vta_group_create_vehicle_category" model="res.groups">
+            <field name="name">Vehicle Category: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">8de160c95cab4765fdc5d01cc24134598a43c8ca</field>
+        </record>
+
+        <record id="vta_group_read_vehicle_category" model="res.groups">
+            <field name="name">Vehicle Category: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1d83b3ff8f4be933eb5b864e8fbf8655293099a4</field>
+        </record>
+
+        <record id="vta_group_unlink_vehicle_category" model="res.groups">
+            <field name="name">Vehicle Category: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">db7bd8b0e5aad3e14bb31efc11921516696aadd0</field>
+        </record>
+
+        <record id="vta_group_write_vehicle_category" model="res.groups">
+            <field name="name">Vehicle Category: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">0803a03907a203664588d6488aff0dc16ea62bb6</field>
+        </record>   
+
+        <!-- Vehicle detected -->
+        <record id="vta_group_read_detected_vehicle" model="res.groups">
+            <field name="name">Detected Vehicle: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">25a7db127dcdd242107488b20cc2d26d07cdf131</field>
+        </record>
+        
+        <record id="vta_group_create_detected_vehicle" model="res.groups">
+            <field name="name">Detected Vehicle: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">05d63ef467042487318683737eb9db07054759eb</field>
+        </record>
+
+        <record id="vta_group_write_detected_vehicle" model="res.groups">
+            <field name="name">Detected Vehicle: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">f669c85475c03f05883eb9cce3157d5795ccbe8c</field>
+        </record>
+
+        <record id="vta_group_unlink_detected_vehicle" model="res.groups">
+            <field name="name">Detected Vehicle: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">a5a8802242d75b72470e4eb54a571c9faa4657e6</field>
+        </record>
+
+        <!-- Vehicle detected await -->
+        <record id="vta_group_read_detected_vehicle_await" model="res.groups">
+            <field name="name">Detected Vehicle Await: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">6e20dd06d5de2c112c805b4afc409bc8abe60656</field>
+        </record>
+        
+        <record id="vta_group_create_detected_vehicle_await" model="res.groups">
+            <field name="name">Detected Vehicle Await: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">d1d7597bff5f3969d1545a81aa6df2c00f5f6898</field>
+        </record>
+
+        <record id="vta_group_write_detected_vehicle_await" model="res.groups">
+            <field name="name">Detected Vehicle Await: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">8ea43bab823eb39aa7d3e7aa8d357f2da0e4ebb6</field>
+        </record>
+
+        <record id="vta_group_unlink_detected_vehicle_await" model="res.groups">
+            <field name="name">Detected Vehicle Await: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function" />
+            <field name="token">571946b3d2c1387a9e17664a971bf5008eea0656</field>
+        </record>
+
+        <!-- Teams -->
+        <record id="vta_group_create_team" model="res.groups">
+            <field name="name">Team: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">4c22b0986f0d4736f288f9b13790a05b8564b887</field>
+        </record>
+
+        <record id="vta_group_read_team" model="res.groups">
+            <field name="name">Team: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">4f0221547ddad00e6a42ae474c822460b66979da</field>
+        </record>
+
+        <record id="vta_group_unlink_team" model="res.groups">
+            <field name="name">Team: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">7af5fc8b7d012d92a95ff5b22ef7cc16ab815769</field>
+        </record>
+
+        <record id="vta_group_write_team" model="res.groups">
+            <field name="name">Team: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">037a16c5f8153b0e725a014b614ff60842cb562c</field>
+        </record>
+
+        <!-- Turns -->
+        <record id="vta_group_create_team_turn" model="res.groups">
+            <field name="name">Team Turn: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">f849285e36e0fb3b7a410ac29822a32edbb22090</field>
+        </record>
+
+        <record id="vta_group_read_team_turn" model="res.groups">
+            <field name="name">Team Turn: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">c757a2b6812b06afe055a4fc65655583d3d14e37</field>
+        </record>
+
+        <record id="vta_group_unlink_team_turn" model="res.groups">
+            <field name="name">Team Turn: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">1e5b1d754490210c454cd967db903c9287814667</field>
+        </record>
+
+        <record id="vta_group_write_team_turn" model="res.groups">
+            <field name="name">Team Turn: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">b55bc75eed9cf60a40cdaf736018a37e865393fd</field>
+        </record>
+
+        <!-- Wallets Recharge Method -->
+        <record id="vta_group_create_wallet_recharge_method" model="res.groups">
+            <field name="name">Wallet Recharge Method: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">8c83ff5d3720a27f009977d9f61fff10f83a0750</field>
+        </record>
+
+        <record id="vta_group_read_wallet_recharge_method" model="res.groups">
+            <field name="name">Wallet Recharge Method: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">f839e53b62bd3ff63b6bfcb14c121aa96029a010</field>
+        </record>
+
+        <record id="vta_group_unlink_wallet_recharge_method" model="res.groups">
+            <field name="name">Wallet Recharge Method: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">8220ca42e0f71063d6a05b1dafd2e0e6a00a853c</field>
+        </record>
+
+        <record id="vta_group_write_wallet_recharge_method" model="res.groups">
+            <field name="name">Wallet Recharge Method: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">bea74b86acf7e19ea3d2a9339268d218d7bbd6b8</field>
+        </record>
+
+        <!-- Wallets Recharges -->
+        <record id="vta_group_create_wallet_recharge" model="res.groups">
+            <field name="name">Wallet Recharge: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">afd3bcebf1877111be537bc628adb871a1d6813c</field>
+        </record>
+
+        <record id="vta_group_read_wallet_recharge" model="res.groups">
+            <field name="name">Wallet Recharge: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">b0c370b8236f9f2763d21fa1d0627c196f8ffc61</field>
+        </record>
+
+        <record id="vta_group_unlink_wallet_recharge" model="res.groups">
+            <field name="name">Wallet Recharge: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">28b27ba8ab78fa23f1e1dd830c608a4f99fbd38a</field>
+        </record>
+
+        <record id="vta_group_write_wallet_recharge" model="res.groups">
+            <field name="name">Wallet Recharge: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">0a81260014d25d318f97ae69082dac901a2a5d0d</field>
+        </record>
+
+        <!-- Wallet Attachment --> 
+        <record id="vta_group_create_wallet_attachment" model="res.groups">
+            <field name="name">Wallet Attachment: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">a36159e5236054db8989660fc43f395baff51437</field>
+        </record>
+
+        <record id="vta_group_read_wallet_attachment" model="res.groups">
+            <field name="name">Wallet Attachment: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">bc703e10fce9b7cf338543cff3d420207595d1b0</field>
+        </record>
+
+        <record id="vta_group_unlink_wallet_attachment" model="res.groups">
+            <field name="name">Wallet Attachment: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">ff7fb63af2b493d6610b543f9615788adc3b3831</field>
+        </record>
+
+        <record id="vta_group_write_wallet_attachment" model="res.groups">
+            <field name="name">Wallet Attachment: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">5754ddee21d82efdddb0428b8cf51c748ff32c5f</field>
+        </record>
+
+        <!-- Wallets -->
+        <record id="vta_group_create_wallet" model="res.groups">
+            <field name="name">Wallet: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">229ed1a257401ab25901182129c0dd758e2b106b</field>
+        </record>
+
+        <record id="vta_group_read_wallet" model="res.groups">
+            <field name="name">Wallet: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">86cf6ea50a47e3999de6b4723b3e8de16c7091f1</field>
+        </record>
+
+        <record id="vta_group_unlink_wallet" model="res.groups">
+            <field name="name">Wallet: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">d564aa33854d633b114490f0ead15147e2c087b2</field>
+        </record>
+
+        <record id="vta_group_write_wallet" model="res.groups">
+            <field name="name">Wallet: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">70f3bdaaf10f549772f2f08272540667b81fe462</field>
+        </record>
+
+        <record id="vta_group_create_wallet_movement" model="res.groups">
+            <field name="name">Wallet Movement: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">e5c412b2f69189a1dfd751c3a645a728b1cb571a</field>
+        </record>
+
+        <record id="vta_group_read_wallet_movement" model="res.groups">
+            <field name="name">Wallet Movement: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">323faa2dc43b6094c29c22279a65762151c2c358</field>
+        </record>
+
+        <record id="vta_group_unlink_wallet_movement" model="res.groups">
+            <field name="name">Wallet Movement: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">50e07d709c39c028f9949f8dc6c40eb620950226</field>
+        </record>
+
+        <record id="vta_group_write_wallet_movement" model="res.groups">
+            <field name="name">Wallet Movement: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">ff4ffc8a2d39ba1decab9a4b1e334edaf66d45e1</field>
+        </record>
+
+        <!-- other -->
+        <record id="vta_group_see_account_menu" model="res.groups">
+            <field name="name">See account menu</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">d658dfd404911f3658f1fdccb10335d2b995bcc9</field>
+        </record>
+        
+        <!-- Follow-Up -->
+        <record id="vta_group_create_payment_follow" model="res.groups">
+            <field name="name">Payment Follow Up: Create</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">5e47466e35f68280d5db7c692ebf6f406ccb27a4</field>
+        </record>
+
+        <record id="vta_group_read_payment_follow" model="res.groups">
+            <field name="name">Payment Follow Up: Read</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">8bb14e2751d027ea28d5650c3809f3f6f130ac10</field>
+        </record>
+
+        <record id="vta_group_unlink_payment_follow" model="res.groups">
+            <field name="name">Payment Follow Up: Unlink</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">2acca3aa647bffb64ce16416e315d46507888c3b</field>
+        </record>
+
+        <record id="vta_group_write_payment_follow" model="res.groups">
+            <field name="name">Payment Follow Up: Write</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">c943aecb451c8930d9f706e699360996d4d2b5ba</field>
+        </record>
+
+        <record id="show_barcodes" model="res.groups">
+            <field name="name">Show Barcodes</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">fbf06e14c0dd1051451238a2c6fb6f5c44971f86</field>
+        </record>
+
+        <record id="show_all_data" model="res.groups">
+            <field name="name">Show All Data</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">905097369cccc658c3c17bab2e31a5533a21e272</field>
+        </record>
+
+        <record id="show_validate_advances" model="res.groups">
+            <field name="name">Validate advances</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">2318585b6dceae749b85915921806a02777c8a8e</field>
+        </record>
+
+        <record id="show_validate_exoneration" model="res.groups">
+            <field name="name">Validate Exoneration</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">f896eb51295a9991d71ddbe5424c0f357308eb3d</field>
+        </record>
+
+        <record id="show_recharge_button" model="res.groups">
+            <field name="name">Mostrar boton de recarga</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">17a43002f161e2373bb9a78e4fd755f1c4ca08e5</field>
+        </record>
+
+    </data>
+
+    <data>
+        <!-- Users implieds -->
+        <record id="vta_group_show_users" model="res.groups">
+            <field name="name">Show users</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_user')),                          
+            ]"/>
+            <field name="token">9601d9b89ba5cc870c592354327e102455111255</field>
+        </record>
+
+        <record id="vta_group_profile_edit" model="res.groups">
+            <field name="name">My profile manage</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_user')),                 
+                (4, ref('vehicle_toll_admin.vta_group_write_user')),                     
+            ]"/>
+            <field name="token">7e4d9b17104fd59afd6a1466800c96a375c8da9f</field>
+        </record>
+
+        <record id="vta_group_change_self_password" model="res.groups">
+            <field name="name">Change password</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_user')),                 
+                (4, ref('vehicle_toll_admin.vta_group_write_user')),                          
+            ]"/>
+            <field name="token">19a2b1949c931c15b4dfbe7b8d4c0c3cdd5223a1</field>
+        </record>
+
+        <record id="vta_group_change_others_password" model="res.groups">
+            <field name="name">Change password of others users</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_show_users')),                 
+                (4, ref('vehicle_toll_admin.vta_group_change_self_password')),                          
+            ]"/>
+            <field name="token">98c20198336b01eb8e129b89df907d54e3606698</field>
+        </record>
+
+        <!-- Channels implieds -->        
+        <record id="group_open_close_channel" model="res.groups">
+            <field name="name">Channel: Open/Close</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="token">1e1fdd2d171a68d04e149e28d67d738dd9b39d90</field>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),
+            ]"/>
+        </record>
+
+        <record id="vta_group_show_channel" model="res.groups">
+            <field name="name">Show channels</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),                          
+            ]"/>
+            <field name="token">f6086a72bd533bf39ab3a77d12f97cca8bb26f4b</field>
+        </record>
+
+        <record id="vta_group_channel_management" model="res.groups">
+            <field name="name">Channel Management</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_create_channel')),             
+                (4, ref('vehicle_toll_admin.vta_group_write_channel')),     
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),       
+                (4, ref('vehicle_toll_admin.vta_group_show_channel')),              
+            ]"/>
+            <field name="token">9d345652020caeff4e38289f74b25f18edb4dc2a</field>
+        </record>
+
+        <!-- Point of sales implieds -->
+        <record id="vta_group_point_of_Sale" model="res.groups">
+            <field name="name">Sign Point of Sale</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="token">712e3237f557c1647bf31dff221ffd98c05ff193</field>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_access')),                 
+            ]"/>
+        </record>
+
+        <!-- Detector implieds -->
+        <record id="vta_group_show_detector" model="res.groups">
+            <field name="name">Show detectors</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_detector')),                          
+            ]"/>
+            <field name="token">fac76c22ef7a9129727f6621abae282b7d5f0892</field>
+        </record>
+
+        <record id="vta_group_detector_management" model="res.groups">
+            <field name="name">Detector Management</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[
+                (4, ref('vehicle_toll_admin.vta_group_read_detector')),
+                (4, ref('vehicle_toll_admin.vta_group_write_detector')),
+                (4, ref('vehicle_toll_admin.vta_group_create_detector')),
+                (4, ref('vehicle_toll_admin.vta_group_unlink_detector')),                         
+                (4, ref('vehicle_toll_admin.vta_group_show_detector')),
+            ]"/>
+            <field name="token">8a8ddfbc439069c7884661f561e7338b289a57eb</field>
+        </record>
+
+        <!-- Vehicle implieds -->
+        <record id="vta_group_show_vehicle" model="res.groups">
+            <field name="name">Show vehicles</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle')),                          
+            ]"/>
+            <field name="token">372ad4b0c7bde2b3e1bb113c8f8c94d1cc77da45</field>
+        </record>
+
+        <!-- Vehicle brand implieds -->
+        <record id="vta_group_show_vehicle_brand" model="res.groups">
+            <field name="name">Show vehicle brands</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle_brand')),                          
+            ]"/>
+            <field name="token">6a91db450e01c47530e7253d1f78ab4090024371</field>
+        </record>
+
+        <!-- Vehicle type implieds -->
+        <record id="vta_group_show_vehicle_type" model="res.groups">
+            <field name="name">Show vehicle types</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle_type')),                          
+            ]"/>
+            <field name="token">bd4e9d013399d4426afd3e34f9dee75ec895df75</field>
+        </record>
+
+        <!-- Vehicle categories implieds -->
+        <record id="vta_group_show_vehicle_category" model="res.groups">
+            <field name="name">Show vehicle categories</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle_category')),                          
+            ]"/>
+            <field name="token">12939958ebbbb14f64a980072200a81797377ecf</field>
+        </record>
+
+        <!-- Vehicle detected implieds -->
+        <record id="vta_group_show_detected_vehicle" model="res.groups">
+            <field name="name">Show detected vehicles</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access" />
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_detected_vehicle')),                          
+            ]"/>
+            <field name="token">bf67c560ba1eb74db1cc3ce3e83f0fa832c33e34</field>
+        </record>
+        
+        <!-- Detected vehicle await implieds -->
+        <record id="vta_group_show_detected_vehicle_await" model="res.groups">
+            <field name="name">Show detected vehicle await</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access" />
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_detected_vehicle_await')),                          
+            ]"/>
+            <field name="token">33f21b93194b9c3d02323e9b0bc42373e3c57d95</field>
+        </record>
+
+        <!-- Teams implieds -->
+        <record id="vta_group_show_teams" model="res.groups">
+            <field name="name">Show teams</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_team')),                          
+            ]"/>
+            <field name="token">6dc55fa5583f090941eb76cad202dc5e35734c68</field>
+        </record>
+
+        <!-- Team turn implieds -->
+        <record id="vta_group_show_team_turns" model="res.groups">
+            <field name="name">Show team turns</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_team_turn')),                          
+            ]"/>
+            <field name="token">fc402c68f59f144476410593dd77b929e913f7b2</field>
+        </record>
+
+        <!-- Rechar methods implieds -->
+        <record id="vta_group_show_wallet_recharge_method" model="res.groups">
+            <field name="name">Show recharge methods</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge_method')),                          
+            ]"/>
+            <field name="token">d278540625a69c93e8b52edd1283d0379f3aeb41</field>
+        </record>
+
+        <!-- Recharge implieds -->
+        <record id="vta_group_show_wallet_recharges" model="res.groups">
+            <field name="name">Show recharges</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge')),                          
+            ]"/>
+            <field name="token">75642a9b2d83b96338be63b1bc7fd39d8210e8ed</field>
+        </record>
+
+        <!-- Wallets implieds -->
+        <record id="vta_group_show_wallets" model="res.groups">
+            <field name="name">Show wallets</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet')),                          
+            ]"/>
+            <field name="token">178bb7de2fa393a2b67a8481efc62b5578e2d6a5</field>
+        </record>
+
+        <record id="vta_group_show_wallets_movements" model="res.groups">
+            <field name="name">Show wallet movements</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_show_wallet_recharges')),                 
+                (4, ref('vehicle_toll_admin.vta_group_show_wallets')),                          
+            ]"/>
+            <field name="token">68c06f6d21b6e79a3ed4107a5a5dc03e4d8c8494</field>
+        </record>
+
+        <record id="vta_group_management_wallet" model="res.groups">
+            <field name="name">Management of wallets</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_create_wallet')),                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet')),                 
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet')),                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge_method')),                 
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle')),                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge')),                 
+                (4, ref('vehicle_toll_admin.vta_group_create_wallet_recharge')),                 
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_attachment')),                 
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet_attachment')),                 
+                (4, ref('vehicle_toll_admin.vta_group_create_wallet_attachment')),                 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_wallet_attachment')),
+            ]"/>
+            <field name="token">3533e35e509e5c352ac933e83e52f13afd2972a5</field>
+        </record>
+
+        <!-- Other implieds -->
+        <record id="vta_group_reports_download" model="res.groups">
+            <field name="name">Download of reports</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="token">7ff453cd510eb08673c01292362ceb16f3229756</field>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_team_turn')),
+            ]"/>
+        </record>
+
+        <record id="vta_group_download_report_channel" model="res.groups">
+            <field name="name">Download channel report</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function_complex"/>
+            <field name="token">53266b41dda2d5894a27cac5966fe0afe7ac9ba8</field>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),
+            ]"/>
+        </record>
+
+        <!-- Payment follow-up implieds -->
+        <record id="vta_group_show_payment_follow" model="res.groups">
+            <field name="name">Show Payment Follow Up</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_menu_access"/>
+            <field name="implied_ids" eval="[                 
+                (4, ref('vehicle_toll_admin.vta_group_read_payment_follow')),                       
+            ]"/>
+            <field name="token">a1abcfd77fb319cd938cca4a83b8c18e052b2331</field>
+        </record>
+
+        <record id="vta_group_show_sales_button" model="res.groups">
+            <field name="name">Mostrar boton de ventas</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_function"/>
+            <field name="token">b9fcfd111ec8d4da572cfd8ab8a16678bda8cbb7</field>
+        </record>
+    </data>
+
+</odoo>

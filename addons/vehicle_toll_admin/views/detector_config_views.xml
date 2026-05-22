@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_detector_config_form_view">
+            <field name="name">vta.detector.config.form.view</field>
+            <field name="model">vta.detector.config</field>
+            <field name="arch" type="xml">
+                <form create="1" edit="1" delete="1">
+                    <header>
+                        <!-- header buttons or states-->    
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="g"/>
+                            <field name="yi"/>
+                            <field name="xi"/>
+                            <field name="xf"/>
+                            <field name="yf"/>
+                        </group>
+                        <group>
+                            <field name="lateral"/>
+                            <field name="umbral"/>
+                            <field name="brecha"/>
+                            <field name="precision"/>
+                        </group>
+                        <group>
+                            <field name="XI"/>
+                            <field name="YI"/>
+                            <field name="XF"/>
+                            <field name="YF"/>
+                            <field name="objetos"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_detector_config_tree_view">
+            <field name="name">vta.detector.config.tree.view</field>
+            <field name="model">vta.detector.config</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" delete="0">
+                    <field name="g"/>
+                    <field name="yi"/>
+                    <field name="xi"/>
+                    <field name="xf"/>
+                    <field name="yf"/>
+                    <field name="lateral"/>
+                    <field name="umbral"/>
+                    <field name="brecha"/>
+                    <field name="precision"/>
+                    <field name="XI"/>
+                    <field name="YI"/>
+                    <field name="XF"/>
+                    <field name="YF"/>
+                    <field name="objetos"/>
+                    <field name="detector_id"/>
+                    <field name="company_id" groups="base.group_multi_company" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View search definition -->
+        <record model="ir.ui.view" id="vta_detector_config_search_view">
+            <field name="name">vta.detector.config.search.view</field>
+            <field name="model">vta.detector.config</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="company_id" />
+                    <filter name="group_object" string="Objects" context="{'group_by': 'objetos'}" />
+                </search>
+            </field>
+        </record>
+        
+        <record id="vta_detector_config_action_window" model="ir.actions.act_window">
+            <field name="name">Config</field>
+            <field name="res_model">vta.detector.config</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="vehicle_toll_admin.vta_detector_config_search_view" />
+        </record>
+    </data>
+</odoo>

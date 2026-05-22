@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_team_turn_tree_view">
+            <field name="name">vta.team.turn.tree.view</field>
+            <field name="model">vta.team.turn</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" delete="0">
+                    <field name="display_name" />
+                    <field name="name" />
+                    <field name="check_in" widget="float_time" />
+                    <field name="check_out" widget="float_time" />
+                    <field name="create_uid" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View form definition -->
+        <record model="ir.ui.view" id="vta_team_turn_form_view">
+            <field name="name">vta.team.turn.form.view</field>
+            <field name="model">vta.team.turn</field>
+            <field name="arch" type="xml">
+                <form editable="bottom" delete="0">
+                    <sheet>
+                        <div class="pl-4">
+                            <h2><field name="display_name" nolabel="1" /></h2>
+                        </div>
+                        <group>
+                            <field name="name" />
+                            <field name="check_in" widget="float_time" />
+                            <field name="check_out" widget="float_time" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="vta_team_turn_action" model="ir.actions.act_window">
+            <field name="name">Turns</field>
+            <field name="res_model">vta.team.turn</field>
+            <field name="view_mode">tree</field>
+        </record>
+    </data>
+</odoo>

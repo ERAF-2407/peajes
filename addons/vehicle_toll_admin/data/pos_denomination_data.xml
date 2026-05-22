@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<odoo noupdate="1">
+    <!-- Categorizacion de los Productos -->
+    <record model="pos.denomination" id="vta_pos_denomination_1">
+        <field name="name" eval="5.00"/>
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_2">
+        <field name="name" eval="10.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_3">
+        <field name="name" eval="20.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_4">
+        <field name="name" eval="50.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_5">
+        <field name="name" eval="100.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_6">
+        <field name="name" eval="200.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+    <record model="pos.denomination" id="vta_pos_denomination_7">
+        <field name="name" eval="500.00" />
+        <field name="in_circulation" eval="True" />
+    </record>
+</odoo>

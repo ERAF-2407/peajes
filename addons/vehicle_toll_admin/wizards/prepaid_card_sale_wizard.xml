@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_card_sale_transaction_wizard_form" model="ir.ui.view">
+        <field name="name">vta.card.sale.transaction.wizard.form</field>
+        <field name="model">vta.card.sale.transaction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Registrar Venta con Tarjeta">
+                <field name="status" invisible="1"/>   
+                <field name="id" invisible="1" />
+                <field name="show_cards" invisible="1"/>
+                <field name="available_card_ids" invisible="1" />
+
+                <group attrs="{'invisible': [('status', '=', 'ok')]}">
+                    <group>
+                        <field name="wallet_id" options="{'no_open': False, 'no_create': False}" string="Cliente" context="{'form_view_ref': 'vehicle_toll_admin.vta_wallet_prepaid_form_sale_view' }" />
+                        <field name="wallet_amount" />
+                        <field name="date"/>
+                        <field name="total_consumption" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="transaction_type"/>
+                        <field name="reference" attrs="{'invisible': [('transaction_type', 'in', ('deduction', 'cash'))], 'required': [('transaction_type', 'in', ('movil', 'transfer', 'pdv'))]}" />
+                        <field name="pricelist_id"/>
+                    </group>                    
+                    
+                    <field name="card_ids" string="Tarjetas" domain="[('id', 'in', available_card_ids)]">
+                        <!-- <form>
+                            <sheet>
+                                <group> -->
+                                <tree>
+                                    <!-- <field name="wallet_prepaid_id" options="{'no_create': True}" readonly="1"/> -->
+                                    <field name="card"/>
+                                    <field name="barcode"/>
+                                </tree>
+                                <!-- </group>
+                            </sheet>
+                        </form> -->
+                        <form>
+                            <sheet>
+                                <group>
+                                    <!-- <tree editable="bottom" > -->
+                                        <field name="card" />
+                                        <field name="barcode"/>
+                                    <!-- </tree> -->
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </group>
+
+                <!-- <div attrs="{'invisible': [('id', '=', False)]}"> -->
+                <div attrs="{'invisible': [('status', '!=', 'ok')]}">
+                    <div class="">
+                        !Se ha registrado la venta exitosamente!.
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_create_sales" type="object" string="Crear Ventas" class="btn-primary"
+                            attrs="{'invisible': ['|', '|', ('show_cards', '=', False), ('status', '=', 'ok')]}"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="vta_wallet_prepaid_form_sale_view" model="ir.ui.view">
+        <field name="name">vta.wallet.prepaid.form.sale</field>
+        <field name="model">vta.wallet.prepaid</field>
+        <field name="priority">20</field> 
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Informacion del Cliente">
+                            <field name="name"/>
+                            <field name="client"/>
+                            <field name="identification"/>
+                        </group>
+                        <group string="Informacion de Billetera">
+                            <field name="pivot_balance"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_vta_prepaid_card_sale_transaction_wizard" model="ir.actions.act_window">
+        <field name="name">Registrar Venta de Tarjeta Prepagada</field>
+        <field name="res_model">vta.card.sale.transaction.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- inactivar menu employees principal -->
+        <record id="hr.menu_hr_root" model="ir.ui.menu">
+            <field name="groups_id" eval="[
+                (4, 0, ref('vehicle_toll_admin.vta_group_see_account_menu')),
+            ]"/>
+        </record>
+    </data>
+</odoo>

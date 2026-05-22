@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>    
+        <record id="change_user_pin_wizard_form" model="ir.ui.view">
+            <field name="name">change_user_pin_wizard_form</field>
+            <field name="model">vta.change.user.pin.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Users">
+                    <sheet>
+                        <field name="user_ids" string="Users">
+                            <tree create="0" edit="0" delete="0" editable="bottom">
+                                <field name="user_login" />
+                                <field name="pin" password="1" />
+                            </tree>
+                        </field>
+                         <footer>
+                            <button string="Cancel" class="btn-default" special="cancel"/>
+                            <button string="Change Pin" class="btn-primary" name="change_pin" type="object" />
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="change_pin_wizard_action" model="ir.actions.act_window">
+            <field name="name">Change Pin User</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">vta.change.user.pin.wizard</field>
+            <field name="binding_model_id" ref="model_res_users" />
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="groups_id" eval="[
+                (4, ref('base.group_erp_manager')),
+                (4, ref('vehicle_toll_admin.vta_group_change_others_password')),
+                (4, ref('vehicle_toll_admin.vta_group_change_self_password')),
+            ]" />
+        </record> 
+    </data>
+</odoo>

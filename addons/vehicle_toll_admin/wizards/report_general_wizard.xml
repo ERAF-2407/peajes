@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_report_general_wizards" model="ir.ui.view">
+            <field name="name">vta.report.general.wizard.form</field>
+            <field name="model">vta.report.general.wizard</field>
+            <field name="inherit_id" ref="vehicle_toll_admin.vta_base_report_wizard" />
+            <field name="arch" type="xml">
+                <xpath expr="//label[@for='by_date']" position="replace" />
+                <xpath expr="//field[@name='by_date']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_vta_report_general_wizard_act_windows" model="ir.actions.act_window">
+            <field name="name">Reporte General</field>
+            <field name="res_model">vta.report.general.wizard</field>
+            <field name="view_id" ref="vta_report_general_wizards" />
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record> 
+
+    </data>
+</odoo>

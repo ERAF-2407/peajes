@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record model="ir.ui.view" id="base_custom_menu_kanban">
+        <field name="name">base.custom.menu.kanban</field>
+        <field name="model">base.custom.menu</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" duplicate="0" unlink="0">                
+                <field name="card_class" />
+                <field name="background_type" />
+                <field name="background_icon" />
+                <field name="groups" />
+                <field name="visible" />
+                <field name="action_ids" />
+                
+                <templates>
+                    <!-- Primary kanban box -->
+                    <t t-name="kanban-box">
+                        <div t-attf-class="card oe_kanban_global_click custom_kanban #{record.card_class.raw_value}" attrs="{'invisible': [('visible', '=', False)]}">
+                            <div t-if="record.background_icon" class="img-background">
+                                <i t-attf-class="fa fa-#{record.background_icon.raw_value}"></i>
+                            </div>
+                            <h3><field name="name" /></h3>
+                            <div class="oe_kanban_details">
+                                <t t-foreach="record.action_ids.raw_value" t-as="action">
+                                    <t t-raw="action.parsed" />
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="base_custom_menu_action">
+        <field name="name">Base Custom</field>
+        <field name="res_model">base.custom.menu</field>
+        <field name="view_mode">kanban</field>
+    </record>
+</odoo>

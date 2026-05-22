@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="assets_frontend" inherit_id="website.assets_frontend">
+            <!-- css -->
+            <xpath expr="link[last()]" position="after">
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/toast/toastr.min.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/preloader.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/datatable.min.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/styles.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/datatable.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/profile.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/wallet.css" />
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/modal_recharge.css" />
+
+            </xpath>
+
+            <!-- js -->
+
+
+            <xpath expr="script[last()]" position="after">
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/depends/jquery.mask.min.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/toast/toastr.min.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/datatable.min.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/utils.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/baseView.js"></script>
+                <!-- <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/websiteMenu.js"></script> -->
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/profile.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/vehicle.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/wallet.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/validationView.js"></script>
+
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/prepaidCards.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/prepaidConsult.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/data_recharge_modal.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/wallet_chinchin.js"></script>
+
+            </xpath>
+        </template>
+
+        <!-- Point of sale scripts -->
+        <template id="toll_pos_assets" inherit_id="point_of_sale.assets">
+            <xpath expr="//link[last()]" position="after">
+                <link rel="stylesheet" href="/vehicle_toll_admin/static/src/css/pos.css" />
+            </xpath>
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/point_of_sale/screens.js"></script>
+            </xpath>
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/point_of_sale/models.js"></script>
+            </xpath>
+        </template>
+
+        <!-- Assets assets_backend -->
+        <template id="assets_backend" name="mail assets" inherit_id="web.assets_backend">
+            <xpath expr="//link[@href='/web/static/src/scss/fields_extra.scss']" position="after">
+                <link rel="stylesheet" type="text/scss" href="/vehicle_toll_admin/static/src/scss/fields_extra.scss"/>
+            </xpath>
+            <xpath expr="//link[@href='/web/static/src/scss/form_view_extra.scss']" position="after">
+                <link rel="stylesheet" type="text/scss" href="/vehicle_toll_admin/static/src/scss/form_view_extra.scss"/>
+            </xpath>
+
+            <xpath expr="link[last()]" position="after">
+                <link rel="stylesheet" type="text/scss" href="/vehicle_toll_admin/static/src/css/nocturn_mode.css"/>
+            </xpath>
+
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/point_of_sale/gui.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/crash_manager.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/kanban/kanban_controller.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/systray_messaging_menu.js"></script>
+                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/tree/web_tree_dynamic_colored_field.js"/>
+                <!-- <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/form_confirm_notify.js"></script> -->
+            </xpath>
+        </template>
+
+        <template id="_assets_primary_variables" inherit_id="web._assets_primary_variables">
+            <xpath expr="//link[1]" position="after">
+                <link rel="stylesheet" type="text/scss" href="/vehicle_toll_admin/static/src/scss/primary_variables.scss"/>
+            </xpath>
+        </template>
+
+        <!-- <template id="assets_common" inherit_id="web.assets_common">
+            <xpath expr="//link[@href='/web/static/src/scss/fonts.scss']" position="after">
+                <link rel="stylesheet" type="text/scss" href="/vehicle_toll_admin/static/src/scss/fonts.scss"/>
+            </xpath>
+        </template> -->
+    </data>
+</odoo>

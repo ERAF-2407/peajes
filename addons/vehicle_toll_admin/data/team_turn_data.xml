@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="vta_team_turn_1st_turn" model="vta.team.turn">
+            <field name="name">Primer Turno</field>
+            <field name="check_in">6.00</field>
+            <field name="check_out">14.00</field>
+            <field name="company_id" search="[('id', '=', 1)]" />
+        </record>
+        <record id="vta_team_turn_2nd_turn" model="vta.team.turn">
+            <field name="name">Segundo Turno</field>
+            <field name="check_in">14.00</field>
+            <field name="check_out">22.00</field>
+            <field name="company_id" search="[('id', '=', 1)]" />
+        </record>
+        <record id="vta_team_turn_3rd_turn" model="vta.team.turn">
+            <field name="name">Tercer Turno</field>
+            <field name="check_in">22.00</field>
+            <field name="check_out">6.00</field>
+            <field name="company_id" search="[('id', '=', 1)]" />
+        </record>
+        <record id="vta_team_turn_alternate" model="vta.team.turn">
+            <field name="name">Suplente</field>
+            <field name="check_in">0.00</field>
+            <field name="check_out">0.00</field>
+            <field name="company_id" search="[('id', '=', 1)]" />
+        </record>
+    </data>
+</odoo>

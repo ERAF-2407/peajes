@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+    <record id="pos_denomination_load_mixing_view_tree" model="ir.ui.view">
+        <field name="name">pos.denomination.view.tree</field>
+        <field name="model">pos.denomination</field>
+        <field name="arch" type="xml">
+            <tree string="Denominations" editable='bottom'>
+                <field name="name" />
+                <field name="display_name" readonly="True"/>
+                <field name="in_circulation" />
+                <field name="currency_id" readonly="True"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="pos_denomination_actionn" model="ir.actions.act_window">
+            <field name="name">Denominations</field>
+            <field name="res_model">pos.denomination</field>
+            <field name="view_mode">tree</field>
+    </record>
+    
+    </data>
+</odoo>

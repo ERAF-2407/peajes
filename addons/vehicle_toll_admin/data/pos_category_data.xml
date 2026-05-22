@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<odoo> 
+    <record model="pos.category" id="vta_pos_category_vehicle">
+        <field name="name">Categoría Cobro Peaje (CCP)</field>
+    </record>    
+</odoo>

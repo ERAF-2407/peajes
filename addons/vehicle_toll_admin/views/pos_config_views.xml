@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="pos_config_view_form_inherit" model="ir.ui.view">
+            <field name="name">pos.config.form.view</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+            <field name="priority" eval="100" />
+            <field name="arch" type="xml">
+                <!-- Es un bar restaurante?, remover opcion -->
+                <xpath expr="//div[hasclass('o_settings_container')][2]" position="attributes">
+                    <attribute name="attrs">{'invisible': [('channel_id', '=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('o_settings_container')][2]/div[1]" position="replace" />
+                <!-- Width completo para la lista de usuarios -->
+                <xpath expr="//div[hasclass('o_settings_container')][2]/div[1]" position="attributes"> 
+                    <attribute name="class">col-12 col-lg-12 o_setting_box</attribute>
+                </xpath>
+                <xpath expr="//field[@name='module_pos_hr']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>               
+
+                <!-- Ajustes para el modulo de peaje -->
+                <xpath expr="//div[hasclass('o_settings_container')][2]" position="before">
+                    <h2 name="vehicle_toll" attrs="{'invisible': [('channel_id', '=', False)]}">Turn and Users</h2>
+                </xpath>
+
+                <xpath expr="//div[@id='login_with_employees']/span" position="before">
+                    <field name="readonly_channel" invisible="1" />
+                    <div>
+                        <div class="row">
+                            <span class="o_form_label col-2">Channel direction</span>
+                            <field name="channel_id" options="{'no_open': True, 'no_create': True}" invisible="1" />
+                            <field name="channel_address" attrs="{'readonly': [('readonly_channel', '=', True)], 'required': [('channel_id', '!=', False)]}" />
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <span class="o_form_label col-2">Turn</span>                            
+                            <field name="turn_id" options="{'no_open': 1}" attrs="{'required': [('channel_id', '!=', False)]}"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row text-muted">
+                            <span class="o_form_label col-2">Next Turn</span>                            
+                            <field name="next_turn_id" options="{'no_open': 1}"/>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <span class="o_form_label col-2" invisible="1">Team</span>                            
+                            <field name="team_id" options="{'no_create': True}" invisible="1"/>
+                        </div>
+                    </div>
+                    <div attrs="{'invisible': [('user_id', '=', False)]}">
+                        <div class="row">
+                            <span class="o_form_label col-2">User</span>
+                            <field name="user_id" options="{'no_open': True, 'no_create': True}"/>
+                        </div>
+                    </div>
+                    <br/>
+                </xpath>
+                
+                <!-- Opciones de interfaz del POS para el admininistrador unicamente -->
+                <xpath expr="//h2[@name='order']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                <xpath expr="//h2[@name='order']/following-sibling::div[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <!-- Opciones de conexion de dispositivos para el admininistrador unicamente -->
+                <xpath expr="//div[@id='posbox_reference']/preceding-sibling::h2[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                <xpath expr="//div[@id='posbox_reference']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <!-- Anexar campo de ip de escucha para la autodeteccion -->
+                <xpath expr="//div[@id='posbox_reference']" position="inside">
+                    <div id="detection_ip_listen" class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="autopayment" />
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Device Arpia</span>
+                            <div class="text-muted">
+                                Indicates the IP address with which the records sent from arpia will be identified
+                            </div>
+                            <div class="content-group mt16 row" attrs="{'invisible': [('autopayment', '=', False)]}">
+                                <label for="ip_listen" string="IP address" class="col-lg-3 o_light_label"/>
+                                <field name="ip_listen" placeholder="0.0.0.0" attrs="{'required': [('autopayment', '=', True)]}" />
+                            </div>
+                            <div class="text-muted">
+                                Start detection automatically when opening the terminal
+                            </div>
+                            <div class="content-group mt16 row" attrs="{'invisible': [('autopayment', '=', False)]}">
+                                <label for="autopayment_autostart" string="Start automatically" class="col-lg-3 o_light_label"/>
+                                <field name="autopayment_autostart" />
+                            </div>
+                            <div class="text-muted">
+                                Set devices availables
+                            </div>
+                            <div class="content-group mt16" attrs="{'invisible': [('autopayment', '=', False)]}">
+                                <field name="detector_ids" readonly="0" colspan="6" nolabel="1" style="width:100%;">
+                                    <tree>
+                                        <field name="type_device" />
+                                        <field name="display_mac" />
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>  
+                
+                <xpath expr="//div[hasclass('o_settings_container')]/div[5]" position="after">
+                    <div id="show_credentials_exonerate_view" class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="show_credentials_exonerate" />
+                        </div>
+
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label"> Show credentials to exonerate</span>
+                            <div class="text-muted">
+                                Indicar las credenciales del usuario Administrador o Tesorero para autorizar la exoneracion de un vehiculo
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+
+                <!-- Opciones de impuestos para el admininistrador unicamente -->
+                <xpath expr="//div[@id='posbox_reference']/following-sibling::h2[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>                
+                <xpath expr="//div[@id='posbox_reference']/following-sibling::div[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <!-- Opciones de precios para el admininistrador unicamente -->
+                <xpath expr="//div[@id='pricing']/preceding-sibling::h2[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                <xpath expr="//div[@id='pricing']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                
+                <!-- Opciones de pagos para el admininistrador unicamente -->
+                <xpath expr="//div[@id='payment_methods_new']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <xpath expr="//div[@id='payment_methods_new']/following-sibling::div[2]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <xpath expr="//div[@id='iface_tipproduct']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <!-- Opciones de factura y recibos para el admininistrador unicamente -->
+                <xpath expr="//div[@id='receipt']/div[2]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <xpath expr="//div[@id='iface_invoicing']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                
+                <!-- Opciones de inventario para el admininistrador unicamente -->
+                <xpath expr="//div[@id='inventory_location']/preceding-sibling::h2[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                <xpath expr="//div[@id='inventory_location']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+
+                <!-- Opciones de contabilidad para el admininistrador unicamente -->
+                <xpath expr="//div[@id='accounting_section']/preceding-sibling::h2[1]" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+                <xpath expr="//div[@id='accounting_section']" position="attributes">
+                    <attribute name="groups">base.group_system</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_pos_config_tree_inherit" model="ir.ui.view">
+            <field name="name">pos.config.tree.view</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_config_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='picking_type_id']" position="replace">
+                    <field name="turn_id" string="Turno Actual" />
+                    <field name="employee_ids" widget="many2many_tags" string="Usuarios actuales" />
+                    <field name="write_uid" />
+                    <field name="write_date" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="pos_hr_config_form_view_inherit" model="ir.ui.view">
+            <field name="name">pos.config.form.view</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="pos_hr.pos_config_form_view_inherit"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='employee_ids']" position="attributes">
+                    <attribute name="options">{'no_open': 1, 'no_create_edit': 1}</attribute>
+                    <attribute name="attrs">{'required': [('channel_id', '!=', False)]}</attribute>
+                    <!-- <attribute name="domain">[('id', '=', 0)]</attribute> -->
+                </xpath>
+            </field>
+        </record>
+
+        <record id="pos_config_view_kanban_inherit" model="ir.ui.view">
+            <field name="name">pos.config.kanban.view</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//kanban//t[@t-name='kanban-box']/div" position="inside">
+                    <div class="alert alert-warning alert-channel-warning" role="alert">
+                        <strong>Asegúrese que la configuración del canal sea la misma que el canal físico donde opera.</strong> 
+                    </div>
+                </xpath>
+                <xpath expr="//kanban//t[@t-name='kanban-box']//div[hasclass('o_kanban_card_header_title')]/div[hasclass('o_primary')]" position="replace">
+                    <div class="o_primary">
+                        <span style="font-size: 40px; color: #222;">
+                            <t t-esc="record.name.value"/>
+                        </span>
+                    </div>
+                </xpath>
+                <!-- Iniciar Sesion de Punto de Venta -->
+                <xpath expr="//button[@name='open_existing_session_cb'][1]" position="attributes">
+                    <attribute name="groups">vehicle_toll_admin.vta_group_point_of_Sale</attribute>
+                </xpath>
+                <xpath expr="//button[@name='open_existing_session_cb'][2]" position="attributes">
+                    <attribute name="groups">vehicle_toll_admin.vta_group_collector</attribute>
+                </xpath>
+                <!-- Cerrar el Punto de Venta -->
+                <xpath expr="//button[@name='open_session_cb']" position="attributes">
+                    <attribute name="groups">vehicle_toll_admin.vta_group_point_of_Sale</attribute>
+                </xpath>
+                <!-- Renaudar Punto de Venta -->
+                <xpath expr="//button[@name='open_ui']" position="attributes">
+                    <attribute name="groups">vehicle_toll_admin.vta_group_point_of_Sale</attribute>
+                </xpath>
+
+                <xpath expr="//div[hasclass('o_kanban_manage_button_section')]" position="attributes">
+                    <attribute name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_manager_2,vehicle_toll_admin.menu_point_of_sale_orders,vehicle_toll_admin.menu_point_of_sale_reports</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('o_kanban_card_manage_pane')]/div[1]/div[1]" position="attributes">
+                    <attribute name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('o_kanban_card_manage_pane')]/div[1]/div[2]" position="attributes">
+                    <attribute name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_reports</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('o_kanban_card_manage_settings')]" position="attributes">
+                    <attribute name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_manager_2</attribute>
+                </xpath>
+                
+                <xpath expr="//img[contains(@class, 'oe_kanban_avatar')]" position="replace"/> 
+                <xpath expr="//div[@class='col-6 o_kanban_primary_right']/div[1]" position="replace"/>
+                <xpath expr="//div[@class='col-6 o_kanban_primary_left']" position="inside">
+                    <div t-if="record.last_session_closing_date.value" class="row">
+                        <div class="col-6">
+                            <span>
+                                <strong>Última Fecha de Cierre:</strong>
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <span>
+                                <t t-esc="record.last_session_closing_date.value"/>
+                            </span>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="point_of_sale.action_pos_config_kanban" model="ir.actions.act_window">
+            <field name="view_mode">kanban,form</field>
+        </record>
+
+        <record id="point_of_sale.action_pos_config_kanban" model="ir.actions.act_window">
+            <field name="context">{'filter_employees': 1, 'filter_employees_over': ['vehicle_toll_admin.vta_group_collector']}</field>
+        </record>
+
+    </data>
+</odoo>

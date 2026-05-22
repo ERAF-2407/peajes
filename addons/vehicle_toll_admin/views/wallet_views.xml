@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_wallet_form_view">
+            <field name="name">vta.wallet.form.view</field>
+            <field name="model">vta.wallet</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="1">
+                    <header>
+                        <!-- header buttons or states-->    
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_movements"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-pencil-square-o"
+                                attrs="{'invisible': [('movement_count', '=', 0)]}">
+                                <field name="movement_count" widget="statinfo" string="Movements"/>
+                            </button>
+                        </div>
+
+                        <group>
+                            <field name="user_id" />
+                        </group>
+                        <group string="Amount Info">
+                            <group>
+                                <field name="balance" />
+                                <field name="deferred_balance" />
+                                <field name="total_balance" />
+                            </group>
+                            <group>
+                                <field name="symbol" string="Currency" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Vehicles Associateds" name="vehicle_associated">
+                                <field name="vehicle_ids">
+                                    <tree edit="0" create="0" delete="0">
+                                        <field name="plate" />
+                                        <field name="model" />
+                                        <field name="brand_id" />
+                                        <field name="product_id" />
+                                        <field name="vehicle_use" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_wallet_tree_view">
+            <field name="name">vta.wallet.tree.view</field>
+            <field name="model">vta.wallet</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" delete="1">
+                    <field name="user_id" />
+                    <field name="balance" />
+                    <field name="deferred_balance" />
+                    <field name="total_balance" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View search -->
+        <record id="vta_wallet_view_search" model="ir.ui.view">
+            <field name="name">vta.wallet.view.search</field>
+            <field name="model">vta.wallet</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="user_id" />
+                    <field name="balance" />
+                    <field name="deferred_balance" />
+                    <filter name="user_id" string="Usuario" context="{'group_by': 'user_id'}" />
+                    <filter name="balance" string="Balance" context="{'group_by': 'balance'}" />
+                    <filter name="deferred_balance" string="Diferido" context="{'group_by': 'deferred_balance'}" />
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_wallet_act_window" model="ir.actions.act_window">
+            <field name="name">Wallet</field>
+            <field name="res_model">vta.wallet</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

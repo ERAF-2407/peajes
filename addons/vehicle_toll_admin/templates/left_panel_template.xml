@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--TEMPLATE WALLET-->
+    <template id="left_panel_template">
+        <t t-call="website.layout">
+            <div class="oe_structure oe_empty my-website pl-3 pt-3" t-att-id="div_page_id" name="base_my_website_div">
+                <div class="row">
+                    <div class="col-2 offset-1">
+                        <t t-foreach="buttons" t-as="button">
+                            <button id="btn-block" class="btn btn-default btn-block t-call alter-active" t-att-data-call="button['data_call']" t-att-data-url="button['data_url']">
+                                <i t-att-class="button['icon']"></i> <span><t t-esc="button['title']" /></span>
+                            </button>
+                        </t>
+                        <hr/>
+                    </div>
+                    <div id="callable_template" class="col-8">
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

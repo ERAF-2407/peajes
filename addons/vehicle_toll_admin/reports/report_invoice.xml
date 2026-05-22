@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Herencia a reporte del ticket -->
+        <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+            <xpath expr="//div[hasclass('page')]/p[1]" position="replace" />
+            <xpath expr="//address[1]" position="replace">
+                <address> <span t-esc="o.partner_id.name" /> <span t-esc="o.partner_id.last_name" /> </address>
+                <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}' />
+            </xpath>
+        </template>
+    </data>
+</odoo>

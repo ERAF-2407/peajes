@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="report_global_wizard" model="ir.ui.view">
+            <field name="name">report_global_wizard</field>
+            <field name="model">vta.report.global.wizard</field>
+            <field name="inherit_id" ref="vehicle_toll_admin.vta_base_report_wizard" />
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="attributes">
+                    <attribute name="create">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="report_global_action" model="ir.actions.act_window">
+            <field name="name">Reporte Global por Peajes</field>
+            <field name="res_model">vta.report.global.wizard</field>
+            <field name="view_id" ref="report_global_wizard" />
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    
+    </data>
+</odoo>

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="DebugWidget" t-inherit="point_of_sale.DebugWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[1]" position="replace">
+            <div class="debug-widget oe_hidden" style="display:none; z-index:-1;"></div>
+        </xpath>
+    </t>
+
+    <t t-name="Chrome" t-inherit="point_of_sale.Chrome" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('pos-content')]" position="attributes">
+            <attribute name="style">background: linear-gradient(40deg, #cbd3d7, #fff);</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-content')]" position="after">
+            <div class="frame_advance_print">
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Product screen -->
+    <t t-name="ProductScreenWidget" t-inherit="point_of_sale.ProductScreenWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('leftpane')]" position="attributes">
+            <attribute name="style">background: transparent;border-right: solid 3px #466ebb;</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('rightpane')]/table/tr[1]/td[1]" position="attributes">
+            <attribute name="style">display:none;</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('rightpane')]/table/tr[2]" position="after">
+            <tr class="content-row">
+                <td class="content-cell">                    
+                    <div class="content-container">
+                        <div class="autodetection-title">
+                            <button type="button" class="button-detection" id="detection_frame_clear">
+                                <i class="fa fa-trash"></i> Clear log
+                            </button>
+                            <button type="button" class="button-detection bg-success" id="detection_frame_play">
+                                <i class="fa fa-play"></i> Play
+                            </button>
+                            <button type="button" class="button-detection bg-danger" id="detection_frame_stop">
+                                <i class="fa fa-stop"></i> Stop
+                            </button>
+                            <button type="button" class="button-detection" id="detection_frame_min" style="display:none;">
+                                <i class="fa fa-window-minimize"></i> 
+                            </button>
+                            <button type="button" class="button-detection" id="detection_frame_max" style="display:none;">
+                                <i class="fa fa-expand"></i> 
+                            </button>
+                        </div>
+                        <div class="autodetection-frame">
+                            <div class="autodetection-frame-top"></div>                   
+                            <div class="autodetection-frame-body"></div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </xpath>
+    </t>
+
+    <t t-name="Product" t-inherit="point_of_sale.Product" t-inherit-mode="extension" owl="1">
+        <xpath expr="//article" position="replace">
+            <article class='product' t-att-data-product-id="product.id" tabindex="0" t-attf-aria-labelledby="article_product_#{product.id}">
+                <div t-att-style="'background-image: url(' + image_url +  ');'" class="product-img-background">
+                </div>
+                <div class="product-price">
+                    <span class="price-tag">
+                        <t t-esc="widget.format_currency(product.get_display_price(pricelist, 1),'Product Price')"/>
+                    </span>
+                </div>
+                <div class="product-name" t-attf-id="article_product_#{product.id}">
+                    <t t-esc="product.display_name"/>
+                </div>
+            </article>
+        </xpath>
+    </t>
+
+    <t t-name="OrderWidget" t-inherit="point_of_sale.OrderWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('order-empty')]/h1" position="replace" />
+        <xpath expr="//div[hasclass('order')]" position="after">
+            <div style="font-size:2vw; text-transform: uppercase; position:absolute; bottom: 0; left: 0; right: 0;" id="pos_config_name_canel">
+                <h1><t t-esc="widget.pos.config.name"/></h1>
+                <div style="background-color: red; display:none;" id="shift_alert_channel">
+                    <h3 style="color: white">Horario Fuera de Turno</h3>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="OrderSelectorWidget" t-inherit="point_of_sale.OrderSelectorWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//span[hasclass('touch-scrollable')]" position="replace">
+            <span class="orders touch-scrollable"></span>
+        </xpath>
+
+        <xpath expr="//span[hasclass('neworder-button')]" position="replace" />
+        <xpath expr="//span[hasclass('deleteorder-button')]" position="replace" />
+    </t>
+
+    <t t-name="NumpadWidget" t-inherit="point_of_sale.NumpadWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('numpad')]" position="replace">
+            <div class="numpad" style="padding-top: 30px; margin-bottom: 36px;">
+                <!-- Botones superiores (sin cambios) -->
+                <button class="button btn-advance" style="width: 50%; height:80px;">
+                    <div class="pay-circle" style="width: 100%; font-size:28px;">
+                        <i class='fa fa-money' role="img" aria-label="Advance" title="Advance"/>                        
+                    </div>
+                    <span class="advance-text" style="font-size: 18px;">Realize Advance</span>
+                </button>
+
+                <button class="input-button numpad-backspace bg-primary-action" style="width: 50%; height:80px;">
+                    <img style="pointer-events: none;" src="/point_of_sale/static/src/img/backspace.png" width="40" height="40" alt="Backspace"/>
+                </button>
+
+                <button class="input-button barrier-action" id="open_bar" style="width: 50%; height: 81px; background-color: #086a35;color: white; margin-top: 2px; position: relative;"> 
+                    <img style="pointer-events: none;" src="/vehicle_toll_admin/static/src/img/barrier_open.png" width="60" height="50" alt="Open"/> 
+                    <span class="barrier-key" style="position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.15); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; border: 1px solid rgba(255,255,255,0.2);">
+                        <i class="fa fa-keyboard-o" style="font-size: 14px;"/>
+                    </span>
+                </button>                
+                
+                <button class="input-button barrier-action" id="close_bar" style="width: 50%; height: 81px; background-color: #a83131;color: white; margin-top: 2px; position: relative;">
+                    <img style="pointer-events: none;" src="/vehicle_toll_admin/static/src/img/barrier_close.png" width="60" height="50" alt="Close"/>
+                    <span class="barrier-key" style="position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.15); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; border: 1px solid rgba(255,255,255,0.2);">
+                        <i class="fa fa-window-minimize" style="font-size: 14px;"/>
+                    </span>
+                </button>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('numpad')]" position="before">
+        <div class="control-buttons">
+            <div class='control-button js_reprint_advance' style="margin-top: 5px">
+                <i class="fa fa-retweet"></i> Reimprimir Avance
+            </div>
+        </div>
+        <div class="control-buttons">
+            <div class='control-button js_consult_card' style="margin-top: 5px">
+                <i class="fa fa-credit-card"></i> Consultar Tarjeta
+            </div>
+        </div>
+
+        </xpath>
+
+    </t>
+
+    <t t-name='ActionpadWidget' t-inherit="point_of_sale.ActionpadWidget" t-inherit-mode="extension" owl="1">
+        <!-- <xpath expr="//div[hasclass('actionpad')]/button[1]" position="replace" />
+        <xpath expr="//button[hasclass('pay')]" position="replace" /> -->
+        <xpath expr="//div[hasclass('actionpad')]" position="replace" />
+    </t>
+
+    <t t-name="PopupWidget" t-inherit="point_of_sale.PopupWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//p[@class='body']" position="inside">
+            <t t-if="widget.options.body_down">
+                <br />
+                <t t-if="widget.options.icon">
+                    <div class="pay-circle">
+                        <i t-att-class="'fa fa-' + widget.options.icon" role="img" aria-label="Pay" title="Pay" style="font:normal normal normal 90px/1 FontAwesome;"/>  
+                    </div>
+                    <br />
+                </t>
+                <t t-esc=" widget.options.body_down || ''" />
+                <p id="log" style="font-size:13px; max-height: 50px; overflow-y:scroll; font-weight:normal; color:#208c2c; margin: 8px 0 0 0;"></p>
+            </t>  
+        </xpath>
+    </t>
+
+    <t t-name="ConfirmPopupWidget" t-inherit="point_of_sale.ConfirmPopupWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('popup-confirm')]/main" position="replace">
+            <t t-if="widget.options.credentials">
+                <main>
+                    <div class="container advance" id="send_treasurer_data"> 
+                        <form class="form-inline">
+                            <div class="form-group mb-2">
+                                <label for="login_treasurer" class="sr-only">Login</label>
+                                <input type="password" class="form-control-plaintext" id="login_treasurer" placeholder="Username"/>
+                            </div>
+                            <br/>
+                            <div class="form-group mx-sm-3 mb-2">
+                                <label for="password_treasurer" class="sr-only">Password</label>
+                                <input type="password" class="form-control" id="password_treasurer" placeholder="Password"/>
+                            </div>
+                            <span class="text-muted" style="font-size: 12px;">Set your credentials or Scan your user access card</span>
+                        </form>
+                    </div>
+                </main>
+            </t>                  
+            <t t-if="widget.options.barcode">
+                <main>
+                    <div class="container barcode" id="send_prepaid_data"> 
+                        <form class="form-inline">
+                            <div class="form-group mb-2">
+                                <label for="barcode" class="sr-only">Barcode</label>
+                                <input type="password" class="form-control-plaintext" id="barcode" placeholder="Code"/>
+                            </div>
+                            <span class="text-muted" style="font-size: 12px;">Set or Scan the prepaid card</span>
+                        </form>
+                    </div>
+                </main>
+            </t>
+            <t t-else="">
+                <main class="body">
+                    <t t-esc="widget.options.body || '' "/>
+                </main>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="PopupWidget" t-inherit="point_of_sale.PopupWidget" t-inherit-mode="extension" owl="1">
+        <!-- <div role="dialog" class="modal-dialog">
+            <div class="popup popup-alert">
+                <p class="title"><t t-esc=" widget.options.title || 'Alert' " /></p>
+                <p class="body"><t t-esc=" widget.options.body || '' "/></p>
+                <div class="footer">
+                    <div class="button cancel">
+                        Ok
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <xpath expr="//div[hasclass('popup')]" position="replace">
+            <div class="popup popup-alert">
+                <t t-if="widget.options.show_command">
+                    <p class="body command-info"><t t-esc="widget.options.body" /></p>
+                </t>
+                <t t-else="">
+                    <p class="title"><t t-esc=" widget.options.title || 'Alert' " /></p>
+                    <p class="body">
+                        <t t-esc=" widget.options.body || '' "/>
+                        <t t-if="widget.options.fields">
+                            <table class="table" border="0" width="100%">
+                                <thead>
+                                    <tr><th colspan="2"><h1><t t-esc="widget.options.fields.client"/></h1></th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align:right; padding: 5px 10px;">Identificación:</td>
+                                        <td style="text-align:left; padding: 5px 10px;"><t t-esc="widget.options.fields.identification"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:right; padding: 5px 10px;">Nro. de Tarjeta:</td>
+                                        <td style="text-align:left; padding: 5px 10px;"><t t-esc="widget.options.fields.number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:right; padding: 5px 10px;">Saldo:</td>
+                                        <td style="text-align:left; padding: 5px 10px;">
+                                            <span t-attf-style="color: #{widget.options.fields.amount > 0 ? 'green' : 'red'}"><t t-esc="widget.options.fields.amount.toFixed(2)"/> Bs</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </p>
+                    <div class="footer">
+                        <div class="button cancel">
+                            Ok
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Payment screen -->
+    <t t-name='PaymentScreenWidget' t-inherit="point_of_sale.PaymentScreenWidget" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div/div[3]/div[@class='payment-buttons']/div[@class='button js_set_customer']" position="replace" />
+        <xpath expr="//div/div[3]/div[@class='payment-buttons']/div[@class='button js_email']" position="replace" />
+
+        <!-- <xpath expr="//div[@class='payment-screen screen']/div[@class='screen-content']/div[@class='top-content']/span[2]" position="attributes">
+            <attribute name="style">display:none</attribute>
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@class='payment-screen screen']/div[@class='screen-content']/div[@class='top-content']/span[1]" position="after">
+            <span class='button toll_validate' style="margin-left: 388px;">
+                    Validate
+                <i class='fa fa-angle-double-right'></i>
+            </span>
+        </xpath> -->
+    </t>
+
+    <t t-name="PaymentScreen-Paymentmethods" t-inherit="point_of_sale.PaymentScreen-Paymentmethods" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('paymentmethods')]" position="replace">
+            <div class='paymentmethods'>
+                <t t-foreach="widget.pos.payment_methods" t-as="payment_method">
+                    <div t-attf-class='button paymentmethod #{ payment_method.method_type == "exonerate" ? "bg-payment-exonerated" : ""}' t-att-data-id="payment_method.id">
+                        <t t-esc="payment_method.name" />
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="PaymentScreen-Numpad" t-inherit="point_of_sale.PaymentScreen-Numpad" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('numpad')]" position="replace">
+            <div class="numpad">
+                <button class="input-button number-char" data-action='1'>1</button>
+                <button class="input-button number-char" data-action='2'>2</button>
+                <button class="input-button number-char" data-action='3'>3</button>
+                <br />
+                <button class="input-button number-char" data-action='4'>4</button>
+                <button class="input-button number-char" data-action='5'>5</button>
+                <button class="input-button number-char" data-action='6'>6</button>
+                <br />
+                <button class="input-button number-char" data-action='7'>7</button>
+                <button class="input-button number-char" data-action='8'>8</button>
+                <button class="input-button number-char" data-action='9'>9</button>
+                <br />
+                <button class="input-button number-char" t-att-data-action='widget.decimal_point'><t t-esc='widget.decimal_point'/></button>
+                <button class="input-button number-char" data-action='0'>0</button>
+                <button class="input-button numpad-backspace" data-action='BACKSPACE' >
+                    <img src="/point_of_sale/static/src/img/backspace.png" width="24" height="21" alt="Backspace"/>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="AdvanceScreenWidget">
+        <div class='receipt-screen screen'>
+            <div class='screen-content'>
+                <div class='top-content'>
+                </div>
+                <div class="centered-content touch-scrollable">
+                    <div class="pos-advance-container ">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="AdvanceReceipt">
+        <div class="pos-receipt">
+            <t t-foreach="advance" t-as="ad">
+                
+                <t t-if='receipt.company.logo'>
+                    <h3 class="pos-receipt-center-align" style="font-size: 14px; color: black; margin: 0px;">
+                        Alcaraván Vultur
+                    </h3>
+                </t>
+                <t t-if='!receipt.company.logo'>
+                    <h2 class="pos-receipt-center-align">
+                        <t t-esc='receipt.company.name' />
+                    </h2>
+                    <br/>
+                </t>
+                <div class="pos-receipt-contact">
+                    <t t-if='receipt.company.contact_address'>
+                        <div><t t-esc='receipt.company.contact_address' /></div>
+                    </t>
+                    <t t-if='receipt.company.vat'>
+                        <div><t t-esc='receipt.company.vat_label'/>:<t t-esc='receipt.company.vat' /></div>
+                    </t>
+                    <t t-if='receipt.company.email'>
+                        <div><t t-esc='receipt.company.email' /></div>
+                    </t>
+                    <t t-if='receipt.header_html'>
+                        <t t-raw='receipt.header_html' />
+                    </t>
+                    <t t-if='!receipt.header_html and receipt.header'>
+                        <div><t t-esc='receipt.header' /></div>
+                    </t>
+                    <t t-if='ad.request_user'>
+                        <div class='cashier'>
+                            <div>--------------------------------</div>
+                            <div><t t-esc='ad.session' /></div>
+                            <div><t t-esc='ad.correlative' /></div>
+                            <div>Requesed by <t t-esc='ad.request_user' /></div>
+                            <div>Cashier <t t-esc='ad.cashier' /></div>
+                        </div>
+                    </t>
+                </div>
+                <br /><br />
+
+                <!-- Orderlines -->
+                <div class='orderlines'>
+                    <t t-foreach='ad.amounts' t-as='item'>
+                        <div>
+                            <t t-esc='item[0]' /> <span t-esc='widget.format_currency_no_symbol(item[1])' class="price_display pos-receipt-right-align"/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Total -->
+                <div class="pos-receipt-right-align">--------</div>
+                <br/>
+                <div class="pos-receipt-amount">
+                    TOTAL
+                    <span t-esc='widget.format_currency(ad.amount_total)' class="pos-receipt-right-align"/>
+                </div>
+                <br/><br/>
+
+                <div class='before-footer' />
+
+                <!-- Footer -->
+                <div t-if='receipt.footer_html'  class="pos-receipt-center-align">
+                    <t t-raw='receipt.footer_html'/>
+                </div>
+
+                <div t-if='!receipt.footer_html and receipt.footer'  class="pos-receipt-center-align" style="white-space:pre-line">
+                    <t t-esc='receipt.footer'/>
+                </div>
+                <br/>
+
+                <!-- <div class="pos-receipt-order-data">
+                    <div><t t-esc='advance.code' /></div>
+                    <div><t t-esc='advance.request_date' /></div>
+                </div> -->
+            </t>
+
+        </div>
+    </t>
+    <t t-name="OrderReceipt">
+        <div class="pos-receipt">
+            <t t-if='receipt.company.logo'>
+                <h3 class="pos-receipt-center-align" style="font-size: 14px; color: black; margin: 0px;">
+                    Alcaraván Vultur
+                </h3>
+            </t>
+            <t t-if='!receipt.company.logo'>
+                <h2 class="pos-receipt-center-align">
+                    <t t-esc='receipt.company.name' />
+                </h2>
+            </t>
+            <div class="pos-receipt-contact">
+                <t t-if='receipt.company.contact_address'>
+                    <div style="font-size: 14px; font-weight: bold;"><t t-esc='receipt.company.contact_address' /></div>
+                </t>
+                <t t-if='receipt.company.vat'>
+                    <div style="font-size: 14px; font-weight: bold;"><t t-esc='receipt.company.vat_label'/>:<t t-esc='receipt.company.vat' /></div>
+                </t>
+            </div>
+
+            <!-- Orderlines -->
+
+            <div style="margin: 0px; margin-left:30px;">
+                <t t-foreach='receipt.orderlines' t-as='line'>
+                    <t t-set='simple' t-value='(line.discount === 0 and line.unit_name === "Units" and line.quantity === 1 and !discount_to_show and !(line.display_discount_policy == "without_discount" &amp;&amp; line.price != line.price_lst))' />
+                    <t t-if='simple'>
+                        <div style="font-size: 14px; color: black; margin: 0px; ">
+                            <t t-esc='line.product_name_wrapped[0]'/>
+                            <span t-esc='widget.format_currency_no_symbol(line.price_display)'/>
+                        </div>
+                        <t t-call="OrderReceiptWrappedProductNameLines"/>
+                    </t>
+                    <t t-if='!simple'>
+                        <span t-esc='line.product_name_wrapped[0]' style="font-size: 14px; margin: 0px; font-weight: bold;"/>
+                        <t t-call="OrderReceiptWrappedProductNameLines"/>
+                        <t t-if="line.display_discount_policy == 'without_discount' &amp;&amp; line.price != line.price_lst">
+                        <div style="font-size: 14px; color: black; margin: 0px;">
+                            <t t-esc="widget.format_currency_no_symbol(line.price_lst)" />-&gt;<t t-esc="widget.format_currency_no_symbol(line.price)" />
+                        </div>
+                        </t>
+                    </t>
+                </t>
+            </div>
+
+            <!-- Total -->
+            <div>
+                <span style="font-size: 14px; font-weight: bold; margin-left: 50px;">TOTAL: </span><span style="margin-left: 50px;"><t t-esc="widget.format_currency(receipt.total_with_tax)"/></span>
+            </div>
+            <!-- Payment Lines -->
+            <t t-foreach='paymentlines' t-as='line'>
+                <div>
+                    <span style="margin-left: 70px;"><t t-esc='line.name' />: </span> <span style="margin-left: 60px; float-right;"><t t-esc="widget.format_currency_no_symbol(line.get_amount())"/></span>
+                </div>
+            </t>
+            <div>
+                <span style="font-size: 14px; font-weight: bold; margin-left: 50px;">CAMBIO: </span> <span style="margin-left: 50px;"> <t t-esc='widget.format_currency(receipt.change)'/></span>
+            </div>
+            <div style="margin: 0px" class="pos-receipt-center-align">
+                <span><span t-if="receipt.plate">Placa:</span> <t t-esc="receipt.plate" /></span><br/>
+                <span><t t-esc='receipt.name' /></span><br/>
+                <span><t t-esc="pos.company.slogan"/></span><br/>
+                <span><t t-esc='receipt.date.localestring' /> - <t t-esc='pos.config.name' /></span>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="pos_advance_tree_view" model="ir.ui.view">
+            <field name="name">pos.advance.tree</field>
+            <field name="model">pos.advance</field>
+            <field name="arch" type="xml">
+                <tree default_order="create_date desc">
+                    <field name="state" invisible="1" />
+                    <field name="create_date" string="Fecha" />
+                    <field name="correlative" string="Correlativo" />
+                    <field name="session" />
+                    <field name="cashier" />
+                    <field name="request_user"/>
+                    <field name="amount_cash" sum="Total Efectivo" />
+                    <field name="amount_bank" sum="Total PDV" /> 
+                    <field name="amount_total" sum="Total Recaudado" />
+                    <field name="difference_amount" string="Diferencia Efectivo" options="{'fg_color': '#b00:difference_amount &lt; 0; #0b0:difference_amount &gt; 0' }" />
+                    <field name="difference_amount_bank" options="{'fg_color': '#b00:difference_amount_bank &lt; 0; #0b0:difference_amount_bank &gt; 0' }" />
+                    <field name="total_dif_amount" sum="Total de Diferencia"  options="{'fg_color': '#b00:total_dif_amount &lt; 0; #0b0:total_dif_amount &gt; 0' }" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="pos_advance_form_view" model="ir.ui.view">
+            <field name="name">pos.advance.form</field>
+            <field name="model">pos.advance</field>
+            <field name="arch" type="xml">
+                <form create="0" delete="0" duplicate="0">
+                    <header>
+                        <!-- <button name="export_to_xlsx" type="object" string="Export to XLSX"/> -->
+                        <button name="action_validate" type="object" string="Validate" attrs="{'invisible': [('state', '=', 'validated')]}" />
+                        <button name="action_draft" type="object" string="Draft" attrs="{'invisible': [('state', '=', 'draft')]}" />
+                        <field name="state" widget="statusbar" statusbar_visible="draft,validated"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Cierre Exacto" attrs="{'invisible': [('total_dif_amount', '!=', 0)]}" />
+                        <widget name="web_ribbon" title="Sin Cuadrar" attrs="{'invisible': [('total_dif_amount','=', 0)]}" bg_color="bg-danger" />
+
+                        <div class="oe_title">
+                            <h1><field name="correlative" readonly="1" /></h1>
+                        </div>
+                        
+                        <group col="2">
+                            <group string="Información de Avances">
+                                <field name="request_user" readonly="1" groups="base.group_system"/>
+                                <field name="cashier" readonly="1"/>
+                                <field name="turn_id"/>
+                                <field name="session" readonly="1"/>
+                                <field name="session_id" readonly="1"/>
+                            </group>
+                            <group string="Información Administrativa" col="2">
+                                <field name="create_date"/>
+                                <field name="amount_cash"/>
+                                <field name="amount_bank"/>
+                                <field name="amount_total" readonly="1"/>
+                                <field name="total_dif_amount" string="Cuadre del Avance"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Recaudacion">
+                                <field name="denomination_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="denomination_id" />
+                                        <field name="qty" />
+                                        <field name="amount_total" />
+                                    </tree>
+                                </field>
+
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="order_total">
+                                    <div class="oe_subtotal_footer_separator oe_inline">
+                                        <label for="amount_subtotal" string="Recaudado en Efectivo"/>
+                                    </div>
+                                    <field name="amount_subtotal" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+
+                                    <div class="oe_subtotal_footer_separator oe_inline">
+                                        <label for="difference_amount" string="Diferencia en Efectivo" />
+                                    </div>
+                                    <field name="difference_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator oe_inline" widget="monetary"/>
+                                    <!-- <field name="difference_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator oe_inline" widget="monetary" attrs="{'invisible': [('difference_amount', '&gt;', 0)]}" style="padding-left: 20px; color:red"/> -->
+                                 </group>
+
+                                <div style="display: flex; flex-direction: column; gap: 5px;">
+                                    <group class="oe_subtotal_footer" style="width: 100%; margin-bottom: 0;" colspan="2" name="input_details">
+                                        <div class="oe_subtotal_footer_separator oe_inline">
+                                            <label for="banks_amount" string="Recaudado en PDV" />
+                                        </div>
+                                        <field name="banks_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+
+                                        <div class="oe_subtotal_footer_separator oe_inline">
+                                            <label for="difference_amount_bank" string="Diferencia en PDV" />
+                                        </div>
+                                        <field name="difference_amount_bank" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                        <field name="batch_number" string="Número de lote"/>
+
+                                    </group>
+                                </div>
+                            </page>
+                            <page string="Orders">
+                                <field name="order_ids">
+                                    <tree default_order="id asc">
+                                        <field name="create_date" string="Fecha" />
+                                        <field name="name" />
+                                        <field name="pos_reference" />
+                                        <field name="cashier" />
+                                        <field name="amount_total" sum="Total Tabulado" />
+                                        <field name="amount_exonerated" sum="Total Exonerado" />
+                                        <field name="amount_prepaid" sum="Total Prepagado" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Pagos">
+                                <field name="payment_ids">
+                                    <tree default_order="id asc">  
+                                        <field name="create_date" string="Fecha" />
+                                        <field name="pos_order_id" string="Ref. venta" />
+                                        <field name="payment_method_id" />
+                                        <field name="cashier" />
+                                        <field name="amount" sum="Total Tabulado" />
+                                        <field name="amount_exonerated" sum="Total Exonerado" />
+                                        <field name="amount_prepaid" sum="Total Prepagado" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="pos_advance_view_search" model="ir.ui.view">
+            <field name="name">pos.advance.search</field>
+            <field name="model">pos.advance</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="create_date" string="Fecha" />
+                    <field name="correlative" />
+                    <field name="session" />
+                    <field name="cashier" />
+                    <field name="request_user" />
+                    <filter name="correlative" string="Correlativo" context="{'group_by': 'correlative'}" />
+                    <filter name="session" string="Sesion" context="{'group_by': 'session'}" />
+                    <filter name="cashier" string="Cajero" context="{'group_by': 'cashier'}" />
+                    <filter name="request_user" string="Solicitado por" context="{'group_by': 'request_user'}" />
+                </search>
+            </field>
+        </record>
+
+        <record id="pos_advance_action_window" model="ir.actions.act_window">
+            <field name="name">Pos advances</field>
+            <field name="res_model">pos.advance</field>
+            <field name="view_mode">tree,form</field>
+            <field name="limit">30</field>
+        </record>
+    </data>
+</odoo>

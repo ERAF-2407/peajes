@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vta_privacy_policy">
+        <t t-call="website.layout">
+            <t t-set="title">Privacy policy</t>
+            <div id="wrap" class="oe_structure oe_empty">
+                <head>
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                    <style>
+                        /* Custom responsive styles */
+                        body {
+                            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                            line-height: 1.9; /* Increased for better spacing */
+                            overflow-x: hidden;
+                            padding-top: 20px; /* Override excessive default padding */
+                        }
+                        .privacy-section {
+                            padding: 2rem 1rem;
+                            max-width: 100%;
+                            box-sizing: border-box;
+                        }
+                        .privacy-section h1 {
+                            font-size: 2rem;
+                            font-weight: 700;
+                            margin-bottom: 1.5rem;
+                            word-wrap: break-word;
+                        }
+                        .privacy-section h2 {
+                            font-size: 1.5rem;
+                            font-weight: 600;
+                            margin-top: 2rem;
+                            margin-bottom: 1rem;
+                            word-wrap: break-word;
+                        }
+                        .privacy-section p, .privacy-section ul {
+                            font-size: 1rem;
+                            margin-bottom: 1.2rem;
+                            word-wrap: break-word;
+                        }
+                        .privacy-section ul {
+                            padding-left: 1.5rem;
+                            margin-bottom: 1.2rem;
+                        }
+                        .privacy-section .lead {
+                            font-size: 1.05rem;
+                        }
+                        .privacy-section hr {
+                            margin: 2rem 0;
+                            border-color: #e0e0e0;
+                        }
+                        /* Responsive adjustments */
+                        @media (max-width: 768px) {
+                            .privacy-section {
+                                padding: 1.5rem 0.75rem;
+                            }
+                            .privacy-section h1 {
+                                font-size: 1.6rem;
+                            }
+                            .privacy-section h2 {
+                                font-size: 1.3rem;
+                            }
+                            .privacy-section p, .privacy-section ul {
+                                font-size: 0.95rem;
+                            }
+                            .privacy-section .lead {
+                                font-size: 1rem;
+                            }
+                            body {
+                                padding-top: 15px; 
+                            }
+                        }
+                        @media (max-width: 576px) {
+                            .privacy-section {
+                                padding: 1rem 0.5rem;
+                            }
+                            .privacy-section h1 {
+                                font-size: 1.4rem;
+                            }
+                            .privacy-section h2 {
+                                font-size: 1.2rem;
+                            }
+                            .privacy-section p, .privacy-section ul {
+                                font-size: 0.9rem;
+                            }
+                            .privacy-section .lead {
+                                font-size: 0.95rem;
+                            }
+                            body {
+                                padding-top: 10px;
+                            }
+                        }
+                    </style>
+                </head>
+                <section class="container privacy-section">
+                    <div class="row">
+                        <div class="col-12 col-md-10 offset-md-1">
+                            <h1 class="text-center mb-4">Política de privacidad</h1>
+                            <div class="lead text-justify">
+                                <p>
+                                    Para Azulejo la Política de Privacidad tiene como objeto informarle acerca de cómo recopilamos, seguimos y compartimos su información y de cómo nos comprometemos a la protección de sus datos. Esta información es importante, esperamos que dedique el tiempo necesario a leerla. Su privacidad es muy importante para nosotros.
+                                </p>
+                                <p>
+                                    Esta política puede ser modificada, ya sea por el uso de nuevas tecnologías de procesamiento de información, o cambios que pudiéramos introducir en nuestra aplicación y a nuestras herramientas de comunicación. Todas las veces que modifiquemos esta política lo comunicaremos, de manera que pueda estar siempre al tanto de la misma.
+                                </p>
+                                <hr/>
+                                <h2>Confidencialidad del tratamiento de los datos personales</h2>
+                                <p>
+                                    Aseguramos la confidencialidad de los datos personales de los usuarios que se registren en la aplicación Azulejo mediante el o los formulario(s) establecido(s) para esos efectos. Sin perjuicio de sus facultades legales, sólo efectuaremos tratamiento de datos personales respecto a aquellos que han sido entregados voluntariamente por los usuarios en los referidos formularios.
+                                </p>
+                                <hr/>
+                                <h2>Seguridad de su información personal</h2>
+                                <p>
+                                    Sus datos personales le corresponden sólo a usted y Azulejo es responsable de no revelar ninguna clase de información que le pertenezca. Para ello, se usan los sistemas más avanzados y se actualizan constantemente para asegurar que no existan accesos no autorizados. Como excepción sólo compartiremos sus datos personales por motivos legales. En este caso, sólo si consideramos de buena fe que existe una necesidad razonable de acceder a dichos datos o utilizarlos, ya sea para cumplir con cualquier legislación o normativa, o atender a requerimientos legales, para cumplir con investigaciones de posibles infracciones y para proteger los derechos de los usuarios en la medida exigida por la legislación aplicable.
+                                </p>
+                                <hr/>
+                                <h2>Obtención de su información</h2>
+                                <p>
+                                    Sus datos personales consignados en esta aplicación son suministrados por usted mismo, haciendo uso entero de su libertad. La información aquí almacenada sólo comprende datos básicos ingresados mediante formularios de registro u otros similares.
+                                </p>
+                                <hr/>
+                                <h2>Uso de la información recogida</h2>
+                                <p>
+                                    Los datos personales de los usuarios serán utilizados para el cumplimiento de los fines indicados en el formulario correspondiente y siempre dentro de la competencia y atribuciones de Azulejo, permitiendo gestionar su compromiso tributario con el municipio con la cual podrá registrar patentes, realizar sus declaraciones de ingresos brutos y pagar sus impuestos en línea sin necesidad de moverse de su casa. Al proporcionarnos sus datos personales, estando de acuerdo con la Política de Privacidad aquí consignada, nos autoriza para el siguiente uso y tratamiento de su información:
+                                </p>
+                                <ul>
+                                    <li>Para el fin mismo por lo cual se ha suministrado;</li>
+                                    <li>Para considerarlo dentro de nuestras estadísticas de tráfico, información estadística elaborada a partir de los datos personales de los usuarios, sin el consentimiento expreso del titular, aunque de dichos datos no sea posible identificar individualmente a los titulares;</li>
+                                    <li>Para orientar mejor los servicios aquí ofrecidos y valorarlos a su criterio y</li>
+                                    <li>Para mantener informado a nuestros usuarios sobre su histórico de pagos, declaraciones y le mantendrá informado de las fechas de corte para que pueda mantenerse al día.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

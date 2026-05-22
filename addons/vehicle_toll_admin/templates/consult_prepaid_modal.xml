@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="prepaid_consult_modal" name="Prepaid Consult Modal">
+
+        <t t-name="vehicle_toll_admin.prepaid_consult_modal">
+            <div class="modal fade" id="prepaidConsultModal" tabindex="-1" role="dialog" aria-labelledby="prepaidConsultModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="prepaidConsultModalLabel">Consulta</h5>
+                        </div>
+                        <div class="modal-body">
+                            <form action="/prepaid/balances" method="POST" id="form_prepaid_consult">
+                                <div class="form-group">
+                                    <label>RIF/C.I.</label>
+                                    <div class="input-group">
+                                        <select class="form-control input-group-prepend"
+                                                name="rif_ci_type_consult"
+                                                id="rif_ci_type_consult"
+                                                style="max-width: 80px; border-right: none; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                            <option value="V">V-</option>
+                                            <option value="E">E-</option>
+                                            <option value="J">J-</option>
+                                            <option value="G">G-</option>
+                                            <option value="C">C-</option>
+                                        </select>
+                                        <input type="text"
+                                            class="form-control"
+                                            name="rif_ci_number_consult"
+                                            id="rif_ci_number_consult"
+                                            placeholder="12345678"
+                                            required="1"
+                                            minlength="6"
+                                            maxlength="9"
+                                            pattern="[0-9]+"
+                                            style="border-left: none; border-top-left-radius: 0; border-bottom-left-radius: 0;"/>
+                                        <input type="hidden" name="rif_ci" id="rif_ci_consult"/>
+                                        <span class="underline bg-primary" for="rif_ci_number_consult"></span>
+                                    </div>
+                                    <small class="form-text text-muted">Ejemplo: J-12345678</small>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="container" id="consult_box_display_container"/>
+
+                            <div class="modal-footer left">
+                                <button type="button" class="btn btn-secondary t-call special-cancel" data-dismiss="modal">
+                                  <i class="fa fa-ban"></i> Cancelar
+                                </button>
+                                <button id="btn-consult" type="button" class="btn btn-primary az-dark-medium">
+                                  <i class="fa fa-check"></i> Consultar
+                                </button>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+        <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/prepaidConsult.js"/>
+
+    </template>
+</odoo>

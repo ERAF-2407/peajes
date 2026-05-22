@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="pos_session_view_form_inherit" model="ir.ui.view">
+            <field name="name">pos.session.form.view</field>
+            <field name="model">pos.session</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+            <field name="arch" type="xml">
+            <!-- <xpath expr="//button[@name='open_frontend_cb']" position="attributes">
+                    <attribute name="groups">vehicle_toll_admin.vta_group_closing_daily_collection</attribute>
+                </xpath> -->
+            <xpath expr="//button[@id='end_session_opened']" position="attributes">
+                <attribute name="groups">vehicle_toll_admin.vta_group_closing_daily_collection</attribute>
+                <attribute name="name">action_pos_session_closing_control_with_wizard</attribute>
+            </xpath>
+            <xpath expr="//button[@id='validate_opened']" position="attributes">
+                <attribute name="groups">vehicle_toll_admin.vta_group_closing_daily_collection</attribute>
+                <attribute name="name">action_pos_session_closing_control_with_wizard</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_pos_session_validate']" position="attributes">
+                <attribute name="groups">vehicle_toll_admin.vta_group_closing_daily_collection</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <!-- <button name="print_report_total_shift_closure" type="object" string="Totalizacion de turno" class="oe_highlight"/> -->
+                <button name="action_totalize_advances" type="object" string="Sumar Avances" class="oe_highlight"/>
+                <button name="action_upload_advances" type="object" string="Cargar Avances" class="oe_highlight"/>
+
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='config_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='start_at']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='stop_at']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+                        
+                <xpath expr="//group" position="inside">
+                    <group string="Información de Sesión">
+                        <field name="config_id" string="Canal"/>
+                        <field name="user_id" string="Responsable"/>
+                        <field name="turn_id"/>
+                        <field name="date_session" string="Fecha de Turno"/>
+                        <field name="start_at" string="Fecha de Apertura"/>
+                    </group>
+                    <group string="Información Administrativa">
+                        <field name="total_dif_amount"/>
+                        <field name="deposit_id" attrs= "{'invisible': [('deposit_id', '=', False)]}" />
+                    </group>
+                </xpath>
+
+                <xpath expr="//notebook" position="inside">
+                    <page string="Recaudación">
+                        <field name="denomination_line_ids">
+                            <tree editable="bottom">
+                                <field name="denomination_id"/>
+                                <field name="qty"/>
+                                <field name="amount_total"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right" colspan="2" name="order_total">
+                            <div class="oe_subtotal_footer_separator oe_inline">
+                                <label for="amount_subtotal" string="Recaudado en Efectivo"/>
+                            </div>
+                            <field name="amount_subtotal" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+
+                            <div class="oe_subtotal_footer_separator oe_inline">
+                                <label for="difference_amount" string="Diferencia en Efectivo" />
+                            </div>
+                            <field name="difference_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator oe_inline" widget="monetary"/>
+                            <!-- <field name="difference_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator oe_inline" widget="monetary" attrs="{'invisible': [('difference_amount', '&gt;', 0)]}" style="padding-left: 20px; color:red"/> -->
+                        </group>
+
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <group class="oe_subtotal_footer" style="width: 100%; margin-bottom: 0;" colspan="2" name="input_details">
+                                <div class="oe_subtotal_footer_separator oe_inline">
+                                    <label for="banks_amount" string="Recaudado en PDV" />
+                                </div>
+                                <field name="banks_amount" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+
+                                <div class="oe_subtotal_footer_separator oe_inline">
+                                    <label for="difference_amount_bank" string="Diferencia en PDV" />
+                                </div>
+                                <field name="difference_amount_bank" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                            </group>
+                        </div>
+                    </page>
+                    <page string="Totalization">
+                        <field name="totalization_ids">
+                            <tree>
+                                <field name="name"/>
+                                <field name="amount"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Advances">
+                        <field name="advance_ids">
+                            <tree>
+                                <field name="display_name"/>
+                                <field name="amount_total"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_pos_session_tree" model="ir.ui.view">
+            <field name="name">pos.session.tree.view</field>
+            <field name="model">pos.session</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_session_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="decoration-muted">state == 'closed'</attribute>
+                    <attribute name="decoration-success">state == 'opened'</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="string">Recaudador Saliente</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='config_id']" position="attributes">
+                    <attribute name="string">Canal (Recaudador Entrante)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="turn_id" />
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="pos_session_view_search" model="ir.ui.view">
+            <field name="name">pos.session.view.search</field>
+            <field name="model">pos.session</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_session_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="turn_id" />
+                    <field name="state" />
+                </xpath>
+                <xpath expr="//group" position="inside">
+                    <filter name="turn_id" string="Turno" context="{'group_by': 'turn_id'}" />
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="action_pos_session_to_close" model="ir.actions.act_window">
+            <field name="name">Sessions</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">pos.session</field>
+            <field name="view_mode">kanban,form</field>
+            <field name="search_view_id" ref="point_of_sale.view_pos_session_search" />
+            <field name="domain">[('state', '=', 'opened')]</field>
+            <field name="context">{'search_default_open_sessions': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    No sessions found
+                </p><p>
+                    A session is a period of time, usually one day, during which you sell through the Point of Sale.
+                </p>
+            </field>
+        </record>     
+    </data>
+</odoo>

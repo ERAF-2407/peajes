@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+    
+        <record id="users_administrator_card_view_tree" model="ir.ui.view">
+            <field name="name">users.administrator.card.view.tree</field>
+            <field name="model">vta.users.administrator.card</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="user_id" />
+                    <field name="barcode" />
+                </tree>
+            </field>
+        </record>
+        <record id="vta_users_administrator_card_view_form" model="ir.ui.view">
+            <field name="name">vta.users.administrator.card.view.form</field>
+            <field name="model">vta.users.administrator.card</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                    <group >
+                        <group>
+                            <field name="barcode" string="Código" required="1"/>
+                            <field name="barcode_id" invisible="1"/>
+                            <field name="barcode_datas" attrs="{'invisible': [('barcode_id', '=', False)]}" widget="image" options="{&quot;preview_image&quot;: &quot;barcode_datas&quot;}" string="Código de barras"/>
+                        </group>
+                        <group>
+                            <field name="user_id" string="Usuario" required="1"/>
+                        </group>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="vta_users_administrator_card_action" model="ir.actions.act_window">
+            <field name="name">Tarjetas de administración</field>
+            <field name="res_model">vta.users.administrator.card</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    
+    </data>
+    
+
+</odoo>

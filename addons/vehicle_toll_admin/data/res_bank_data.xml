@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_bank_venezuela" model="res.bank">
+            <field name="name">Banco de Venezuela</field>
+            <field name="bic">0102</field>
+        </record>
+        <record id="res_bank_mercantil" model="res.bank">
+            <field name="name">Mercantil</field>
+            <field name="bic">0105</field>
+        </record>
+        <record id="res_bank_bicentenario" model="res.bank">
+            <field name="name">Banco Bicentenario</field>
+            <field name="bic">0175</field>
+        </record>
+    </data>
+</odoo>

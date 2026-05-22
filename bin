@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+#import base64; exec(base64.b64decode( open('./binx64', 'r').read().encode('ascii')).decode('ascii'))
+import sys; sys.dont_write_bytecode=True
+import argparse
+import os, re
+from pathlib import Path
+
+try:
+    import yaml
+except Exception as e:
+    print('Installing required library')
+    os.system('pip3 install pyyml')
+    import yaml
+
+# default folder of home instances
+DEFAULT_FOLDER = 'azulejo_instances'
+
+if __name__ == '__main__':
+    # splitter ':'
+    def split_get(string: str) -> str:
+        return string.split(':')[1]
+    
+    # set the ports data
+    def set_port(item:dict, nport) -> str:
+        if ':' in nport:
+            nport = nport.split(':')
+            p1 = nport[0]; 
+            p2 = nport[1]
+        else:
+            p1 = nport; 
+            p2 = split_get(item['ports'][0])
+        return ':'.join([str(p1), str(p2)])
+    
+    # crearte dir if not exists
+    def safe_mkdir(path:str) -> None:
+        if not os.path.isdir(path):
+            os.mkdir(path, mode=0o777)
+            log_action(path)
+
+    # make log
+    def log_action(path:str) -> None:
+        print('Created the %s file directory.' % path)
+
+    GLOBAL_SCRIPT = 'azulejo'
+    BIN_PATH = os.path.sep + os.path.join('usr','local','bin','')
+
+    bin = __file__ == BIN_PATH + GLOBAL_SCRIPT
+    if not bin:        
+        pathself = os.path.join(os.path.abspath(''), '')
+        builder = '.'
+    else:
+        pathself = '%BBPATHMARK%' # mark to rewrite
+        builder = pathself
+
+    pathcompose = os.path.join(builder, 'example-instance', 'docker-compose.yml')
+    pathconfig = os.path.join(builder, 'example-instance', 'config', 'odoo.conf')
+
+    # create arguments
+    cmd = argparse.ArgumentParser()
+    cmd.add_argument('name')
+    args = [
+        {'key': '-global', 'option': '--globalize', 'kw': {'help': 'Create a %s global command to use in any folder.' % GLOBAL_SCRIPT , 'action': 'store_true' }},
+        {'key': '-u', 'option': '--update', 'kw': {'help':'For existing instances: Name or names of the modules.'}},
+        {'key': '-d', 'option': '--database_name', 'kw': {'help':'For existing instances: Name of the database.'}},
+        {'key': '-p', 'option': '--port', 'kw': {'help':'For new instances: Port to odoo (default 8069)'}},
+        {'key': '-db', 'option': '--database_port', 'kw': {'help': 'For new instances: Port to postgres (default 5432)'}},
+        {'key': '-stop', 'option': '--stop', 'kw': {'help': 'For new instances: Stop propagation of instance and only create the paths.','action': 'store_true'}},
+        {'key': '-r', 'option': '--rewrite', 'kw': {'help': 'For new instances: Rewrite config and docker-compose content if all ready exists instance.', 'action': 'store_true'}},
+    ]
+
+    # register args
+    for arg in args:
+        # bin context not add -glob command
+        if bin and arg['key'] == '-global':
+            continue
+        cmd.add_argument(arg['key'], arg['option'], **arg['kw'])
+
+    arguments = cmd.parse_args()
+
+    # in not bin context allow create tmp_file to add command defined as {GLOBAL_SCRIPT}
+    if not bin and arguments.globalize:
+        user = os.getlogin()
+        script = BIN_PATH + GLOBAL_SCRIPT
+        tmp_path = os.path.join('.', 'gen.tmp')
+        
+        # write temp content
+        stream = open(tmp_path , 'w')
+        stream.write(open(__file__, 'r').read().replace('%BBPATHMARK%', os.path.abspath('')))
+        stream.close()
+
+        # Create the bin
+        os.system('sudo scp {tmp} {script} && cd {bin} && sudo chown {user}:{group} {script} && sudo chmod 755 {script}'.format(
+                tmp=tmp_path, script = script, bin=BIN_PATH, user=user, group=user
+            ) 
+        )
+        os.remove(tmp_path)
+        exit('Global command %s has been added.' % GLOBAL_SCRIPT )
+    
+    # parse name
+    if not arguments.name:
+        raise Warning('Please set the name for the new instance')
+    
+    port = arguments.port or '8069'
+    pport = arguments.database_port or '5432'
+    
+    # read and proccess de argname searching subfolders
+    arg_name = arguments.name
+    if arg_name[-1] == '/':
+        arg_name = arg_name[:-1]
+
+    # asume default folder name if name is clear how 'instance_name' and not how 'folder/subfolder/instance_name'
+    if '/' not in arg_name:
+        arg_name = os.path.join(DEFAULT_FOLDER, arg_name)
+
+    if '/home/' not in arg_name:
+        arg_name = os.path.join(Path.home(), arg_name)
+    
+    folders = arg_name.split('/')
+    name = folders[-1]
+    home = os.path.join('/', *folders[0:2])
+
+    # create the subfolder needly
+    for f in folders[2:-1]:
+        home = os.path.join(home, f)
+        safe_mkdir(home)
+    
+    # path to new instance
+    root = os.path.join(home, name)
+    safe_mkdir(root)
+    datas_path = os.path.join(root, 'datas')
+    print(datas_path)
+    safe_mkdir(datas_path)
+
+
+    def create(arguments, instance_path, *args):
+        # open the compose template file in '/example-instance/docker-compose.yml
+        with open(pathcompose, 'r') as stream:
+            try:
+                yml = yaml.safe_load(stream)
+                ## yml file
+                # odoo
+                yml['services']['web']['build']['context'] = pathself
+                yml['services']['web']['volumes'][0] = ':'.join([os.path.join(pathself, 'addons'), split_get( yml['services']['web']['volumes'][0] ) ] )
+                yml['services']['web']['container_name'] = name + '_odoo'
+                yml['services']['web']['ports'] = [set_port(yml['services']['web'], port)]
+
+                # postgres
+                yml['services']['db']['container_name'] = name + '_database'
+                yml['services']['db']['ports'] = [set_port(yml['services']['db'], pport)]
+
+                # saving yml
+                dcpath = os.path.join(instance_path, 'docker-compose.yml')
+                if not os.path.isfile(dcpath) or arguments.rewrite:
+                    stream = open(dcpath, 'w' )
+                    yaml.dump(yml, stream)
+                    log_action(dcpath)
+                    
+                # filestore dir
+                filestorepath = os.path.join(instance_path, 'datas', 'filestore')
+                if not os.path.isfile(filestorepath):
+                    safe_mkdir(filestorepath)
+
+                ## config file
+                # db port
+                confcontent = open(pathconfig, 'r').read()
+                math = re.search(r'db_port(\s|)=(\s|)[0-9]{4}', confcontent)
+                if math:
+                    confcontent.replace(math.group(0), 'db_port = ' + str(pport) )
+                
+                # admin passw
+                math = re.search(r'admin_passwd(\s|)=.+\n', confcontent)
+                if math:
+                    confcontent = confcontent.replace(math.group(0), '')
+
+                # create config directory
+                cfgpath = os.path.join(instance_path, 'datas', 'config')
+                safe_mkdir( os.path.join(instance_path, 'datas', 'config') )
+
+                # open and write the content config/odoo.conf
+                cfgpath = os.path.join(cfgpath, 'odoo.conf')
+                if not os.path.isfile(cfgpath) or arguments.rewrite:
+                    stream = open( cfgpath, 'w')  
+                    stream.write(confcontent)
+                    stream.close()
+                    log_action(cfgpath)
+
+            except yaml.YAMLError as exc:
+                print(exc)
+    
+    def run_instance(arguments, instance_path):                
+        # Active -stop to not autorun
+        if not arguments.stop:
+            if arguments.rewrite:
+                os.system('cd %s && docker-compose up' % instance_path)
+
+            if arguments.update or arguments.database_name:
+                if not arguments.update:
+                    raise Warning('-u name or modules required.')
+                if not arguments.database_name:
+                    raise Warning('-d name of database required.')
+                
+                os.system(
+                    'docker exec -it {name}_odoo odoo -d {db} -u {modules} --db_host {name}_database --db_password odoo --no-xmlrpc && exit'.format(
+                        name=arguments.name, db=arguments.database_name, modules=arguments.update
+                    )
+                )
+            else:
+                os.system(
+                	'docker restart {name}_odoo && docker logs {name}_odoo -n 100 -f'.format(name=arguments.name)
+                )
+    
+    create(arguments, root, port, pport, name)
+    run_instance(arguments, root)

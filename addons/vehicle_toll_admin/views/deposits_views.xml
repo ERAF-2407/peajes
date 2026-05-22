@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+    
+        <record id="vta_deposits_view_form" model="ir.ui.view">
+            <field name="name">vta.deposits.view.form</field>
+            <field name="model">vta.deposits</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <header>
+                        <button name="action_validate" type="object" string="Validar" attrs="{'invisible': [('state', '=', 'validated')]}" />
+                        <button name="action_draft" type="object" string="Draft" attrs="{'invisible': [('state', '=', 'draft')]}" />
+                        <button name="action_search_sessions" type="object" string="Buscar"  invisible="1"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_order" class="oe_stat_button" icon="fa-shopping-basket" type="object">
+                                <field name="order_count" widget="statinfo" string="Cobros"/>
+                            </button>
+                            <button name="action_show_payments_list" type="object" class="oe_stat_button" icon="fa-dollar">
+                                <field name="payments_count" widget="statinfo" string="Pagos"/>
+                            </button>
+                            <button name="action_show_advances_list" type="object" class="oe_stat_button" icon="fa-ticket">
+                                <field name="advance_count" widget="statinfo" string="Avances"/>
+                            </button>
+                        </div>
+                        <div>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <group class="o_row">
+                                    <field name="date_start" string="Fecha desde" required="1" attrs="{'readonly': [('state', '=', 'validated')]}" />
+                                    <field name="turn_start_id" string="Turno desde" required="1" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                </group>
+                                <group class="o_row" >
+                                    <field name="date_end" string="Fecha hasta" required="1" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                    <field name="turn_end_id" string="Turno hasta" required="1" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="date_deposit" string="Fecha de deposito" attrs="{'readonly': [('state', '=', 'validated')]}" />
+                                <field name="bank_id" string="Banco" required="1" options="{'no_create': 1, 'no_edit': 1, 'no_open': 1}" attrs="{'readonly': [('state', '=', 'validated')]}" />
+                                <field name="code" string="Número de deposito" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                <field name="amount" string="Monto total recaudado" readonly="1" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                <field name="amount_system" string="Monto total en sistema" readonly="1" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Sesiones">
+                                <field name="sessions_ids"/>
+                            </page>
+                            <page string="Comprobante">
+                                <group >
+                                    <field name="attachment_ids" string="Comprobante" widget="many2many_binary" attrs="{'readonly': [('state', '=', 'validated')]}"/>
+                                </group>
+                            </page>
+                        </notebook>
+                        <group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="vta_deposits_view_tree" model="ir.ui.view">
+            <field name="name">vta.deposits.view.tree</field>
+            <field name="model">vta.deposits</field>
+            <field name="arch" type="xml">
+                <tree string="Depositos">
+                    <field name="code" />
+                    <field name="bank_id" />
+                    <field name="amount" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_vta_deposits" model="ir.actions.act_window">
+            <field name="name">Depositos</field>
+            <field name="res_model">vta.deposits</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+    
+
+</odoo>

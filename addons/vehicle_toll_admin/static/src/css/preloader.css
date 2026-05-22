@@ -1,0 +1,17 @@
+div.block-ui{
+    background-color: #4449;
+    position: fixed;
+    top:0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99999;
+}
+
+div.block-ui div.spinner-border{
+    position: absolute;
+    left: calc(50% - 11px);
+    top: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+}

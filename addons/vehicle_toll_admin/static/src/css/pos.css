@@ -1,0 +1,197 @@
+.pos, 
+.pos button,
+.pos .product .price-tag,
+.pos .order .orderline .info-list,
+.pos .order .orderline .info-list em,
+.pos .numpad button,
+.pos .paymentline.selected .edit,
+.payment-screen .paymentlines-empty .total,
+.pos .pos-rightheader .header-button.confirm{
+    color: #15a !important;
+    /* TERMINAR DE TRABAJAR AQUI */
+}   
+.pos .pos-topheader,
+.pos .paymentline.selected,
+.pos .paymentmethods .button.bg-payment-exonerated,
+.pos .autodetection-title{
+    background: linear-gradient(0deg, #15a, #09e) !important;
+}
+.pos .paymentline.selected .edit{
+    box-shadow: 0px 0px 0px 3px #15a;
+}
+.pos .leftpane .pads {
+    border-top: solid 3px rgb(68, 169, 200);
+}
+.pos .paymentline .col-change.highlight {
+	background: rgb(152, 189, 204);
+}
+.pos .oe_status .username,
+.pos .oe_status .js_connected,
+.pos .header-button .fa-unlock{
+    color: rgba(255,255,255,0.8);
+}
+
+.pos .actionpad {
+    border: none !important;
+}
+.pos .numpad {
+    border: none !important;
+    width: 90%;
+}
+.pos .actionpad button.button, 
+.pos .numpad button.button,
+.pos .numpad button.input-button,
+.pos .control-button,
+.pos .paymentmethods .button
+.pos .pos-rightheader .header-button.confirm{
+    background-color: #eee;
+}
+
+.pos .pos-rightheader .header-button.confirm{
+    background: #eee !important;
+}
+.pos .actionpad button.button,
+.pos .numpad button.button,
+.pos .numpad button.input-button,
+.pos .control-button,
+.pos .paymentmethods .button{
+    border-radius: 10px !important;
+}
+.pos .control-button.highlight, 
+.pos .button.highlight{
+    border-color: #15a;
+}
+.pos .numpad button.spacer{
+    background: transparent !important;
+    border: none !important;
+}    
+.pos button:not(.barrier-action),
+.pos button.bg-primary-action,
+.pos div.bg-primary-action,
+.pos span.bg-primary-action,
+.pos .order .orderline.selected,
+.pos .order .orderline .info-list em,
+.pos .product .price-tag,
+.screen .top-content .button,
+.pos .paymentmethods .button,
+.pos .payment-numpad .numpad button,
+.pos .receipt-screen .centered-content .button,
+.pos .actionpad button.button,
+.pos .control-button.js_reprint,
+.pos .popup .button.cancel{
+    background: linear-gradient(0deg, #ffffff, #daf0f9) !important;
+}
+.pos .product {
+    font-size: 18px;
+    width: 30%;
+    height: 200px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 4px 2px 10px #8cf;
+    transition-timing-function: 0.3s;
+}   
+.pos .product:hover{
+    box-shadow: 4px 2px 14px #116eb5;
+}
+.pos .product div:first-child{
+	width: 100%;
+	height: 100%;
+	background-repeat: no-repeat;
+	background-position-x: center;
+	background-position-y: center;
+    background-size: 70%;
+    /* opacity: 0.8; */
+}
+.pos .product .price-tag{
+    top: 5px;
+    font-size: 25px !important;
+}
+.pos .product .product-name{
+    text-transform: uppercase;
+}
+.pos .payment-numpad .numpad button {
+	width: 30%;
+}
+.pos .actionpad .button.pay .pay-circle,
+.pos .control-button.highlight, .pos .button.highlight,
+.pos .footer.centered .button.confirm{
+    background: #15a !important;;
+}
+.pos .paymentmethods .button{
+    margin-top: 4px;
+}
+
+.pos .actionpad button.button:hover, 
+.pos .numpad button.button:hover, 
+.pos .numpad button.input-button:hover:not(.space), 
+.pos .control-button:hover, 
+.pos .paymentmethods .button:hover,
+.screen .top-content .button:hover {
+    box-shadow: 0px 1px 10px 1px #999;
+    opacity: 0.7;
+}
+.pos .paymentmethods .button.bg-payment-exonerated {
+    color: white;
+}
+.paymentmethods .button{
+    font-size: 22px;
+}
+
+.pos .modal-dialog .popup-confirm {
+    height: 300px;
+}    
+.pos .popup .button{
+    border-radius: 5px;
+}
+.pos .footer.centered .button.confirm{
+    color: white;
+}
+.pos .popup-input.active {
+    box-shadow: 0px 0px 0px 3px #15a;
+}
+.pos .popup-numpad .input-button{
+    box-shadow: 0px 0px 6px #15a;
+}
+
+.pos .autodetection-frame {
+    background: #112;
+    font-size: 14px;  
+    height: 120px;
+    padding: 10px;
+    overflow-y: auto;
+    text-align: left;
+}
+.pos .autodetection-frame span.accepted {
+    color: #086a35;
+}
+.pos .autodetection-frame span.rejected {
+    color: #a83131;
+}
+.pos .autodetection-frame span.info {
+    color: #9cf;
+}
+.pos button.bg-danger:not(.barrier-action){
+    background: #a83131 !important;
+    color: #eee !important;
+}
+.pos button.bg-success:not(.barrier-action){
+    background: #086a35 !important;
+    color: #eee !important;
+}
+.pos button.bg-success.disabled:not(.barrier-action),
+.pos button.bg-danger.disabled:not(.barrier-action){
+    opacity: 0.6;
+}
+
+.pos .autodetection-title{
+    padding: 5px;
+}
+
+.pos #detection_frame_min,
+.pos #detection_frame_max{
+    float: right;
+    margin-right: 5px;
+}
+.pos .popup .body.command-info {
+	font-size: 280px;
+}

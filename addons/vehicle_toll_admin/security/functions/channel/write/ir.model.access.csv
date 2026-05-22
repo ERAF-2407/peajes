@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_channel_vta_group_write_channel,vta.channel,model_vta_channel,vehicle_toll_admin.vta_group_write_channel,0,1,0,0
+access_vta_res_company_vta_group_write_res_company,res.company,model_res_company,vehicle_toll_admin.vta_group_write_res_company,0,1,0,0

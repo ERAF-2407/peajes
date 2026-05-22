@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="password_expiration_days" model="ir.config_parameter">
+            <field name="key">vehicle_toll_admin.password_expiration_days</field>
+            <field name="value">60</field>
+        </record>
+        <record id="days_payment_follow_back" model="ir.config_parameter">
+            <field name="key">vehicle_toll_admin.days_payment_follow_back</field>
+            <field name="value">2</field>
+        </record>
+
+        <record id="vta_start_of_shift_gap" model="ir.config_parameter">
+            <field name="key">vehicle_toll_admin.vta_start_of_shift_gap</field>
+            <field name="value">10</field>
+        </record>
+        <record id="assets_links" model="ir.config_parameter">
+            <field name="key">vehicle_toll_admin.assetslinks</field>
+            <field name="value">[
+                {
+                    "relation": ["delegate_permission/common.handle_all_urls"],
+                    "target": {
+                    "namespace": "android_app",
+                    "package_name": "alcaravan.azulejo.mobile",
+                    "sha256_cert_fingerprints":
+                        ["76:4C:3F:10:1A:BA:1B:6C:51:11:6B:28:FA:4C:59:A7:26:31:79:A1:2C:C6:E8:F7:3D:FF:7D:9A:89:10:97:8D"]
+                    }
+                },
+                {"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"alcaravan.azulejo.mobile.dev","sha256_cert_fingerprints":["1E:56:3D:9F:EE:F3:01:25:D9:F1:F8:AC:35:63:24:40:F3:3A:3A:52:CB:C4:06:96:AC:28:86:11:7F:17:EC:CC"]}}
+            ]</field>
+        </record>
+        <record id="vta_minutes_for_duplicated_recharge" model="ir.config_parameter">
+            <field name="key">vehicle_toll_admin.minutes_for_duplicated_recharge</field>
+            <field name="value">2</field>
+        </record>
+    </data>
+
+    <data>
+        <function model="ir.config_parameter" name="write">
+            <value model="ir.config_parameter" search="[('key', '=', 'web.base.url')]" />
+            <value eval="{'value': 'http://172.19.0.2:8069'}" />
+        </function>
+    </data>
+</odoo>

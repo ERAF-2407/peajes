@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="pos_config_view_inherit_form" model="ir.ui.view">
+		<field name="name">pos.config.inherit.form.view</field>
+		<field name="model">pos.config</field>
+		<field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//h2[@name='order']" position="before">
+				<h2 name="order">Multi Currency conversation</h2>
+				<div class="row mt16 o_settings_container">
+					<div id="category_reference" class="col-xs-12 col-md-6 o_setting_box">
+						<div class="o_setting_left_pane">
+							<field name="multi_currency"/>
+						</div>
+						<div class="o_setting_right_pane">
+							<label for="multi_currency" string="Enable Multi Currency"/>
+							<div class="text-muted">
+								Enable Multi Currency
+							</div>
+						</div>
+					</div>
+					<div class="col-xs-12 col-md-6 o_setting_box" attrs="{'invisible': [('multi_currency', '=',False)]}">
+						<div class="o_setting_left_pane">
+							<field name="curr_conv"/>
+						</div>
+						<div class="o_setting_right_pane">
+							<label for="curr_conv"/>
+							<div class="text-muted">
+								Enable Multi Currency Conversation
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row mt16 o_settings_container" attrs="{'invisible': ['|',('curr_conv', '=',False),('multi_currency', '=',False)]}">
+					<field name="selected_currency"/>
+						<!--  <tree editable="botttom">
+							<field name="id"/>
+							<field name="symbol"/>
+							<field name="date"/>
+							<field name="rate"/>
+						</tree> 
+					</field> -->
+				</div>
+				<h2 name="order">Multi Currency conversation</h2>
+				<div class="row mt16 o_settings_container">
+					<div class="col-xs-12 col-md-6 o_setting_box">
+							<div class="o_setting_left_pane">
+								<field name="force_currency_move"/>
+							</div>
+							<div class="o_setting_right_pane">
+								<label for="force_currency_move" string="Forzar importe moneda en entradas contables"/>
+								<div class="content-group mt16 row"  attrs="{'invisible':[('force_currency_move','=',False)]}">
+									<label for="force_move_currency_id" string="Currency"  class="col-lg-3 o_light_label"/>
+									<field name="force_move_currency_id"/>
+								</div>
+							</div>
+					</div>
+				</div>
+
+			</xpath>
+		</field>
+		</record>
+
+
+		<record id="pos_order_view_inherit_form" model="ir.ui.view">
+			<field name="name">pos.order.inherit.form.view</field>
+			<field name="model">pos.order</field>
+			<field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='payment_ids']/tree/field[@name='amount']" position="after">
+					<field name = "account_currency"/>
+					<field name = "currency"/>
+					<field name = "currency_payment_id"/>
+				</xpath>
+			</field>
+		</record>
+
+
+		<record id="pos_payment_view_inherit_tree" model="ir.ui.view">
+			<field name="name">pos.payment.view.inherit.tree</field>
+			<field name="model">pos.payment</field>
+			<field name="inherit_id" ref="point_of_sale.view_pos_payment_tree"/>
+			<field name="arch" type="xml">
+				<xpath expr="//tree/field[@name='amount']" position="before">
+					<field name = "account_currency" sum="Total" widget="monetary" options="{'currency_field': 'currency_payment_id'}" string="Divisas"/>
+<!--					<field name = "currency"/>-->
+					<field name = "currency_payment_id" invisible="True"/>
+				</xpath>
+			</field>
+		</record>
+
+
+		<record id="payment_method_inherit_form_view" model="ir.ui.view">
+			<field name="name">payment.method.inherit.form.view</field>
+			<field name="model">pos.payment.method</field>
+			<field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//group/group" position="inside">
+					<field name = "currency_id"/>
+				</xpath>
+			</field>
+		</record>
+
+	</data>
+</odoo>

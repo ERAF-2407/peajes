@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="vehicle_toll_admin.amount_color_text">
+        <t t-set="color" t-value="value &gt; 0 ?'text-success' :value &lt; 0 ?'text-danger': ''" />
+        <span t-att-class="color" style="margin-left:7px"><t t-esc="value" /></span>
+    </t>
+
+    <t t-name="vehicle_toll_admin.balance_amount_show">
+        <div class="row pt-2">
+            <strong class="col-3 col-sm-3"><t t-esc="label_string" />: </strong>
+            <div class="col-5 col-sm-2">
+                <span style="font-weight:100px">Bs</span> <t t-call="vehicle_toll_admin.amount_color_text" />
+            </div>
+            <div class="col-4 col-sm-4">
+                <a t-if="draw_icon == True" href="#" class="btn-default t-call" data-call="draw_balance_box" data-url="/wallet/ajax/balances" data-container="#balance_box" data-block-ui="0" title="Update amounts" style="border:hidden;">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="vehicle_toll_admin.draw_balance_box">
+        <t t-set="label_string"> Balance </t>
+        <t t-set="value" t-value="wallet['balance']" />
+        <t t-set="draw_icon" t-value="True" />
+        <t t-call="vehicle_toll_admin.balance_amount_show" />
+
+        <t t-set="label_string"> Deferred Balance </t>
+        <t t-set="value" t-value="wallet['deferred_balance']" />
+        <t t-set="draw_icon" t-value="" />
+        <t t-call="vehicle_toll_admin.balance_amount_show" />
+
+
+        <t t-set="label_string"> Total Balance </t>
+        <t t-set="value" t-value="wallet['total_balance']" />
+        <t t-call="vehicle_toll_admin.balance_amount_show" />
+
+        <div class="row pt-2">
+            <div class="col-12">
+                <a href="#" class="t-call" data-call="wallet_movements" data-url="/wallet/boxes/movements">
+                    <i class="fa fa-align-left" style="font-size:24px"></i> See movements
+                </a>
+            </div>
+        </div>
+    </t>
+
+	<!-- Informacion del saldo -->
+    <t t-name="vehicle_toll_admin.wallet_amounts">
+        <div id="wallet-card" class="card mb-4" >
+            <div class="card-header">
+                <h6> </h6>
+            </div>
+            <div class="card-body">
+                <div class="container" id="balance_box">
+                    <t t-call="vehicle_toll_admin.draw_balance_box" />
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-5 offset-lg-1 pb16 pt64" id="buttons_container">
+                        <h2 class="">Recarga tu Saldo<br/></h2>
+                        <p class="">Mantenga el saldo de su billetera actualizado mediante la opción de recarga y disfrute del rápido proceso de detección y cobro automatizado en los peajes afiliados.<br/></p>
+                        <p class="">Recargue la billetera a través de la opción del Banco de Venezuela u Otros Bancos.<br/></p>
+                        <div class="s_btn text-left pt16 pb16" data-name="Buttons">
+
+                            <a href="#" class="btn call-modal" data-original-title="" title="" aria-describedby="tooltip" data-modal="digital_wallet_recharge">
+                                <i class="fa fa-info-circle" style="font-size: 25px;"></i>
+                            </a>
+
+                            <!-- <a href="#" class="btn az-primary call-modal" data-original-title="" title="" aria-describedby="tooltip" data-modal="digital_toll_info">Más información</a>
+                            <button type="button" class="btn az-primary o_default_snippet_text call-modal" data-modal="digital_wallet_info">Wallet info</button>
+                            <button type="button" class="btn az-primary o_default_snippet_text call-modal" data-modal="recharge_method_detail" data-url="/wallet/wizard/methods">Bank Options</button> -->
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 pt16 pb16">
+                        <div id="wallet_carrousell" class="toll-carousel s_carousel carousel slide s_carousel_boxed" data-interval="6000" data-name="Carousel">
+                            <ol class="carousel-indicators">
+                                <li data-target="#wallet_carrousell" data-slide-to="0" class="active"></li>
+                                <li data-target="#wallet_carrousell" data-slide-to="1" class=""></li>
+                                <li data-target="#wallet_carrousell" data-slide-to="2"></li>
+                            </ol>
+
+                            <div class="carousel-inner">
+                                <div class="carousel-item oe_custom_bg oe_img_bg pb152 pt112 active" style="background-image: url(&quot;vehicle_toll_admin/static/src/img/bdv_title.png&quot;); max-height: 300px; background-position: 1.32% 9.51%; background-size: 100%" data-name="Slide">
+                                    <div class="container">
+                                        <div class="row content pt-4">
+                                            <div class="carousel-content col-lg-7">
+                                                <div class="s_title pb1" data-name="Title">
+                                                    <h2 class="s_title_default"><font style="font-size: 40px;" class=""></font></h2>
+                                                </div>
+                                                <br/>
+                                                <br/>
+                                                <p class="lead o_default_snippet_text" style="font-size:14px;">Recharges with Venezuela Bank</p>
+                                                <!-- <div class="s_btn text-left pt4 pb4" data-name="Buttons">
+                                                    <button type="button" class="btn btn-danger o_default_snippet_text call-modal" data-modal="recharge_method_detail" data-url="/wallet/wizard/methods">Details</button>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item oe_custom_bg oe_img_bg pt96 pb96 o_bg_img_opt_custom" style="background-image: url(&quot;vehicle_toll_admin/static/src/img/digital_wallet.png&quot;); max-height: 300px;" data-name="Slide">
+                                    <div class="container">
+                                        <div class="row content">
+                                            <div class="carousel-content col-lg-7">
+                                                <div class="s_title pb1" data-name="Title">
+                                                    <h2 class="s_title_default"><font style="font-size: 40px;" class="">Digital Wallet</font></h2>
+                                                </div>
+                                                <p class="lead o_default_snippet_text"></p>
+                                                <!-- <div class="s_btn text-left pt4 pb4" data-name="Buttons">
+                                                    <button type="button" class="btn bg-dark-medium o_default_snippet_text call-modal" data-modal="digital_wallet_info">Details</button>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-control-prev" data-target="#wallet_carrousell" data-slide="prev" role="img" aria-label="Anterior" title="Anterior">
+                                <span class="carousel-control-prev-icon"></span>
+                                <span class="sr-only o_default_snippet_text">Anterior</span>
+                            </div>
+                            <div class="carousel-control-next" data-target="#wallet_carrousell" data-slide="next" role="img" aria-label="Siguiente" title="Siguiente">
+                                <span class="carousel-control-next-icon"></span>
+                                <span class="sr-only o_default_snippet_text">Siguiente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Recarga de saldo -->
+    <!-- <t t-name="vehicle_toll_admin.wallet_recharge">
+        <div class="card text-white mb-4">
+            <div class="card-header">
+                <h5></h5>
+            </div>
+            <div class="card-body">
+                <div class="container" style="width:400px">
+                    <div class="row">
+                        <div class="card text-center border-white mb-3"  style="height: 300px;">
+                            <div class="col-12">
+                                <div class="col-12">
+                                    <div class="card-title text-centerr">
+                                        <br/>
+                                        <h5 class="font-weight-norma">
+                                            To recharge you must select one of the options shown here.
+                                        </h5>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="recharge_box">
+                                        <t t-foreach="methods" t-as="method">
+                                            <div class="card text-center border-gray mb-3" style="width:240px; margin-left:80px; border-radius:10px" >
+                                                <a href="#" class="t-call" data-call="wallet_payment_method" data-url="/wallet/boxes/payment_method" t-att-data-method_id="method['id']" t-att-data-active="method['active']">
+                                                    <img t-att-src="'data:image/png;base64, ' + method['primary_logo_datas']" class="card-img-top" style="width: 20%; margin-left:-20px;" />
+                                                    <h3 class="badge badge-pill badge-light" style="width:59%; font-size:16px; margin-left:-7px;">
+                                                        <t t-esc="method['name']" />
+                                                    </h3>
+                                                </a>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t> -->
+
+    <!-- Seleccionar metodo de pago -->
+    <!-- <t t-name="vehicle_toll_admin.wallet_payment_method">
+        <div class="card text-white mb-5">
+            <div class="card-header">
+                <h5></h5>
+            </div>
+            <t t-if="methods_count > 0">
+                <div class="card-body">
+                    <div class="container">
+                        <div class="row">
+                            <t t-foreach="methods" t-as="method">
+                                <div class="col-sm-4" style="margin-left:130px; margin-right:-8px; padding: 0 0 0 20px">
+                                    <div class="card text-center border-gray mb-3" style="height:153px; margin-top:62px; border-radius:10px;padding-right:19px;">
+                                        <a href="#" class="t-call"  data-call="wallet_bank_form" data-url="/wallet/boxes/recharge/form" t-att-data-child_id="method['id']">
+                                            <img t-att-src="'data:image/png;base64, ' + method['primary_logo_datas']" class="card-img-top" style="width:90%; height:60%;" />
+                                            <h3 class="badge badge-pill badge-light" style="width:74%; font-size:16px; margin-left:-35px;padding-left:0px; padding-top: 6px;">
+                                                <t t-esc="method['name']" />
+                                            </h3>
+                                        </a>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="card-body">
+                    <div class="container">
+                        <div class="row col-12 text-center">
+                            <p class="text-danger"><i class="fa fa-warning"></i> This payment method is not available</p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t> -->
+
+    <!-- Banco de venezuela form -->
+    <t t-name="vehicle_toll_admin.wallet_bank_form">
+        <div id="wallet-card" class="card text-white mb-4">
+            <div class="card-header">
+                <h6></h6>
+            </div>
+            <div class="card-body">
+                <div class="container" style="width:400px">
+                    <form action="/wallet/recharge/add" method="POST" id="form_payment_send" data-call="wallet_bank_form" data-url="/wallet/boxes/recharge/form">
+                        <div class="form-group">
+                            <label>Bank</label>
+                            <select id="method_id" name="method_id" class="form-control" style="max-height: 34px" required="1" data-special-type="int">
+                                <option value="">--Select--</option>
+                                <t t-foreach="methods" t-as="method">
+                                    <option t-att-value="method['id']"><t t-esc="method['name']" /></option>
+                                </t>
+                            </select>
+                            <span class="underline bg-primary" for="method_id"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" name="phone" id="phone" class="form-control" placeholder="Phone" required="1" maxlength="11"/>
+                            <span class="underline bg-primary" for="phone"></span>
+                            <small id="phoneHelp" class="form-text text-muted">Enter the associated phone number</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="text" class="form-control" dir='rtl' name="amount" id="amount" placeholder="0,00" min="1"  required="1" style="text-align: right"/>
+                            <span class="underline bg-primary" for="amount"></span>
+                            <small id="amountHelp" class="form-text text-muted">Enter the amount to recharge.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Reference</label>
+                            <input type="text" class="form-control" name="reference" id="reference" required="1" minlength="4" maxlength="12" size="12"/>
+                            <span class="underline bg-primary" for="reference"></span>
+                            <small id="referenceHelp" class="form-text text-muted">Enter the payment reference.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment date</label>
+                            <input type="date" class="form-control" name="payment_date" id="payment_date" required="1" />
+                            <span class="underline bg-primary" for="payment_date"></span>
+                            <small id="payment_dateHelp" class="form-text text-muted">Enter the payment date.</small>
+                        </div>
+
+                        <div class="cards-footer">
+                            <div class="d-flex justify-content-around">
+                                <button type="button" class="btn btn-default t-call special-cancel" data-call="wallet_amounts" data-url="/wallet/boxes/amounts"  style="margin-left:20px">
+                                    <i class="fa fa-ban"></i> Cancel
+                                </button>
+                                <button id="btn-recharge" type="submit" class="btn az-dark-medium">
+                                    <i class="fa fa-check"></i> Confirm
+                                </button>
+
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/mask_amounts.js"/>
+    </t>
+
+    
+    <!-- Movimientos de la billetera -->
+    <t t-name="vehicle_toll_admin.wallet_movements">
+        <div id="wallet-card" class="card text-white mb-4">
+            <div class="card-header">
+                <h6></h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover" style="border:hidden; font-size:12px;" data-table_id='table.wallet'>
+                    <thead>
+                        <tr class="text-white" style="background-color: #fbfbfb;">
+                            <th>Reference</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="movements" t-as="movement">
+                            <tr t-att-for="movement['id']" class="call-modal" data-modal="movement_detail" t-att-data-url="'/wallet/boxes/movement_detail/' + movement['id']" style="cursor:pointer">
+                                <td><t t-esc="movement['reference']" /></td>
+                                <td><t t-esc="movement['create_date']" /></td>
+                                <td><t t-esc="movement['type'][1]" /></td>
+                                <td>
+                                    <t t-set="value" t-value="movement['amount']" />
+                                    <t t-call="vehicle_toll_admin.amount_color_text" />
+                                </td>
+                                <td>
+                                    <t t-set="value" t-value="movement['balance']" />
+                                    <t t-call="vehicle_toll_admin.amount_color_text" />
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="vehicle_toll_admin.wallet_top_action_buttons">
+        <div style="float:right;" class="pl-5">
+            <button type="button" id="download_movements" class="btn btn-default" style="cursor:pointer;" data-js-event="click" data-js-method="download_report">
+                <i class="fa fa-download"></i>
+            </button>
+            <button type="button" id="filter_by_dates" class="btn btn-default call-modal" style="cursor:pointer;" data-modal="select_dates">
+                <i class="fa fa-calendar"></i>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="vehicle_toll_admin.modal_select_dates">
+        <t t-set="modal_id">modal_filter_dates</t>
+        <t t-set="title">Filter by dates</t>
+        <t t-set="form_attrs" t-value="{
+            'action': '/',
+            'id': 'filter_by_dates_form',
+        }"/>
+
+        <t t-set="body">
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-2 col-md-2 col-form-label" for="date_from" style="padding-left: 60px;">From/To</label>
+                <div class="col-lg-4 col-md-4">
+                    <input type="date" class="form-control" id="date_from" style="max-height: 34px; margin-bottom:0" />
+                    <span class="underline bg-primary" for="date_from"></span>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <input type="date" class="form-control" id="date_to" style="max-height: 34px; margin-bottom:0" />
+                    <span class="underline bg-primary" for="date_to"></span>
+                </div>
+            </div>
+        </t>
+        <t t-set="confirm">Apply</t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t>
+
+    <!-- modal detalles de Movimientos -->
+    <t t-name="vehicle_toll_admin.modal_movement_detail">
+        <t t-set="modal_id">modal_details</t>
+        <t t-set="title">Details</t>
+        <t t-set="form_attrs">{}</t>
+
+        <t t-set="body">
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-3 col-md-3 col-form-label" for="reference" style="padding-left: 60px;">Reference</label>
+                <div class="col-lg-7 col-md-7">
+                    <label class="form-control disable" id="reference" style="max-height: 34px; margin-bottom:0"><t t-esc="reference" /></label>
+                    <span class="underline bg-primary" for="reference"></span>
+                </div>
+            </div>
+
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-3 col-md-3 col-form-label" for="create_date" style="padding-left: 60px;">Date</label>
+                <div class="col-lg-7 col-md-7">
+                    <label class="form-control disable" id="create_date" style="max-height: 34px; margin-bottom:0"><t t-esc="create_date" /></label>
+                    <span class="underline bg-primary" for="create_date"></span>
+                </div>
+            </div>
+
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-3 col-md-3 col-form-label" for="type" style="padding-left: 60px;">Type</label>
+                <div class="col-lg-7 col-md-7">
+                    <label class="form-control disable" id="type" style="max-height: 34px; margin-bottom:0"><t t-esc="type" /></label>
+                    <span class="underline bg-primary" for="type"></span>
+                </div>
+            </div>
+
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-3 col-md-3 col-form-label" for="amount" style="padding-left: 60px;">Amount</label>
+                <div class="col-lg-7 col-md-7">
+                    <label class="form-control disable" id="amount" style="max-height: 34px; margin-bottom:0"><t t-esc="amount" /></label>
+                    <span class="underline bg-primary" for="amount"></span>
+                </div>
+            </div>
+
+            <div class="row form-group text-aling-left">
+                <label class="col-lg-3 col-md-3 col-form-label" for="balance" style="padding-left: 60px;">Balance</label>
+                <div class="col-lg-7 col-md-7">
+                    <label class="form-control disable" id="balance" style="max-height: 34px; margin-bottom:0"><t t-esc="balance" /></label>
+                    <span class="underline bg-primary" for="balance"></span>
+                </div>
+            </div>
+        </t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t>
+
+    <!-- modal detalles metodos de recarga -->
+    <!-- <t t-name="vehicle_toll_admin.modal_recharge_method_detail">
+        <t t-set="modal_id">modal_methods_details</t>
+        <t t-set="title">Recharge Methods Details</t>
+        <t t-set="body">
+            <t t-foreach="methods" t-as="method">
+                <div class="row">
+                    <div class="col-12 pl-4 pb-1">
+                        <strong t-att-class="method['name'] == '-' ?'pl-5' :''"><t t-esc="method['name']" /></strong> <span t-if="method['sub_name']" class="text-primary pl-1"> <t t-esc="method['sub_name']" /> </span>
+                    </div>
+                </div>
+            </t>
+        </t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t> -->
+
+    <!-- modal detalles metodos de recarga -->
+    <!-- <t t-name="vehicle_toll_admin.modal_digital_wallet_info">
+        <t t-set="title">Wallet Info Details</t>
+        <t t-set="body">
+            <p><strong>Billetera Digital</strong></p>
+            <p>Permite realizar recargas de saldo y si tienes dudas sobre tus operaciones, revisa tus movimientos a traves de <strong>Billetera Digital</strong> donde estara reflejado la fecha y el monto recargado.</p>
+        </t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t> -->
+
+    <!-- modal para las recargas del saldo -->
+      <t t-name="vehicle_toll_admin.modal_digital_wallet_recharge">
+        <t t-set="title">Pasos para Realizar una Recarga</t>
+        <t t-set="body" id="text-modal">
+            <p>Si ya te encuentras registrado(a) en nuestro Sistema para el pago de peaje <strong> Azulejos</strong><br/>
+                Puedes ingresar a la seccion de recargas y especificar lo siguiente:
+            </p>
+            <ul style= "list-style-type: circle;">
+                <li> <strong> Metodo de Pago </strong> </li>
+                <li> <strong> Tipo de cuenta </strong> </li>
+                <li> <strong> Monto Transferido </strong> </li>
+                <li> <strong> Referencia del Pago </strong> </li>
+                <li> <strong> Fecha del Pago </strong> </li>
+            </ul>
+            <p>Una vez registrado los datos, su recarga sera procesada. </p>
+                <hr width="100%"  align="center"/>
+            <p><strong> Sobre el Sistema </strong></p>
+                <p class="text-justify"> El Servicio para el pago automatizado del peaje
+                    <strong> Azulejo</strong> busca reducir esas largas colas en los peajes y ahorrar tiempo a sus usuarios. Funciona a traves de un reconocimiento inteligente de matrículas automovilística, para verificar el saldo correspondiente al tipo de vehiculo y levantar la barra automaticamente al pasar por el canal. Dando continuidad a su Viaje!
+                </p>
+                <hr width="100%"  align="center"/>
+            <p><strong>Billetera Digital</strong></p>
+                <p>Permite realizar recargas de saldo y si tienes dudas sobre tus operaciones, revisa tus movimientos a traves de
+                    <strong>Billetera Digital</strong> donde estara reflejado la fecha y el monto recargado.
+                </p>
+                <hr width="100%"  align="center"/>
+            <p><strong>Opciones de Banco</strong></p>
+                <ul style= "list-style-type: circle;">
+                    <li> <strong> Banco de Venezuela </strong></li>
+                    <li><strong> Otros Bancos </strong></li>
+                </ul>
+        </t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+
+    </t>
+
+     <!-- modal para mas informacion -->
+      <!-- <t t-name="vehicle_toll_admin.modal_digital_toll_info">
+        <t t-set="title">Sobre el Sistema</t>
+        <t t-set="body">
+            <p class="text-justify"> El Servicio para el pago automatizado del peaje <strong> Azulejo</strong> busca reducir esas largas colas en los peajes y ahorrar tiempo a sus usuarios. Funciona a traves de un reconocimiento inteligente de matrículas automovilística, para verificar el saldo correspondiente al tipo de vehiculo y levantar la barra automaticamente al pasar por el canal. Dando continuidad a su Viaje!
+            </p>
+
+        </t>
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t> -->
+
+</templates>
+

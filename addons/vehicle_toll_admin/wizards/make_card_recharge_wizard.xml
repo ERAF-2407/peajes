@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_prepaid_cards_make_recharge_wizard" model="ir.ui.view">
+            <field name="name">vta.prepaid.cards.make.recharge.wizard</field>
+            <field name="model">vta.make.recharge.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <field name="status" invisible="1" />
+                    <field name="wallet_payment_method_shortname" invisible="1" />
+
+                    <group attrs="{'invisible': [('status', '=', 'ok')]}">
+                        <field name="wallet_payment_methods_id" string="Método de pago" required="1" domain="[('available_in_prepaid_recharge', '=', True)]" />
+                        <field name="identification" string="Identificación" required="1" />
+                        <field name="amount" string="Monto" required="1"/>
+                        <field name="reference" string="Referencia" attrs="{'required': [('wallet_payment_method_shortname', '!=', 'EFEC' )]}" />
+                        <field name="payment_date" string="Fecha de Pago" required="1"/>
+                        <field name="card_name" string="Cliente" required="1" readonly="1" />
+                    </group>
+
+                    <div attrs="{'invisible': [('status', '!=', 'ok')]}">
+                        <div class="">
+                            !La recarga se ha realizado exitosamente!.
+                        </div>
+                    </div>
+
+                    <footer>
+                        <button string="Cargar" type="object" name="action_load_recharge" class="btn btn-primary" attrs="{'invisible': [('status', '=', 'ok')]}"/>
+                        <button string="Cerrar" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_vta_prepaid_cards_make_recharge_wizard" model="ir.actions.act_window">
+            <field name="name">Realizar Recarga</field>
+            <field name="res_model">vta.make.recharge.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- View Form -->
+    <record id="vta_detected_vehicle_form_view" model="ir.ui.view">
+        <field name="name">detected.vehicle.form</field>
+        <field name="model">detected.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Detected Vehicle">
+                <sheet>
+                    <group col="4">    
+                        <field name="create_date"/>
+                        <field name="vehicle_type"/>
+                        <field name="scorev"/>     
+                        <field name="plate"/>                    
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View Tree -->
+    <record id="vta_detected_vehicle_form_tree" model="ir.ui.view">
+        <field name="name">detected.vehicle.tree</field>
+        <field name="model">detected.vehicle</field>
+        <field name="arch" type="xml">
+            <tree string="Detected Vehicle">
+                <button string="create" name="multi_create" type="object" class="oe_highlight"/>
+                <field name="date_detection"/>
+                <field name="vehicle_type"/>
+                <field name="scorev"/>
+                <field name="plate"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View search -->
+    <record id="vta_detected_vehicle_form_search" model="ir.ui.view">
+        <field name="name">detected.vehicle.search</field>
+        <field name="model">detected.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Detected Vehicle">
+                <field name="create_date"/>
+                <field name="vehicle_type"/>                
+                <field name="scorev"/>
+                <field name="plate"/> 
+                <filter name="vehicle_type" string="Vehicle Type" context="{'group_by': 'vehicle_type'}" />
+                <filter name="vehicle_id" string="Vehicle" context="{'group_by': 'vehicle_id'}" />
+            </search>
+        </field>
+    </record>
+
+    <record id="vta_detected_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Detected Vehicle</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">detected.vehicle</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="vta_detected_vehicle_form_search"/>
+    </record>
+
+</odoo>

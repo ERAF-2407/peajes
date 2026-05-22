@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_wallet_recharge_vta_group_read_wallet_recharge,vta.wallet.recharge,model_vta_wallet_recharge,vehicle_toll_admin.vta_group_read_wallet_recharge,1,0,0,0
+access_vta_wallet_recharge_local_vta_group_read_wallet_recharge,vta.wallet.instance.recharge,model_vta_wallet_instance_recharge,vehicle_toll_admin.vta_group_read_wallet_recharge,1,0,0,0

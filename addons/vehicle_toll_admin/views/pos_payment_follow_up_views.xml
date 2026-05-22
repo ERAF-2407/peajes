@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_payment_follow_tree_view">
+            <field name="name">vta.pos.payment.follow.up.tree.view</field>
+            <field name="model">vta.pos.payment.follow.up</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" edit="0" create="0" delete="0" duplicate="0">
+                    <field name="date" />
+                    <field name="product_id" />
+                    <field name="pos_payment_method_id" />
+                    <field name="count" />
+                    <field name="amount" />
+                    <field name="company_id" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Search definition -->
+        <record id="vta_payment_follow_view_search" model="ir.ui.view">
+            <field name="name">vta.pos.payment.follow.up.view.search</field>
+            <field name="model">vta.pos.payment.follow.up</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="product_id"/>
+                    <field name="date"/>
+                    <field name="company_id"/>
+                    <group>
+                        <filter string="Company" name="grp_comp" context="{'group_by':'company_id'}"/>
+                        <filter string="Date" name="grp_date" context="{'group_by':'date:day'}"/>
+                        <filter string="Product" name="grp_prod" context="{'group_by':'product_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_payment_follow_action" model="ir.actions.act_window">
+            <field name="name">Toll Payments Follow Up</field>
+            <field name="res_model">vta.pos.payment.follow.up</field>
+            <field name="view_mode">tree</field>
+            <field name="search_view_id" ref="vta_payment_follow_view_search"/>
+            <field name="context">{
+                'search_default_grp_date': 1,
+                'search_default_grp_prod': 1,
+            }</field>
+        </record>
+    </data>
+</odoo>

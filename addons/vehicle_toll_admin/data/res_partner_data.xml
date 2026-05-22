@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+         <record id="res_partner_data" model="res.partner">
+            <field name="name">Generic Client</field>
+            <field name="email">generico@gmail.com</field>
+            <field name="country_id" search="[('code', '=', 'VE')]" />
+        </record>
+        
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'main_partner')]" />
+            <value eval="{'noupdate': False}" />
+        </function>
+
+        <record id="base.main_partner" model="res.partner">
+            <field name="email"></field>
+            <field name="website"></field>
+            <field name="vat">G-20012736-8</field>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/company_default.jpg"/>
+        </record>
+
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'main_partner')]" />
+            <value eval="{'noupdate': True}" />
+        </function>
+    </data>
+</odoo>

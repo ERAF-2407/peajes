@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_pos_payment_follow_up_group_read_payment_follow,vta.pos.payment.follow.up,model_vta_pos_payment_follow_up,vehicle_toll_admin.vta_group_read_payment_follow,1,0,0,0

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_channel_confirmation_wizard_group_open_close_channel,vta.channel.confirmation.wizard.open.close,model_vta_channel_confirmation_wizard,vehicle_toll_admin.group_open_close_channel,1,1,1,0
+access_vta_channel_movement_group_open_close_channel,vta.channel.movement.open.close,model_vta_channel_movement,vehicle_toll_admin.group_open_close_channel,1,1,1,0
+access_vta_pos_auto_config_wizard,vta.pos.auto.config.wizard,model_pos_auto_config_wizard,,1,1,1,1
+access_vta_pos_payment_method_totalization,vta.pos.payment.method.totalization,model_pos_payment_method_totalization,,1,1,1,1

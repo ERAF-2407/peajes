@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Categorizacion de los Productos -->
+        <record model="product.template" id="vta_product_exonered_vehicle">
+            <field name="name">Exonerated</field>
+            <field name="display_name">Exonerado</field>
+            <field name="list_price">0</field>
+            <field name="min_amount" eval="0" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">False</field>
+            <field name="default_code">CCP0000</field>
+            <field name="is_exonered" eval="True" />
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_00_ex.png"/>
+            <field name="sequence" eval="0" />
+        </record>
+
+        <record model="product.template" id="vta_product_light_vehicle">
+            <field name="name">Light Vehicle</field>
+            <field name="display_name">Vehiculo Liviano</field>
+            <field name="list_price">30</field>
+            <field name="min_amount" eval="-30" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0001</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_vl"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_01_vehiculo_liviano.png"/>
+            <field name="sequence" eval="1" />
+        </record>   
+        
+        <record model="product.template" id="vta_product_minibus">
+            <field name="name">Minibus</field>
+            <field name="display_name">Buseta</field>
+            <field name="list_price">30</field>
+            <field name="min_amount" eval="-30" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0002</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_m"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_02_minibus.png"/>
+            <field name="sequence" eval="2" />
+        </record>   
+        
+        <record model="product.template" id="vta_product_BusBuscama">
+            <field name="name">Bus-Buscama</field>
+            <field name="display_name">Bus</field>
+            <field name="list_price">45</field>
+            <field name="min_amount" eval="-45" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0003</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_a"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_03_bus_cama.png"/>            
+            <field name="sequence" eval="3" />
+        </record>   
+
+        <!-- TODO: remover este registro  -->
+        <!-- <record model="product.template" id="vta_product_lcv">
+            <field name="name">Light Weigth Vehicles(360-Plataformas-Grúas-Cabinas)</field>
+            <field name="list_price">130</field>
+            <field name="min_amount" eval="-130" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">False</field>
+            <field name="default_code">CCP0004</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_350"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_04_350.png"/>
+            <field name="active" eval="False" />
+            <field name="sequence" eval="4" />
+        </record> -->
+        <!-- TODO --> 
+
+        <record model="product.template" id="vta_product_lcv_2axles">
+            <field name="name">Light Weigth Vehicles (2 axles)</field>
+            <field name="display_name">Carga Liviana</field>
+            <field name="list_price">200</field>
+            <field name="min_amount" eval="-200" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0005</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_750"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_05_2ejes_l.png"/>
+            <field name="sequence" eval="5" />
+        </record>   
+
+        <record model="product.template" id="vta_product_hlv_2axles">
+            <field name="name">Heavy Load Vehicles (2 axles)</field>
+            <field name="display_name">Carga pesada 2 Ejes</field>
+            <field name="list_price">225</field>
+            <field name="min_amount" eval="-225" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0006</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_c"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_06_2ejes_h.png"/>
+            <field name="sequence" eval="6" />
+        </record>   
+
+        <record model="product.template" id="vta_product_hlv_3axles">
+            <field name="name">Heavy Load Vehicles (3 axles)</field>
+            <field name="display_name">Carga pesada 3 Ejes</field>
+            <field name="list_price">250</field>
+            <field name="min_amount" eval="-250" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0007</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_c"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_07_3ejes.png"/>
+            <field name="sequence" eval="7" />
+        </record>   
+
+        <record model="product.template" id="vta_product_hlv_4axles">
+            <field name="name">Heavy Load Vehicles (4 axles)</field>
+            <field name="display_name">Carga pesada 4 Ejes</field>
+            <field name="list_price">275</field>
+            <field name="min_amount" eval="-275" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0008</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_c"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_08_4ejes.png"/>
+            <field name="sequence" eval="8" />
+        </record>   
+        
+        <record model="product.template" id="vta_product_hlv_5axles">
+            <field name="name">Heavy Load Vehicles (5 axles)</field>
+            <field name="display_name">Carga pesada 5 Ejes</field>
+            <field name="list_price">320</field>
+            <field name="min_amount" eval="-320" />
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0009</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_c"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_09_5ejes.png"/>
+            <field name="sequence" eval="9" />
+        </record>  
+
+        <record model="product.template" id="vta_product_hlv_5axles_more">
+            <field name="name">Heavy Load Vehicles (5 axles or more )</field>
+            <field name="display_name">Carga pesada 6 Ejes</field>
+            <field name="list_price">400</field>
+            <field name="min_amount" eval="-400"/>
+            <field name="purchase_ok">False</field>
+            <field name="available_in_pos">True</field>
+            <field name="default_code">CCP0010</field>
+            <field name="pos_categ_id" ref="vehicle_toll_admin.vta_pos_category_vehicle"/>
+            <field name="vehicle_categ_id" ref="vehicle_toll_admin.vta_category_vehicle_c"/>
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_10_5ejes_mas.png"/>
+            <field name="sequence" eval="10" />
+        </record>  
+
+        <!-- Set update for default products (remove of point of sale list) -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'point_of_sale'), ('name', '=', 'product_product_consumable')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record model="product.template" id="point_of_sale.product_product_consumable">
+            <field name="available_in_pos" eval="False" />
+        </record>
+
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'point_of_sale'), ('name', '=', 'product_product_tip')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record model="product.product" id="point_of_sale.product_product_tip">
+            <field name="available_in_pos" eval="False"/>
+        </record>
+        
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'point_of_sale'), ('name', '=', 'product_product_tip')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+    </data>
+
+    <data>
+
+        <!-- Exonerado -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_exonered_vehicle')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_exonered_vehicle">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_00_ex.png"/>
+            <field name="available_in_pos" eval="False" />
+            <field name="display_name">Exonerado</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_exonered_vehicle')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- Vehiculo ligero -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_light_vehicle')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_light_vehicle">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_01_vehiculo_liviano.png"/>
+            <field name="display_name">Vehiculo Liviano</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_light_vehicle')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- Mini-bus -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_minibus')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_minibus">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_02_minibus.png"/>
+            <field name="display_name">Buseta</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_minibus')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- Buscama -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_BusBuscama')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_BusBuscama">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_03_bus_cama.png"/>  
+            <field name="display_name">Bus</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_BusBuscama')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo ligero de 2 ejes -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_lcv_2axles')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_lcv_2axles">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_05_2ejes_l.png"/>
+            <field name="display_name">Carga Liviana</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_lcv_2axles')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo pesado de 2 ejes -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_2axles')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_hlv_2axles">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_06_2ejes_h.png"/>
+            <field name="display_name">Carga pesada 2 Ejes</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_2axles')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo pesado de 3 ejes -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_3axles')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_hlv_3axles">
+           <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_07_3ejes.png"/>
+            <field name="display_name">Carga pesada 3 Ejes</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_3axles')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo pesado de 4 ejes -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_4axles')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_hlv_4axles">
+           <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_08_4ejes.png"/>
+            <field name="display_name">Carga pesada 4 Ejes</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_4axles')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo pesado de 5 ejes -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_5axles')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_hlv_5axles">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_09_5ejes.png"/>
+            <field name="display_name">Carga pesada 5 Ejes</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_5axles')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+        <!-- vehiculo pesado de 5 ejes o mas -->
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_5axles_more')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record model="product.template" id="vehicle_toll_admin.vta_product_hlv_5axles_more">
+            <field name="image_1920" type="base64" file="vehicle_toll_admin/static/src/img/prod_10_5ejes_mas.png"/>
+            <field name="display_name">Carga pesada 6 Ejes</field>
+        </record>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'vehicle_toll_admin'), ('name', '=', 'vta_product_hlv_5axles_more')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+
+    </data>
+</odoo>

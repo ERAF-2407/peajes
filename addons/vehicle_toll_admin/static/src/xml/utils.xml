@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <!-- Modal footer template  -->
+    <t t-name="vehicle_toll_admin.modal_util_foot">
+        <div class="card-footer d-flex row" style="align-items: self-end;">
+            <div class="col-md-4">
+                <button type="button" class="btn btn-default hide-modal">
+                    <i class="fa fa-times"></i> Close
+                </button>
+            </div>
+            <div class="col-md-4 offset-4" style="text-align: right;">
+                <t t-if="form_attrs and (form_attrs['action'] or form_attrs['no_submit'])">
+                    <t t-if="!confirm">
+                        <t t-set="confirm">Confirm</t>
+                    </t>
+                    <!-- <button type="submit" class="btn btn-success" style="float:right; background-color: #005280;border-color: #005280;"> -->
+                    <button t-att-type="form_attrs['no_submit'] ? 'button' : 'submit'" class="btn az-dark-medium btn-confirm" t-att-disabled="confirm_disabled">
+                        <i class="fa fa-send"></i> <t t-esc="confirm" />
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- Modal evaluate body + foot -->
+    <t t-name="vehicle_toll_admin.modal_util_body_evaluated">
+        <div class="modal-body">
+            <t t-raw="body" />
+        </div>
+        <t t-call="vehicle_toll_admin.modal_util_foot" />
+    </t>
+
+    <!-- Modal base -->
+    <t t-name="vehicle_toll_admin.modal_util_base">
+        <t t-if="!modal_id">
+            <t t-set="modal_id">util_modal</t>
+        </t>
+
+        <div class="modal fade" t-att-id="modal_id" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true" style="display: block !important;">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header header-gradient">
+                        <!-- <h5 class="modal-title" id="modalTitle"><t t-raw="title" /></h5> -->
+                        <button type="button" class="close hide-modal" data-dismiss="modal" aria-label="Close">
+                            <span class="text-white">x</span>
+                        </button>
+                    </div>
+
+                    <t t-if="form_attrs">
+                        <form
+                            method="POST"
+                            class="checkout_autoformat s_website_form"
+                            t-att-action="form_attrs['action']"
+                            t-att-data-model_name="form_attrs['model']"
+                            t-att-data-success_page="form_attrs['success_page']"
+                            t-att-id="form_attrs['id']">
+                            <t t-call="vehicle_toll_admin.modal_util_body_evaluated" />
+                        </form>
+                    </t>
+                    <t t-else="">
+                        <t t-call="vehicle_toll_admin.modal_util_body_evaluated" />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- DataTable boton next -->
+    <t t-name="vehicle_toll_admin.datatableButtonNext">
+        <i class="fa fa-angle-right" />
+    </t>
+    <!-- DataTable boton back -->
+    <t t-name="vehicle_toll_admin.datatableButtonPrevious">
+        <i class="fa fa-angle-left" />
+    </t>
+
+    <!-- Datatable Trs autocompleted -->
+    <t t-name="vehicle_toll_admin.datatableTrAutoCompleted">
+        <t t-set="mapClass" t-value="lastClass == 'odd' ? ['odd', 'even'] : ['even', 'odd']" />
+        <t t-foreach="iteratorTrs" t-as="index">
+            <tr t-att-class="mapClass[index % 2]" style="height: 35px;">
+                <td t-foreach="iteratorTds" t-as="k"> <t t-esc="k" /></td>
+            </tr>
+        </t>
+    </t>
+
+</templates>

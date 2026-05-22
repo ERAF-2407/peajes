@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="data_warehouse_obj_view_tree" model="ir.ui.view">
+            <field name="name">data.warehouse.toll.view.tree</field>
+            <field name="model">data.warehouse.toll</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="name" />
+                    <field name="state" />
+                    <field name="token" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="data_warehouse_obj_view_form" model="ir.ui.view">
+            <field name="name">data.warehouse.toll.view.form</field>
+            <field name="model">data.warehouse.toll</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="state" />
+                            <field name="token" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="data_warehouse_obj_action" model="ir.actions.act_window">
+            <field name="name">daily_collections</field>
+            <field name="res_model">data.warehouse.toll</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+            id="data_warehouse_obj_menu"
+            name="Peajes"
+            sequence="10"
+            action="data_warehouse_obj_action"
+            parent="daily_collections_action_root"
+        />
+
+    </data>
+</odoo>

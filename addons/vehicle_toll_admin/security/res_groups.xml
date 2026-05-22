@@ -1,0 +1,230 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="vta_group_initial_state" model="res.groups">
+            <field name="name">Initial State</field>
+            <field name="toll_hierarchy">0</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_portal')),]"/>
+            <field name="token">6cd1cb469e868f82746c80b18d49a4e58d2b45m6</field>
+        </record>
+
+        <record id="vta_group_manager_1" model="res.groups">
+            <field name="name">Manager 1</field>
+            <field name="toll_hierarchy">6</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_user')),                  
+                (4, ref('vehicle_toll_admin.vta_group_profile_edit')),        
+                (4, ref('vehicle_toll_admin.vta_group_show_users')),  
+                (4, ref('vehicle_toll_admin.vta_group_create_user')), 
+                (4, ref('vehicle_toll_admin.vta_group_show_teams')),                  
+                (4, ref('vehicle_toll_admin.vta_group_create_team')),
+                (4, ref('vehicle_toll_admin.vta_group_write_team')),                  
+                (4, ref('vehicle_toll_admin.vta_group_show_team_turns')),                  
+                (4, ref('vehicle_toll_admin.vta_group_create_team_turn')),                  
+                (4, ref('vehicle_toll_admin.vta_group_write_team_turn')),        
+                (4, ref('vehicle_toll_admin.vta_group_closing_daily_collection')),
+                (4, ref('vehicle_toll_admin.vta_group_download_report_channel')),       
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_access')),
+                (4, ref('vehicle_toll_admin.vta_group_write_channel')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_orders')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_products')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_reports')),
+                (4, ref('vehicle_toll_admin.show_barcodes')),
+                (4, ref('vehicle_toll_admin.show_all_data')),
+                (4, ref('vehicle_toll_admin.show_validate_advances')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+            ]"/>
+            <field name="token">00ca234706df32a03f6921a960ffe11af21bdd4b</field>
+        </record>  
+
+        <record id="vta_group_manager_2" model="res.groups">
+            <field name="name">Manager 2</field>
+            <field name="toll_hierarchy">8</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_user')),                  
+                (4, ref('vehicle_toll_admin.vta_group_manager_1')), 
+            ]"/>
+            <field name="token">01811767eb54e86b8d9a120a630fcaa6cb3454e1</field>
+        </record>
+
+        <record id="vta_group_treasurer" model="res.groups">
+            <field name="name">Treasurer</field>
+            <field name="toll_hierarchy">10</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_user')),       
+                (4, ref('vehicle_toll_admin.vta_group_profile_edit')),
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),       
+                (4, ref('vehicle_toll_admin.vta_group_show_teams')),                  
+                (4, ref('vehicle_toll_admin.vta_group_point_of_Sale')),                  
+                (4, ref('vehicle_toll_admin.vta_group_closing_daily_collection')),
+                (4, ref('vehicle_toll_admin.group_open_close_channel')),
+                (4, ref('vehicle_toll_admin.vta_group_reports_download')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_orders')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_reports')),
+                (4, ref('vehicle_toll_admin.vta_group_read_detector')),
+                (4, ref('vehicle_toll_admin.vta_group_show_team_turns')),
+                (4, ref('vehicle_toll_admin.show_validate_advances')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+                (4, ref('point_of_sale.group_pos_manager')),
+                (4, ref('account.group_account_manager')),
+                (4, ref('hr.group_hr_manager')),
+                (4, ref('vehicle_toll_admin.vta_group_create_wallet_recharge')),
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge')),
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet_recharge')),
+                (4, ref('vehicle_toll_admin.vta_group_show_sales_button'))
+            ]"/>
+            <field name="token">6505c02ee2fcbd41d70232378b14fdaecbe8a0db</field>
+        </record>
+
+        <record id="vta_group_collector" model="res.groups">
+            <field name="name">Collector</field>
+            <field name="toll_hierarchy">15</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_user')),             
+                (4, ref('vehicle_toll_admin.vta_group_point_of_Sale')),
+                (4, ref('vehicle_toll_admin.vta_group_read_vehicle')),
+                (4, ref('vehicle_toll_admin.vta_group_write_vehicle')),
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet')),
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet')),
+                (4, ref('vehicle_toll_admin.vta_group_read_channel')),
+                (4, ref('vehicle_toll_admin.vta_group_read_team')),
+                (4, ref('vehicle_toll_admin.vta_group_read_team_turn')),
+                (4, ref('vehicle_toll_admin.vta_group_read_detected_vehicle_await')),
+                (4, ref('vehicle_toll_admin.vta_group_write_detected_vehicle_await')),
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_movement')),
+                (4, ref('vehicle_toll_admin.vta_group_create_wallet_movement')),
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_recharge')),
+                (4, ref('vehicle_toll_admin.vta_group_write_user')),
+                (4, ref('point_of_sale.group_pos_manager')),
+                (4, ref('account.group_account_manager')),
+                (4, ref('hr.group_hr_manager')),
+            ]"/>
+            <field name="token">c592e1d9dfdbc4b8ee4b44feae84d9ff6bc2eb2b</field>
+        </record>
+
+        <record id="vta_group_driver" model="res.groups">
+            <field name="name">Driver</field>
+            <field name="toll_hierarchy">20</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_portal')),                  
+                (4, ref('vehicle_toll_admin.vta_group_profile_edit')),                  
+                (4, ref('vehicle_toll_admin.vta_group_read_wallet_attachment')),        
+                (4, ref('vehicle_toll_admin.vta_group_management_wallet')),                  
+                (4, ref('vehicle_toll_admin.vta_group_create_vehicle')),                  
+                (4, ref('vehicle_toll_admin.vta_group_write_vehicle')),
+                (4, ref('vehicle_toll_admin.vta_group_unlink_vehicle')),                             
+            ]"/>
+            <field name="token">e116d7dbbc71fdc344ae23d9add2dc1dd16537f5</field>
+        </record>
+
+         <record id="vta_group_administrador" model="res.groups"> 
+            <field name="name">Administrator</field>
+            <field name="toll_hierarchy">1</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('base.group_user')),
+                (4, ref('vehicle_toll_admin.vta_group_manager_1')), 
+                (4, ref('vehicle_toll_admin.vta_group_manager_2')), 
+                (4, ref('vehicle_toll_admin.vta_group_treasurer')), 
+                (4, ref('vehicle_toll_admin.vta_group_collector')),
+                (4, ref('vehicle_toll_admin.vta_group_read_detector')),
+                (4, ref('vehicle_toll_admin.vta_group_show_team_turns')),                 
+                (4, ref('vehicle_toll_admin.vta_group_write_channel')), 
+                (4, ref('vehicle_toll_admin.vta_group_create_res_company')), 
+                (4, ref('vehicle_toll_admin.vta_group_read_res_company')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_res_company')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_res_company')), 
+                (4, ref('vehicle_toll_admin.vta_group_create_detected_vehicle')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_detected_vehicle')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_detected_vehicle')), 
+                (4, ref('vehicle_toll_admin.vta_group_create_user')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_user')),
+                (4, ref('vehicle_toll_admin.vta_group_write_user')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_wallet_movement')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet_movement')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_team_turn')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_wallet_recharge')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_wallet_recharge')), 
+                (4, ref('vehicle_toll_admin.vta_group_create_vehicle_type')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_vehicle_type')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_vehicle_type')), 
+                (4, ref('vehicle_toll_admin.vta_group_create_vehicle_category')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_vehicle_category')), 
+                (4, ref('vehicle_toll_admin.vta_group_write_vehicle_category')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_wallet')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_team_turn')),
+                (4, ref('vehicle_toll_admin.vta_group_create_detected_vehicle_await')), 
+                (4, ref('vehicle_toll_admin.vta_group_unlink_detected_vehicle_await')),
+                (4, ref('vehicle_toll_admin.vta_group_show_channel')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_orders')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_products')),
+                (4, ref('vehicle_toll_admin.menu_point_of_sale_reports')),
+                (4, ref('vehicle_toll_admin.show_barcodes')),
+                (4, ref('vehicle_toll_admin.show_all_data')),
+                (4, ref('vehicle_toll_admin.show_validate_advances')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+                (4, ref('vehicle_toll_admin.vta_group_management_wallet')),
+                (4, ref('point_of_sale.group_pos_manager')),
+                (4, ref('account.group_account_manager')),
+                (4, ref('hr.group_hr_manager')),
+            ]"/>
+            <field name="token">66d558969025ff3c77838f45685d01f560713ab1</field>
+        </record>
+
+        <record id="base.user_admin" model="res.users">
+            <field name="groups_id" eval="[
+                (4, ref('vehicle_toll_admin.vta_group_administrador')),
+                (4, ref('vehicle_toll_admin.vta_group_manager_1')),
+                (4, ref('vehicle_toll_admin.vta_group_manager_2')),
+                (4, ref('vehicle_toll_admin.vta_group_treasurer')),
+                (4, ref('vehicle_toll_admin.vta_group_collector')),
+                (4, ref('vehicle_toll_admin.vta_group_see_account_menu')),
+                (4, ref('vehicle_toll_admin.vta_group_channel_management')),
+                (4, ref('vehicle_toll_admin.vta_group_show_channel')),
+                (4, ref('vehicle_toll_admin.vta_group_detector_management')),
+                (4, ref('vehicle_toll_admin.vta_group_show_payment_follow')),
+                (4, ref('vehicle_toll_admin.show_barcodes')),
+                (4, ref('vehicle_toll_admin.show_all_data')),
+                (4, ref('vehicle_toll_admin.show_validate_advances')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+            ]"/>
+        </record>
+
+        <record id="vta_group_supervisor" model="res.groups">
+            <field name="name">Supervisor</field>
+            <field name="toll_hierarchy">13</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[                  
+                (4, ref('vehicle_toll_admin.vta_group_collector')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+            ]"/>
+            <field name="token">96ce9986ff6f57c60a70bc8bfb5a05e9f02505c9</field>
+        </record>
+
+        <record id="vta_group_auditor" model="res.groups">
+            <field name="name">Audithor</field>
+            <field name="toll_hierarchy">5</field>
+            <field name="category_id" ref="vehicle_toll_admin.vta_module_category_groups"/>
+            <field name="implied_ids" eval="[
+                (4, ref('base.group_user')),     
+                (4, ref('vehicle_toll_admin.vta_group_treasurer')),
+                (4, ref('vehicle_toll_admin.vta_group_collector')),
+                (4, ref('vehicle_toll_admin.show_all_data')),
+                (4, ref('vehicle_toll_admin.show_validate_advances')),
+                (4, ref('vehicle_toll_admin.show_validate_exoneration')),
+                (4, ref('point_of_sale.group_pos_manager')),
+                (4, ref('account.group_account_manager')),
+                (4, ref('hr.group_hr_manager')),
+            ]"/>
+            <field name="token">4f3a1c77939b66539b9d9a7744f982a58dd35f95</field>
+        </record>
+
+    </data>
+</odoo>

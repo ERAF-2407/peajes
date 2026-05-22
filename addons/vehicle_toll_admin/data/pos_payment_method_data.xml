@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<odoo noupdate="1">
+    <!-- Categorizacion de los Productos -->
+    <record model="pos.payment.method" id="vta_wallet_payment_method">
+        <field name="name">Digital Wallet</field>
+        <field name="is_cash_count" eval="False" />
+    </record>
+
+    <record model="pos.payment.method" id="vta_exonerated_payment_method">
+        <field name="name">Exonerated</field>
+        <field name="is_cash_count" eval="False" />
+        <field name="method_type">exonerate</field>
+    </record>
+
+    <record model="pos.payment.method" id="vta_wallet_prepaid_method">
+        <field name="name">Wallet Prepaid</field>
+        <field name="is_cash_count" eval="False" />
+        <field name="method_type">prepaid</field>
+    </record>
+</odoo>

@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<odoo noupdate="1"> 
+	<!-- Cron para actualizacion de toda la data -->
+    <record model="ir.cron" id="cron_all_data_sync">
+        <field name="name">Sync all data</field>
+        <field name="model_id" ref="model_base_synchro"/>
+        <field name="state">code</field>
+        <field name="code">model.action_cron_all_sync()</field>
+        <field name='interval_number'>90</field>
+        <field name='interval_type'>minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True" />
+    </record>
+    
+    <!-- Cron para actualizacion de billetera -->
+    <record model="ir.cron" id="cron_wallets_sync">
+        <field name="name">Wallet Sync</field>
+        <field name="model_id" ref="model_vta_wallet"/>
+        <field name="state">code</field>
+        <field name="code">model.action_cron_sync()</field>
+        <field name='interval_number'>10</field>
+        <field name='interval_type'>minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False" />
+    </record>
+
+    <!-- Cron para actualizacion de billetera prepagada -->
+    <record model="ir.cron" id="cron_wallets_prepaid_sync">
+        <field name="name">Wallet Prepaid Sync</field>
+        <field name="model_id" ref="model_vta_wallet_prepaid"/>
+        <field name="state">code</field>
+        <field name="code">model.action_cron_sync()</field>
+        <field name='interval_number'>10</field>
+        <field name='interval_type'>minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True" />
+    </record>
+
+    <record model="ir.cron" id="cron_payment_follow_self_sync">
+        <field name="name">Payment Follow-Up Self</field>
+        <field name="model_id" ref="model_vta_pos_payment_follow_up"/>
+        <field name="state">code</field>
+        <field name="code">model._create_records()</field>
+        <field name='interval_number'>4</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True" />
+    </record>
+    
+    <record model="ir.cron" id="cron_payment_follow_send_sync">
+        <field name="name">Payment Follow-Up Send</field>
+        <field name="model_id" ref="model_vta_pos_payment_follow_up"/>
+        <field name="state">code</field>
+        <field name="code">model._send_records()</field>
+        <field name='interval_number'>6</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True" />
+    </record>
+
+    <record model="ir.cron" id="cron_warehouse_daily_send_sync">
+        <field name="name">Warehouse daily payments</field>
+        <field name="model_id" ref="model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">model._action_sync_payments()</field>
+        <field name='interval_number'>6</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False" />
+    </record>
+
+</odoo>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Preloaded data -->
+        <!-- BDV data -->
+        <record id="vta_bdv_logo" model="ir.attachment">
+            <field name="name">bdv_logo</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/bdv_logo.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/bdv_logo.png"/>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="vta_attachment_bdv_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_bdv_logo"/>
+            <field name="token">83e74d15269760a074f46db8c40fe725b30613594785e2005c4d32e464613532e7cd934005f3bfdb63067e40e0cebce1</field>
+        </record>
+
+        <record id="vta_bdv_logo_title" model="ir.attachment">
+            <field name="name">bdv_title</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/bdv_title.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/bdv_title.png"/>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="vta_attachment_bdv_title" model="vta.wallet.attachment">
+            <field name="mode">title</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_bdv_logo_title"/>
+        </record>
+
+        <record id="vta_wallet_method_bdv" model="vta.wallet.recharge.method">
+            <field name="name">Banco de Venezuela</field>
+            <field name="short_name">BDV</field>
+            <field name="code">bdv</field>
+            <field name="attachment_ids" eval="[
+                (4, ref('vehicle_toll_admin.vta_attachment_bdv_primary')),              
+                (4, ref('vehicle_toll_admin.vta_attachment_bdv_title')),             
+            ]"/>
+            <field name="active">True</field>
+            <field name="token">66886c5e997dd1a52b19b89c1b224a22075a97ce2519a03e197f3cba9083dd6b61b163f7ecef46d4b090686b7e670e6a</field>
+            <field name="available_in_prepaid_recharge" eval="False" />
+        </record>
+
+        <!-- OTROS data: Otros bancos -->
+        <record id="vta_other_bank_logo" model="ir.attachment">
+            <field name="name">other_bank</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/other_bank.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/other_bank.png"/>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="vta_attachment_other_bank_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_other_bank_logo"/>
+            <field name="token">c4e02a7ba47aac1c762bb153175e7d8accd524d55a9809967a368cf263840c48fad891760b259104a76e8c7603acb79f</field>
+        </record>
+
+        <record id="vta_attachment_other_bank_title" model="vta.wallet.attachment">
+            <field name="mode">title</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_other_bank_logo"/>
+            <field name="token">a34716096bca5888e906cc2bc06863745c3d415db89e3d45416526744542ac593bb1e1257a023ad71060cc33e41a5db0</field>
+        </record>
+
+        <record id="vta_wallet_method_other" model="vta.wallet.recharge.method">
+            <field name="name">Otros Bancos</field>
+            <field name="short_name">OTBCO</field>
+            <field name="code">other_bank</field>
+            <field name="attachment_ids" eval="[
+                (4, ref('vehicle_toll_admin.vta_attachment_other_bank_primary')),                 
+                (4, ref('vehicle_toll_admin.vta_attachment_other_bank_title')),             
+            ]"/>
+            <field name="active">True</field>
+            <field name="token">fb16d6010f6b15fb525feadbcdcb9124cc131643a34b5a23170d60a16fd5e2c0bfe9ef6a543f416809696f2c002c03d6</field>
+            <field name="available_in_prepaid_recharge" eval="False" />
+        </record>
+
+        <record id="seq_vta_wallet_prepaid_sale" model="ir.sequence">
+            <field name="name">Secuencia de Ventas Prepagadas</field>
+            <field name="code">vta.wallet.prepaid.sale</field>
+            <field name="prefix">VENTA/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- OTROS MÉTODOS DE PAGO -->
+
+        <!-- EFECTIVO -->
+        <record id="vta_cash_logo" model="ir.attachment">
+            <field name="name">cash</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/other_bank.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/other_bank.png"/>
+            <field name="public" eval="True"/>
+        </record>
+        <record id="vta_attachment_cash_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_cash_logo"/>
+        </record>
+        <record id="vta_wallet_method_cash" model="vta.wallet.recharge.method">
+            <field name="name">Efectivo</field>
+            <field name="short_name">EFEC</field>
+            <field name="code">cash</field>
+            <field name="attachment_ids" eval="[(4, ref('vehicle_toll_admin.vta_attachment_cash_primary'))]"/>
+            <field name="token">aad6ad5759e02163e4b47323fb76aff85236466c60ebac27b82cc76e58fcae35940b841ffaf4001ed9b1b77542ddcbcc</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- TRANSFERENCIA -->
+        <record id="vta_transfer_logo" model="ir.attachment">
+            <field name="name">transfer</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/other_bank.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/other_bank.png"/>
+            <field name="public" eval="True"/>
+        </record>
+        <record id="vta_attachment_transfer_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_transfer_logo"/>
+        </record>
+        <record id="vta_wallet_method_transfer" model="vta.wallet.recharge.method">
+            <field name="name">Transferencia</field>
+            <field name="short_name">TRANSF</field>
+            <field name="code">transfer</field>
+            <field name="attachment_ids" eval="[(4, ref('vehicle_toll_admin.vta_attachment_transfer_primary'))]"/>
+            <field name="token">198e8d389bbe7c457b417dcb1da1c16de6d01cc184d6a85e39f3de0b489eb73e6acbd4648612a3a0132edffd98024605</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- PAGOMOVIL -->
+        <record id="vta_pagomovil_logo" model="ir.attachment">
+            <field name="name">pagomovil</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/digital_wallet.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/digital_wallet.png"/>
+            <field name="public" eval="True"/>
+        </record>
+        <record id="vta_attachment_pagomovil_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_pagomovil_logo"/>
+        </record>
+        <record id="vta_wallet_method_pagomovil" model="vta.wallet.recharge.method">
+            <field name="name">Pago Móvil</field>
+            <field name="short_name">PGMOV</field>
+            <field name="code">pagomovil</field>
+            <field name="attachment_ids" eval="[(4, ref('vehicle_toll_admin.vta_attachment_pagomovil_primary'))]"/>
+            <field name="token">ed6088e6ba03fc355254d7a588eab3f45f3af453f165cded693966a27f5836d303864d3effb310e2044df63eecb914f9</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- PUNTO DE VENTA -->
+        <record id="vta_pos_logo" model="ir.attachment">
+            <field name="name">pos</field>
+            <field name="type">binary</field>
+            <field name="url">vehicle_toll_admin/static/src/img/other_bank.png</field>
+            <field name="datas" type="base64" file="vehicle_toll_admin/static/src/img/other_bank.png"/>
+            <field name="public" eval="True"/>
+        </record>
+        <record id="vta_attachment_pos_primary" model="vta.wallet.attachment">
+            <field name="mode">primary</field>
+            <field name="attachment_id" ref="vehicle_toll_admin.vta_pos_logo"/>
+        </record>
+        <record id="vta_wallet_method_pos" model="vta.wallet.recharge.method">
+            <field name="name">Punto de Venta</field>
+            <field name="short_name">POS</field>
+            <field name="code">pos</field>
+            <field name="attachment_ids" eval="[(4, ref('vehicle_toll_admin.vta_attachment_pos_primary'))]"/>
+            <field name="token">67ae350dbf3647fa4baf37322698ae2a65b16b545c7a0f138c08124dd156325e1477b215b96466913f4a242441634ce4</field>            
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_wallet_prepaid_tree_view">
+            <field name="name">vta.wallet.prepaid.tree.view</field>
+            <field name="model">vta.wallet.prepaid</field>
+            <field name="arch" type="xml">
+                <tree default_order="amount desc" decoration-danger="not have_passes" decoration-success="have_passes">
+                    <field name="have_passes" invisible="1" />
+                    <field name="client" string="Cliente" />
+                    <field name="identification" />
+                    <field name="amount" />
+                    <field name="pivot_balance" />
+                    <field name="create_date" />
+                    <field name="create_uid" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_wallet_prepad_form_view">
+            <field name="name">vta.wallet.prepaid.form.view</field>
+            <field name="model">vta.wallet.prepaid</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <h1 class="oe_title">
+                            <field name="identification" readonly="1" class="oe_inline"/>
+                        </h1>
+                        <group>
+                            <group string="Informacion de Billetera">
+                                <field name="client" string="Cliente" readonly="1" />
+                                <field name="create_date" string="Creado el" />
+                                <field name="create_uid" string="Registrado por" options="{'no_open': 1}" />
+                            </group>
+                            <group string="Informacion de Saldos">
+                                <field name="pivot_balance" readonly="1" />
+                                <field name="amount" readonly="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Tarjetas">
+                                <field name="card_ids" readonly="1">
+                                    <tree editable="bottom" default_order="create_date desc">
+                                        <field name="card" />
+                                        <field name="barcode" />
+                                        <field name="is_selled" />
+                                        <field name="is_migrated"  readonly="1" />
+                                        <field name="create_date" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Movimientos">
+                                <field name="movement_ids" readonly="1">
+                                    <tree default_order="payment_date desc, create_date desc" decoration-danger="amount &lt; 0" decoration-success="amount &gt; 0">
+                                        <field name="payment_date" />
+                                        <field name="type" />
+                                        <field name="reference" />
+                                        <field name="document" string="Tarjeta" />
+                                        <field name="amount" />
+                                        <field name="create_date" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+         <!-- View Search -->
+        <record id="vta_wallet_prepaid_view_search" model="ir.ui.view">
+            <field name="name">vta.wallet.prepaid.view.search</field>
+            <field name="model">vta.wallet.prepaid</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="client" string="Cliente" />
+                    <field name="identification" />                    
+                    <filter string="Con saldo" name="have_balance" domain="[('amount', '&gt;', 0)]" />
+                    <filter string="Sin saldo" name="no_have_balance" domain="[('amount', '&lt;', 1)]" />
+                </search>
+            </field>
+        </record> 
+
+        <!-- Tarjets tree -->
+        <record model="ir.ui.view" id="vta_wallet_prepaid_card_tree_view">
+            <field name="name">vta.wallet.prepaid.card.tree.view</field>
+            <field name="model">vta.wallet.prepaid.card</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" edit="0" delete="0" create="0">
+                    <field name="wallet_prepaid_id" />
+                    <field name="card" string="Numero"/>
+                    <field name="barcode" />
+                    <field name="create_date" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="vta_wallet_prepaid_card_view_form" model="ir.ui.view">
+            <field name="name">vta.wallet.prepaid.card.view.form</field>
+            <field name="model">vta.wallet.prepaid.card</field>
+            <field name="arch" type="xml">
+                <form edit="0" delete="0" create="0">
+                    <header>
+                        <field name="state" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <h1 class="oe_title">
+                            <field name="card" readonly="1" class="oe_inline"/>
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="wallet_prepaid_id" />
+                                <field name="identification" string="Identificación"/>
+                            </group>
+                            <group>
+                                <field name="barcode" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Search -->
+        <record id="vta_wallet_prepaid_card_view_search" model="ir.ui.view">
+            <field name="name">vta.wallet.prepaid.card.view.search</field>
+            <field name="model">vta.wallet.prepaid.card</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="wallet_prepaid_id" />
+                    <field name="wallet_prepaid_client" string="Cliente" />
+                    <field name="card" string="Numero de Tarjeta" />
+                    <field name="barcode" />
+                    <field name="create_date" interval="month"/>
+                    <filter string="Estado" name="state_group" context="{'group_by': 'state'}" />
+                    <filter string="Creado en" name="create_date" context="{'group_by':'create_date:day'}"/>
+                    <filter name="wallet_prepaid_id" string="Billetera prepagada" context="{'group_by':'wallet_prepaid_id'}" />
+                </search>
+            </field>
+        </record> 
+
+        <record id="vta_wallet_prepaid_act_window" model="ir.actions.act_window">
+            <field name="name">Wallets Prepaid</field>
+            <field name="res_model">vta.wallet.prepaid</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="vta_wallet_prepaid_cards_act_window" model="ir.actions.act_window">
+            <field name="name">Tarjetas</field>
+            <field name="res_model">vta.wallet.prepaid.card</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo> 

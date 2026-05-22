@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- Groups tree view -->
+        <record model="ir.ui.view" id="res_groups_tree_view">
+            <field name="name">res.groups.view</field>
+            <field name="model">res.groups</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>

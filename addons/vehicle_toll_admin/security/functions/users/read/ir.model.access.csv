@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_users_vta_group_read_user,res.users,model_res_users,vehicle_toll_admin.vta_group_read_user,1,0,0,0
+access_res_partner_vta_group_read_user,res.partner,model_res_partner,vehicle_toll_admin.vta_group_read_user,1,0,0,0
+access_vta_change_user_pin_wizard_vta_group_read_user,vta.change.user.pin.wizard.group.read.user,model_vta_change_user_pin_wizard,vehicle_toll_admin.vta_group_read_user,1,0,0,0
+access_vta_change_user_pin_pivot_wizard_vta_group_read_user,vta.change.user.pin.pivot.wizard.group.read.user,model_vta_change_user_pin_pivot_wizard,vehicle_toll_admin.vta_group_read_user,1,0,0,0
+access_ir_config_parameter_collector_read,ir.config.parameter.access.for.collectors.read,model_ir_config_parameter,,1,0,0,0

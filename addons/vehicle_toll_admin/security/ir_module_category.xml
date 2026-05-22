@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<odoo noupdate="0"> 
+    <!-- Categoria Base de Vehicle toll admin -->
+    <record model="ir.module.category" id="vta_module_category_groups">
+        <field name="name">Toll Groups Category</field>
+        <field name="description">Vehicle toll admin Groups Category</field>
+        <field name="sequence">102</field>        
+    </record>    
+    <record model="ir.module.category" id="vta_module_category_function">
+        <field name="name">Toll Functions</field>
+        <field name="description">Vehicle toll admin Functions Category</field>
+        <field name="sequence">202</field>        
+    </record>    
+    <record model="ir.module.category" id="vta_module_category_function_complex">
+        <field name="name">Toll Functions Complex</field>
+        <field name="description">Vehicle toll admin complex implieds funcions</field>
+        <field name="sequence">203</field>     
+    </record>
+    <record model="ir.module.category" id="vta_module_category_menu_access">
+        <field name="name">Toll Menu Access</field>
+        <field name="description">Vehicle toll admin menu access</field>
+        <field name="sequence">204</field>     
+    </record>
+</odoo>

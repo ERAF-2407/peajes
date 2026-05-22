@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vta_pos_order_report_sql_tree_views" model="ir.ui.view">
+        <field name="name">vta.pos.order.report.sql.tree</field>
+        <field name="model">vta.pos.order.report.sql</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_session" />
+                <field name="turn_id" />
+                <field name="pos_config_id" />
+                <field name="product_name" />
+                <field name="payment_method" />
+                <field name="amount" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="vta_view_pos_order_report_sql_pivot" model="ir.ui.view">
+        <field name="name">vta.pos.order.report.sql.pivot</field>
+        <field name="model">vta.pos.order.report.sql</field>
+        <field name="arch" type="xml">
+            <pivot string="Transito Vehicular por Categoria">
+                <field name="pos_config_id" type="col" />
+                <field name="turn_id" type="row"/>
+                <field name="product_name" type="row"/>
+                <field name="payment_method" type="row" />
+                <field name="amount" type="measure"/>
+                <field name="quantity" type="measure"/>
+                <field name="count_exonerate" type="measure"/>
+                <field name="count_prepaid" type="measure"/>
+                <field name="count_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="vta_pos_order_report_sql_search" model="ir.ui.view">
+        <field name="name">vta.pos.order.report.sql.search</field>
+        <field name="model">vta.pos.order.report.sql</field>
+        <field name="arch" type="xml">
+            <search string="Filtros del Reporte">
+                <field name="pos_config_id" />              
+                <field name="turn_id" />
+                <field name="product_name" />
+            </search>
+        </field>
+    </record>
+    
+    <record id="vta_pos_order_report_sql_views" model="ir.actions.act_window">
+        <field name="name">Transito Vehicular por Categoria</field>
+        <field name="res_model">vta.pos.order.report.sql</field>
+        <field name="view_mode">pivot,tree</field>
+        <field name="context"></field>
+        <field name="domain">[('id', '=', 0)]</field>
+        <field name="context">{'measures': ['__count']}</field>
+    </record>
+
+
+    <record id="vta_wizard_period_selector_form_view" model="ir.ui.view">
+        <field name="name">vta.wizard.period.selector.form</field>
+        <field name="model">vta.wizard.period.selector</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="go_today" />
+                    </group>
+                    <group>
+                        <group>
+                            <field name="year" string="Año" attrs="{'invisible': [('go_today', '=', True)], 'required': [('go_today', '=', False)]}" />
+                        </group>
+                        <group>
+                            <field name="month" string="Mes" attrs="{'invisible': [('go_today', '=', True)], 'required': [('go_today', '=', False)]}" />
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button type="object" name="action_go_to" class="oe_highlight" string="Ver" />
+                    <button special="cancel" string="Cerrar" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <record id="vta_period_selection_action" model="ir.actions.act_window">
+        <field name="name">Transito Vehicular por Categoria</field>
+        <field name="res_model">vta.wizard.period.selector</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <!-- <record id="vta_pos_order_report_sql_filter" model="ir.filters">
+        <field name="name">Reporte de Transito</field>
+        <field name="model_id">vta.pos.order.report.sql</field>
+        <field name="user_id" eval="False"/>
+        <field name="is_default" eval="True"/>
+        <field name="context">{
+            'measures': ['__count', '', 'amount_exonerated', 'amount_prepaid']
+        }</field>
+        <field name="action_id" ref="vta_pos_order_report_sql_views"/>
+    </record> -->
+
+</odoo>

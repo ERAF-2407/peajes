@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<menuitem name="AZULEJO" id="vta_custom_root" action="base_custom_view.base_custom_menu_action" sequence="0" />
+
+    <record model="ir.actions.act_window" id="base_custom_view.base_custom_menu_action">
+        <field name="name">AZULEJO</field>
+    </record>
+
+    <!-- Kanban toll -->
+    <data>
+        <record id="custom_menu_admin_toll" model="base.custom.menu">
+            <field name="name">Toll Admin</field>
+            <field name="background_type">color</field>
+            <field name="card_class">bg-ui-gradient</field>
+            <field name="sequence" eval="1" />
+            <field name="background_icon">wrench</field>
+            <field name="groups"></field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+        
+        <!-- local y master -->
+        <record id="custom_menu_admin_toll_company" model="base.custom.action">
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/PEAJE.png</field>
+            <field name="type">info</field>
+            <field name="call">compute_toll_text</field>
+            <field name="sequence" eval="3" />
+            <field name="classes">bg-transparent with-button</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+        
+        <!-- local y master -->
+        <record id="custom_menu_auto_payment_drivers" model="base.custom.action">
+            <field name="name">Drivers</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">id-card-o</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_drivers_act_window</field>
+            <field name="sequence" eval="8" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <!-- local y master -->
+        <record id="custom_menu_admin_user_list" model="base.custom.action">
+            <field name="name">Users</field>
+            <field name="show_name" eval="True" />
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">users</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_res_users_act_window</field>
+            <field name="sequence" eval="9" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_show_users</field>
+        </record>
+        
+        <!-- local -->
+        <record id="custom_menu_admin_user_create" model="base.custom.action">
+            <field name="name">Add User</field>
+            <field name="show_name" eval="True" />
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">user-plus</field>
+            <field name="type">object</field>
+            <field name="call">action_form_create_user</field>
+            <field name="sequence" eval="10" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_create_users</field>
+        </record>
+
+        <record id="custom_menu_pos_turn" model="base.custom.action">
+            <field name="name">Turns</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/TURNOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_team_turn_action</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_show_team_turns</field>
+        </record>
+
+        <record id="custom_menu_admin_parameters" model="base.custom.action">
+            <field name="name">System</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/PARAMETROS.png</field>
+            <field name="type">action</field>
+            <field name="call">base.ir_config_list_action</field>
+            <field name="sequence" eval="30" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_users_administrator_card" model="base.custom.action">
+            <field name="name">Tarjetas de administración</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">credit-card</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_users_administrator_card_action</field>
+            <field name="sequence" eval="35" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_show_users</field>
+        </record>
+
+        <record id="custom_menu_auto_payment_recharge_m" model="base.custom.action">
+            <field name="name">Recharge Method</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">handshake-o</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_recharge_method_act_window</field>
+            <field name="sequence" eval="40" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_prices_list_prepaid_card" model="base.custom.action">
+            <field name="name">Precios</field>
+            <field name="menu_id" ref="custom_menu_admin_toll"/>
+            <field name="icon">th-list</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_prepaid_pricelist_cards_act_window</field>
+            <field name="sequence" eval="45"/>
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+
+        <record id="custom_menu_admin_toll_settings" model="base.custom.action">
+            <field name="name">Settings</field>
+            <field name="menu_id" ref="custom_menu_admin_toll" />
+            <field name="icon">cog</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_vta_configuration</field>
+            <field name="sequence" eval="100" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+    </data>
+
+    <!-- Kanban de pos -->
+    <data>
+        <record id="custom_menu_pos" model="base.custom.menu">
+            <field name="name">Point of Sale</field>
+            <field name="sequence" eval="5" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-dark</field>
+            <field name="background_icon">tablet</field>
+            <field name="groups"></field>
+        </record>
+
+        <record id="custom_menu_pos_dashboard" model="base.custom.action">
+            <field name="name">Channels</field>
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/color/ROAD.png</field>
+            <field name="type">action</field>
+            <field name="call">point_of_sale.action_pos_config_kanban</field>
+            <field name="sequence" eval="0" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups"></field>
+        </record>
+        
+        <record id="custom_menu_pos_amount_today" model="base.custom.action">
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="type">info</field>
+            <field name="call">compute_today_amount_text</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-transparent w100</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_config" model="base.custom.action">
+            <field name="name">Settings</field>
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="icon">cog</field>
+            <field name="type">action</field>
+            <field name="call">point_of_sale.action_pos_config_pos</field>
+            <field name="sequence" eval="19" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_orders_today" model="base.custom.action">
+            <field name="name">Cobros</field>
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="icon">shopping-cart</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_order_today</field>
+            <field name="sequence" eval="10" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</field>
+        </record>
+
+        <record id="custom_menu_pos_payment_today" model="base.custom.action">
+            <field name="name">Payments</field>
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="icon">money</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_payment_today</field>
+            <field name="sequence" eval="15" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</field>
+        </record>
+
+        <record id="custom_menu_pos_payment_today_exonerated" model="base.custom.action">
+            <field name="name">Exonerated</field>
+            <field name="menu_id" ref="custom_menu_pos" />
+            <field name="icon">exclamation-circle</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_payment_today_exonerated</field>
+            <field name="sequence" eval="18" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</field>
+        </record>
+    </data>
+
+    <data>
+        <record id="custom_menu_treasury" model="base.custom.menu">
+            <field name="name">Treasury</field>
+            <field name="sequence" eval="6" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-dark</field>
+            <field name="background_icon">archive</field>
+        </record>
+
+        <record id="custom_menu_pos_session_to_close" model="base.custom.action">
+            <field name="name">Box closure</field>
+            <field name="menu_id" ref="custom_menu_treasury" />
+            <field name="icon">external-link</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_pos_session_to_close</field>
+            <field name="sequence" eval="1" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_session_today" model="base.custom.action">
+            <field name="name">Cierres del Dia de Hoy</field>
+            <field name="menu_id" ref="custom_menu_treasury" />
+            <field name="icon">archive</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_session_today_closures</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_advances_todayy" model="base.custom.action">
+            <field name="name">Avances del Dia de Hoy</field>
+            <field name="menu_id" ref="custom_menu_treasury" />
+            <field name="icon">ticket</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_payment_today_advances</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+    </data>
+    
+
+    <!-- Kanban de advanced options -->
+    <!-- ADMINISTRAR PUNTO DE VENTA -->
+    <data>
+        <record id="custom_menu_pos_advanced" model="base.custom.menu">
+            <field name="name">Point of Sale Admin</field>
+            <field name="sequence" eval="10" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-dark</field>
+            <field name="background_icon">television</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+
+
+
+        <record id="custom_menu_admin_product_show" model="base.custom.action">
+            <field name="name">Products</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">car</field>
+            <field name="type">action</field>
+            <field name="call">point_of_sale.product_template_action_pos_product</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_products</field>
+        </record>
+
+        <record id="custom_menu_admin_product_prices" model="base.custom.action">
+            <field name="name">Prices</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">diamond</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.product_template_action_prices</field>
+            <field name="sequence" eval="6" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_products</field>
+        </record>
+
+        <record id="custom_menu_pos_payment_method" model="base.custom.action">
+            <field name="name">Payment Methods</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">handshake-o</field>
+            <field name="type">action</field>
+            <field name="call">point_of_sale.action_pos_payment_method_form</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>        
+        
+        <record id="custom_menu_admin_denomination" model="base.custom.action">
+            <field name="name">Denominations</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">database</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.pos_denomination_actionn</field>
+            <field name="sequence" eval="22" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_follow_up" model="base.custom.action">
+            <field name="name">Follow Up</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">line-chart</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_payment_follow_action</field>
+            <field name="sequence" eval="18" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_res_bank" model="base.custom.action">
+            <field name="name">Bancos</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">bank</field>
+            <field name="type">object</field>
+            <field name="call">action_res_bank_views</field>
+            <field name="sequence" eval="30" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_auditor</field>
+        </record>
+
+        <record id="custom_menu_vta_deposits" model="base.custom.action">
+            <field name="name">Depositos</field>
+            <field name="menu_id" ref="custom_menu_pos_advanced" />
+            <field name="icon">book</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_vta_deposits</field>
+            <field name="sequence" eval="29" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_auditor</field>
+        </record>
+    </data>
+
+    <!-- Kanban pos analytic -->
+    <data>
+        <record id="custom_menu_pos_analytic" model="base.custom.menu">
+            <field name="name">Analytic</field>
+            <field name="sequence" eval="7" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-dark</field>
+            <field name="background_icon">sort-amount-asc</field>
+        </record>
+
+        <!-- TODO: OPTIMIZAR CONSULTA -->
+        <!-- <record id="custom_menu_pos_amount_info" model="base.custom.action">
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="type">info</field>
+            <field name="call">compute_analytic_text</field>
+            <field name="sequence" eval="50" />
+            <field name="classes">w100 bg-transparent</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record> -->
+
+        <record id="custom_menu_pos_session" model="base.custom.action">
+            <field name="name">Closures</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">archive</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_session_users_filter</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_orders" model="base.custom.action">
+            <field name="name">Cobros</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">shopping-cart</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_order_user_filtered</field>
+            <field name="sequence" eval="10" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</field>
+        </record>
+
+        <record id="custom_menu_pos_payment" model="base.custom.action">
+            <field name="name">Payments</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">money</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_payment_user_filtered</field>
+            <field name="sequence" eval="15" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_orders</field>
+        </record>
+
+        <record id="custom_menu_pos_advancess" model="base.custom.action">
+            <field name="name">Cargar Avances</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">ticket</field>
+            <field name="type">object</field>
+            <field name="call">action_pos_payment_users_advances</field>
+            <field name="sequence" eval="16" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_closing_daily_collection</field>
+        </record>
+
+        <record id="custom_menu_pos_advance_incidences" model="base.custom.action">
+            <field name="name">Cargar Avances por Incidencia</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">ticket</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_advance_wizard_act_window</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-danger</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+
+        <record id="custom_menu_pos_order_report_sql" model="base.custom.action">
+            <field name="name">Reporte de Transito</field>
+            <field name="menu_id" ref="custom_menu_pos_analytic" />
+            <field name="icon">bar-chart</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_period_selection_action</field>
+            <field name="sequence" eval="22" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups"></field>
+        </record>       
+    </data>
+
+    <!-- Kanban reports -->
+    <data>
+        <record id="custom_menu_report" model="base.custom.menu">
+            <field name="name">Reports</field>
+            <field name="sequence" eval="12" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-medium</field>
+            <field name="background_icon">file</field>
+            <field name="groups"></field>
+        </record>
+
+        <record id="custom_menu_report_detailed_traffic" model="base.custom.action">
+            <field name="name">Trafico Detallado</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.report_detailed_traffic_action</field>
+            <field name="sequence" eval="29" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <!-- <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_reports</field> -->
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor</field>
+        </record>
+
+        <record id="custom_menu_report_vehicles_flow" model="base.custom.action">
+            <field name="name">F.V</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.report_vehicular_flow_action</field>
+            <field name="sequence" eval="24" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <!-- <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_reports</field> -->
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor</field>
+        </record>
+
+        <record id="custom_menu_report_vehicle_traffic_gross_revenue" model="base.custom.action">
+            <field name="name">F.V. e I.B.D.</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vehicle_traffic_gross_revenue_action</field>
+            <field name="sequence" eval="25" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor</field>
+        </record>
+
+        <!-- Mejorar y terminar -->
+        <!-- <record id="custom_menu_consolidated_payment_method" model="base.custom.action">
+            <field name="name">Cons. Método de pago</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.consolidated_payment_method_action</field>
+            <field name="sequence" eval="35" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor</field>
+        </record> -->
+
+        <record id="custom_menu_report_turn" model="base.custom.action">
+            <field name="name">Cier. Turnos</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.view_vta_turn_report_wizard_act_window</field>
+            <field name="sequence" eval="1" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor,vehicle_toll_admin.vta_group_treasurer</field>
+        </record>
+
+        <record id="custom_menu_report_general" model="base.custom.action">
+            <field name="name">Cons. General</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.view_vta_report_general_wizard_act_windows</field>
+            <field name="sequence" eval="30" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_manager_1,vehicle_toll_admin.vta_group_auditor</field>
+
+        </record>
+        <record id="custom_menu_depositov" model="base.custom.action">
+            <field name="name">Deposito</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_report_deposit_wizard_action</field>
+            <field name="sequence" eval="50" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.menu_point_of_sale_reports</field>
+        </record>
+
+        <!-- Reporte Global -->
+
+        <record id="custom_menu_global_report" model="base.custom.action">
+            <field name="name">Reporte Global</field>
+            <field name="menu_id" ref="custom_menu_report" />
+            <field name="icon">globe</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.report_global_action</field>
+            <field name="sequence" eval="60" />
+            <field name="classes">bg-success</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+        
+
+    </data>
+    
+    <!-- Kanban Wallet prepaid -->
+    <data>
+        <record id="custom_menu_wallet_prepaid" model="base.custom.menu">
+            <field name="name">Wallet Prepaid</field>
+            <field name="sequence" eval="11" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-medium</field>
+            <field name="background_icon">barcode</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_treasurer</field>
+        </record>
+
+        <record id="custom_menu_wallet_prepaid_wallets" model="base.custom.action">
+            <field name="name">Billeteras</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/BILLETERAS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_prepaid_act_window</field>
+            <field name="sequence" eval="1" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+
+        <record id="custom_menu_wallet_prepaid_card" model="base.custom.action">
+            <field name="name">Tarjetas</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">credit-card</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_prepaid_cards_act_window</field>
+            <field name="sequence" eval="3" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_auditor,vehicle_toll_admin.vta_group_treasurer</field>
+        </record>  
+
+        <record id="custom_menu_prepaid_payment_movements" model="base.custom.action">
+            <field name="name">Movimientos</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/MOVIMIENTOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_movement_prepaid_act_window</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_show_sales_button</field>
+        </record>
+
+        <record id="custom_menu_wallet_recharge" model="base.custom.action">
+            <field name="name">Recargar Saldo</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">globe</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_vta_prepaid_cards_make_recharge_wizard</field>
+            <field name="sequence" eval="13" />
+            <field name="classes">bg-success</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.show_recharge_button</field>
+        </record>
+
+        <record id="custom_menu_wallet_instance_list" model="base.custom.action">
+            <field name="name">Recargas de Saldo</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/RECARGA.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_instance_act_window</field>
+            <field name="sequence" eval="15" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.show_recharge_button</field>
+        </record>
+
+        <!-- recargas en master -->
+        <record id="custom_menu_wallet_prepaid_recharge" model="base.custom.action">
+            <field name="name">Recargas</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/RECARGA.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_recharge_prepaid_act_window</field>
+            <field name="sequence" eval="16" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+
+        <!-- recargas en master -->
+        <record id="custom_menu_masive_payments" model="base.custom.action">
+            <field name="name">Pagos Masivos</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/REPORTE-PAGOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_vta_prepaid_cards_load_file</field>
+            <field name="sequence" eval="17" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador</field>
+        </record>
+
+        <record id="custom_menu_prepaid_card_sales" model="base.custom.action">
+            <field name="name">Registrar Venta</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid" />
+            <field name="icon">tags</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.action_vta_prepaid_card_sale_transaction_wizard</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_show_sales_button</field>
+        </record>
+
+        <record id="custom_menu_view_prepaid_card_sales" model="base.custom.action">
+            <field name="name">Ventas</field>
+            <field name="menu_id" ref="custom_menu_wallet_prepaid"/>
+            <field name="icon">cart-arrow-down</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_menu_prepaid_card_sale_act_window</field>
+            <field name="sequence" eval="30"/>
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system,vehicle_toll_admin.vta_group_administrador,vehicle_toll_admin.vta_group_show_sales_button</field>
+        </record>
+    </data>
+
+
+    <!-- kanban Automatized payment -->
+    <data>
+        <record id="custom_menu_auto_payment" model="base.custom.menu">
+            <field name="name">Automatized Payments</field>
+            <field name="sequence" eval="13" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-blue</field>
+            <field name="background_icon">key</field>
+        </record>
+
+        <record id="custom_menu_auto_payment_wallet" model="base.custom.action">
+            <field name="name">Wallets</field>
+            <field name="menu_id" ref="custom_menu_auto_payment" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/BILLETERAS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_act_window</field>
+            <field name="sequence" eval="0" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_auto_payment_recharge" model="base.custom.action">
+            <field name="name">Recharge</field>
+            <field name="menu_id" ref="custom_menu_auto_payment" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/RECARGA.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_recharge_act_window</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_auto_payment_movements" model="base.custom.action">
+            <field name="name">Movements</field>
+            <field name="menu_id" ref="custom_menu_auto_payment" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/MOVIMIENTOS.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_wallet_movement_act_window</field>
+            <field name="sequence" eval="8" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+        
+        <record id="custom_menu_auto_payment_vehicles" model="base.custom.action">
+            <field name="name">Vehicles</field>
+            <field name="menu_id" ref="custom_menu_auto_payment" />
+            <field name="icon">car</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_vehicle_info_action</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_auto_payment_vehicles_brand" model="base.custom.action">
+            <field name="name">Vehicles Brand</field>
+            <field name="menu_id" ref="custom_menu_auto_payment" />
+            <field name="icon">grav</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_vehicle_brand_action</field>
+            <field name="sequence" eval="100" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+    </data>
+
+    <!-- Kanban para Arpia -->
+    <data>
+        <record id="custom_menu_arpia" model="base.custom.menu">
+            <field name="name">Arpia</field>
+            <field name="sequence" eval="15" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-ui-light</field>
+            <field name="background_icon">video-camera</field>
+            <field name="groups"></field>
+        </record>
+
+        <record id="custom_menu_arpia_detection" model="base.custom.action">
+            <field name="name">Detections</field>
+            <field name="menu_id" ref="custom_menu_arpia" />
+            <field name="icon">/vehicle_toll_admin/static/src/img/icon/black/DETECCIONES.png</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_detected_vehicle_action</field>
+            <field name="sequence" eval="10" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_arpia_detection_log" model="base.custom.action">
+            <field name="name">Logs</field>
+            <field name="menu_id" ref="custom_menu_arpia" />
+            <field name="icon">history</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_detected_vehicle_await_action</field>
+            <field name="sequence" eval="15" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_arpia_devices" model="base.custom.action">
+            <field name="name">Devices</field>
+            <field name="menu_id" ref="custom_menu_arpia" />
+            <field name="icon">usb</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_detector_action_window</field>
+            <field name="sequence" eval="30" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+    </data>
+
+    <!-- Kanban sync -->
+    <data>
+        <record id="custom_menu_sync" model="base.custom.menu">
+            <field name="name">Sync</field>
+            <field name="sequence" eval="18" />
+            <field name="background_type">color</field>
+            <field name="card_class">bg-gradient-blue</field>
+            <field name="background_icon">rss</field>
+            <field name="groups"></field>
+        </record>
+
+        <record id="custom_menu_sync_server" model="base.custom.action">
+            <field name="name">Master</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">database</field>
+            <field name="type">object</field>
+            <field name="call">action_form_master_server</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_sync_objects" model="base.custom.action">
+            <field name="name">Objects</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">server</field>
+            <field name="type">action</field>
+            <field name="call">base_synchro.action_transfer_tree</field>
+            <field name="sequence" eval="7" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+    
+        <record id="custom_menu_sync_all_data" model="base.custom.action">
+            <field name="name">All Data</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">cloud-download</field>
+            <field name="type">object</field>
+            <field name="call">action_form_cron_sync_all</field>
+            <field name="sequence" eval="10" />
+            <field name="show_name" eval="True" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_sync_wallet" model="base.custom.action">
+            <field name="name">Wallet</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">refresh</field>
+            <field name="type">object</field>
+            <field name="call">action_form_cron_sync_wallet</field>
+            <field name="sequence" eval="12" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_sync_wallet_prepaid" model="base.custom.action">
+            <field name="name">Wallet Prepaid</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">refresh</field>
+            <field name="type">object</field>
+            <field name="call">action_form_cron_sync_wallet_prepaid</field>
+            <field name="sequence" eval="12" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_sync_payment_follow" model="base.custom.action">
+            <field name="name">Send Payments</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">bar-chart</field>
+            <field name="type">object</field>
+            <field name="call">action_form_cron_sync_send_follow</field>
+            <field name="sequence" eval="15" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+        <record id="custom_menu_data_warehouse" model="base.custom.action">
+            <field name="name">Warehouse</field>
+            <field name="menu_id" ref="custom_menu_sync" />
+            <field name="icon">server</field>
+            <field name="type">object</field>
+            <field name="call">action_form_data_warehouse</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+
+    </data>
+
+    <!-- Kanban preferences -->
+    <data>
+        <record id="custom_menu_preferences" model="base.custom.menu">
+            <field name="name">Preferences</field>
+            <field name="background_type">color</field>
+            <field name="card_class">bg-ui-gradient</field>
+            <field name="sequence" eval="100" />
+            <field name="background_icon">cog</field>
+        </record>
+        
+        <record id="custom_menu_username_info" model="base.custom.action">
+            <field name="menu_id" ref="custom_menu_preferences" />
+            <field name="type">info</field>
+            <field name="call">compute_preference_text</field>
+            <field name="sequence" eval="20" />
+            <field name="classes">bg-transparent</field>
+            <field name="width">w100</field>
+        </record>
+
+        <record id="custom_menu_admin_profile" model="base.custom.action">
+            <field name="name">Profile</field>
+            <field name="menu_id" ref="custom_menu_preferences" />
+            <field name="icon">user-circle</field>
+            <field name="type">action</field>
+            <field name="call">vehicle_toll_admin.vta_res_users_profie_act_server</field>
+            <field name="sequence" eval="1" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+        </record>
+
+        <record id="custom_menu_admin_mode" model="base.custom.action">
+            <field name="name">Knight Mode</field>
+            <field name="menu_id" ref="custom_menu_preferences" />
+            <field name="icon">toggle-on</field>
+            <field name="type">js</field>
+            <field name="call">action_toggle_mode</field>
+            <field name="sequence" eval="5" />
+            <field name="classes">bg-white</field>
+            <field name="width">w25</field>
+            <field name="groups">base.group_system</field>
+        </record>
+    </data>
+
+</odoo>

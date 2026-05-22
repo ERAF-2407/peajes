@@ -1,0 +1,640 @@
+<?xml version="1.0"?>
+<odoo>
+	<data noupdate="1">
+		<!-- Configuracion base server -->
+	    <record model="base.synchro.server" id="base_remote_synchro_server">
+	    	<field name="name">Remote Server</field>
+	    	<field name="login">admin</field>
+	    	<field name="password">admin</field>
+	    	<field name="server_url">0.0.0.0</field>
+	    	<field name="server_port" eval="8069" />
+	    	<field name="server_db">restored</field>
+			<field name="type">master</field>
+	    </record>
+
+		<!-- Configuracion base data Warehouse -->
+	    <record model="base.synchro.server" id="data_warehouse">
+	    	<field name="name">Warehouse</field>
+	    	<field name="login">admin</field>
+	    	<field name="password">admin</field>
+	    	<field name="server_url">http://182.19.0.1:8022</field>
+	    	<field name="server_port" eval="8095" />
+	    	<field name="server_db">restored</field>
+			<field name="type">warehouse</field>
+	    </record>
+
+
+	    <!-- Objetos -->
+	    <record model="base.synchro.obj" id="synchro_object_company_u">
+	    	<field name="name">Company</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.company')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="register" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_nomenclature_id">
+	    	<field name="name">nomenclature_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	   	<record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_resource_calendar_id">
+	    	<field name="name">resource_calendar_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	   	<record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_parent_id">
+	    	<field name="name">parent_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_user_ids">
+	    	<field name="name">user_ids</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_paperformat_id">
+	    	<field name="name">paperformat_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_external_report_layout_id">
+	    	<field name="name">external_report_layout_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_create_uid">
+	    	<field name="name">create_uid</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_resource_calendar_id">
+	    	<field name="name">resource_calendar_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_write_uid">
+	    	<field name="name">write_uid</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_internal_transit_location_id">
+	    	<field name="name">internal_transit_location_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_stock_mail_confirmation_template_id">
+	    	<field name="name">stock_mail_confirmation_template_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_stock_sms_confirmation_template_id">
+	    	<field name="name">stock_sms_confirmation_template_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_chart_template_id">
+	    	<field name="name">chart_template_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_default_cash_difference_income_account_id">
+	    	<field name="name">default_cash_difference_income_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_default_cash_difference_expense_account_id">
+	    	<field name="name">default_cash_difference_expense_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_account_sale_tax_id">
+	    	<field name="name">account_sale_tax_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_account_purchase_tax_id">
+	    	<field name="name">account_purchase_tax_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_tax_cash_basis_journal_id">
+	    	<field name="name">tax_cash_basis_journal_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_income_currency_exchange_account_id">
+	    	<field name="name">income_currency_exchange_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_expense_currency_exchange_account_id">
+	    	<field name="name">expense_currency_exchange_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_property_stock_account_input_categ_id">
+	    	<field name="name">property_stock_account_input_categ_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_expense_currency_exchange_account_id">
+	    	<field name="name">expense_currency_exchange_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_property_stock_account_output_categ_id">
+	    	<field name="name">property_stock_account_output_categ_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_property_stock_valuation_account_id">
+	    	<field name="name">property_stock_valuation_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_incoterm_id">
+	    	<field name="name">incoterm_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_account_opening_move_id">
+	    	<field name="name">account_opening_move_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_expense_currency_exchange_account_id">
+	    	<field name="name">expense_currency_exchange_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_account_opening_journal_id">
+	    	<field name="name">account_opening_journal_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_account_default_pos_receivable_account_id">
+	    	<field name="name">account_default_pos_receivable_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_expense_accrual_account_id">
+	    	<field name="name">expense_accrual_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_revenue_accrual_account_id">
+	    	<field name="name">revenue_accrual_account_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_company_avoid_accrual_default_journal_id">
+	    	<field name="name">accrual_default_journal_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_company_u" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_partner_u">
+	    	<field name="name">Res Partner (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.partner')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="register" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_user_id">
+	    	<field name="name">user_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_title">
+	    	<field name="name">title</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_parent_id">
+	    	<field name="name">parent_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_same_vat_partner_id">
+	    	<field name="name">same_vat_partner_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_category_id">
+	    	<field name="name">category_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_industry_id">
+	    	<field name="name">industry_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_company_id">
+	    	<field name="name">company_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_commercial_partner_id">
+	    	<field name="name">commercial_partner_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_self">
+	    	<field name="name">self</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_create_uid">
+	    	<field name="name">create_uid</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_write_uid">
+	    	<field name="name">write_uid</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_activity_user_id">
+	    	<field name="name">activity_user_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_activity_type_id">
+	    	<field name="name">activity_type_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_message_partner_ids">
+	    	<field name="name">message_partner_ids</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_message_channel_ids">
+	    	<field name="name">message_channel_ids</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_message_main_attachment_id">
+	    	<field name="name">message_main_attachment_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_channel_ids">
+	    	<field name="name">channel_ids</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_stock_customer">
+	    	<field name="name">property_stock_customer</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_stock_supplier">
+	    	<field name="name">property_stock_supplier</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_product_pricelist">
+	    	<field name="name">property_product_pricelist</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_website_i">
+	    	<field name="name">website_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_visitor_id">
+	    	<field name="name">visitor_id</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_account_payable_i">
+	    	<field name="name">property_account_payable_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_account_receivable_i">
+	    	<field name="name">property_account_receivable_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_account_position_i">
+	    	<field name="name">property_account_position_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_payment_term_i">
+	    	<field name="name">property_payment_term_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    <record model="base.synchro.obj.avoid" id="synchro_object_partner_avoid_property_supplier_payment_term_i">
+	    	<field name="name">property_supplier_payment_term_i</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_partner_u" />
+	    </record>
+	    
+	    <record model="base.synchro.obj" id="synchro_object_group_d">
+	    	<field name="name">Groups (d)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.groups')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="True" />
+	    </record>
+	    
+	    <record model="base.synchro.obj" id="synchro_object_group_u">
+	    	<field name="name">Groups (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.groups')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_vehicle_brand">
+	    	<field name="name">Vehicles Brands</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.vehicle.brand')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="True" />
+	    </record>
+	    <record model="base.synchro.obj" id="synchro_object_vehicle_type">
+	    	<field name="name">Vehicles Type</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.vehicle.type')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_products">
+	    	<field name="name">Products</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'product.template')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">0</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="register" eval="True" />
+	    	<field name="update" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_detectors">
+	    	<field name="name">Detectors</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.detector')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">10</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_detector_config_d">
+	    	<field name="name">Detectors Configs (d)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.detector.config')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">11</field>
+	    	<field name="domain">[('detector_id.company_id.token', '=', self.company_id.token)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_detector_config_u">
+	    	<field name="name">Detectors Configs (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.detector.config')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">13</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_channels">
+	    	<field name="name">Channels</field>
+	    	<field name="active" eval="False" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.channel')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">20</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_partner">
+	    	<field name="name">Partners</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.partner')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">30</field>
+	    	<field name="domain">[('synchronizable', '=', True)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_users">
+	    	<field name="name">Users</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'res.users')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">33</field>
+	    	<field name="domain">[('synchronizable', '=', True)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+<!-- 	   	<record model="base.synchro.obj" id="synchro_object_pos_session">
+	    	<field name="name">Pos Session</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'pos.session')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">30</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    </record>
+ -->
+<!-- 	   	<record model="base.synchro.obj" id="synchro_object_pos_order">
+	    	<field name="name">Pos Order</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'pos.order')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">33</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    </record> -->
+
+<!-- 	   	<record model="base.synchro.obj" id="synchro_object_pos_payment">
+	    	<field name="name">Pos Payment</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'pos.payment')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">35</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    </record> -->
+
+	    <record model="base.synchro.obj" id="synchro_object_wallet">
+	    	<field name="name">Wallet</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">50</field>
+	    	<field name="domain">[('user_id.group_id', '=', self.env.ref('vehicle_toll_admin.vta_group_driver').id)]</field>
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+	   	<record model="base.synchro.obj.avoid_massive" id="synchro_object_wallet_avoid_balance">
+	    	<field name="name">balance</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_wallet" />
+	    </record>
+
+	    <record model="base.synchro.obj.avoid_massive" id="synchro_object_wallet_avoid_pivot_balance">
+	    	<field name="name">pivot_balance</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_wallet" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_wallet_recharge">
+	    	<field name="name">Wallet Recharge</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.recharge')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">52</field>
+	    	<field name="domain">[('user_id.group_id', '=', self.env.ref('vehicle_toll_admin.vta_group_driver').id)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_wallet_movements_d">
+	    	<field name="name">Wallet Movements (d)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.movement')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">54</field>
+	    	<field name="domain">[('user_id.group_id', '=', self.env.ref('vehicle_toll_admin.vta_group_driver').id)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_wallet_movements_u">
+	    	<field name="name">Wallet Movements (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.movement')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">55</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+
+	    <record model="base.synchro.obj" id="synchro_object_vehicle">
+	    	<field name="name">Vehicles</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.vehicle')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">60</field>
+			<field name="domain">[('owner_id.group_id', '=', self.env.ref('vehicle_toll_admin.vta_group_driver').id)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+
+	    <record model="base.synchro.obj" id="synchro_object_detected_vehicle">
+	    	<field name="name">Detected Vehicle</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'detected.vehicle')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">63</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    </record>
+		
+		<record model="base.synchro.obj" id="synchro_object_products_u">
+	    	<field name="name">Products (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'product.template')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">69</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="False" />
+	    </record>
+
+		<record model="base.synchro.obj" id="synchro_object_payment_method_u">
+	    	<field name="name">Payment method (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'pos.payment.method')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">69</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="register" eval="False" />
+	    	<field name="update" eval="False" />
+	    </record>
+
+		<record model="base.synchro.obj" id="synchro_object_pos_payment_follow_up">
+	    	<field name="name">Payment Follow-Up</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.pos.payment.follow.up')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">70</field>
+			<field name="domain">[('synchronized', '=', False)]</field>
+	    	<field name="avoid_ids" eval="[]" />
+	    	<field name="massive" eval="False" />
+	    	<field name="update" eval="True" />
+	    </record>
+		
+		<record model="base.synchro.obj" id="synchro_object_wallet_prepaid_card_d">
+	    	<field name="name">Wallet Prepaid Cards (d)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.prepaid.card')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">55</field>
+	    	<field name="domain">[]</field>
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+		<record model="base.synchro.obj" id="synchro_object_wallet_prepaid_card_u">
+	    	<field name="name">Wallet Prepaid Cards (u)</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.prepaid.card')]" />
+	    	<field name="action">u</field>
+	    	<field name="sequence">56</field>
+	    	<field name="domain">[]</field>
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+
+		<record model="base.synchro.obj" id="synchro_object_wallet_prepaid">
+	    	<field name="name">Wallet Prepaid</field>
+	    	<field name="active" eval="True" />
+	    	<field name="server_id" ref="vehicle_toll_admin.base_remote_synchro_server" />
+	    	<field name="model_id" search="[('model', '=', 'vta.wallet.prepaid')]" />
+	    	<field name="action">d</field>
+	    	<field name="sequence">50</field>
+	    	<field name="domain">[]</field>
+	    	<field name="massive" eval="True" />
+	    	<field name="update" eval="True" />
+	    	<field name="update_date_in_massive" eval="False" />
+	    </record>
+		
+		<record model="base.synchro.obj.avoid_massive" id="synchro_object_wallet_prepaid_avoid_balance">
+	    	<field name="name">balance</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_wallet_prepaid" />
+	    </record>
+
+	    <record model="base.synchro.obj.avoid_massive" id="synchro_object_wallet_prepaid_avoid_pivot_balance">
+	    	<field name="name">pivot_balance</field>
+	    	<field name="obj_id" ref="vehicle_toll_admin.synchro_object_wallet_prepaid" />
+	    </record>   
+	</data>
+</odoo>

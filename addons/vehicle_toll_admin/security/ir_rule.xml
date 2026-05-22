@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vta_user_rule" model="ir.rule">
+        <field name="name">Toll Users Filter</field>
+        <field name="model_id" ref="model_res_users" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+        <field name="groups" eval="[
+            (4, ref('vehicle_toll_admin.vta_group_master')),
+            (4, ref('vehicle_toll_admin.vta_group_manager_1')),
+            (4, ref('vehicle_toll_admin.vta_group_manager_2')),
+            (4, ref('vehicle_toll_admin.vta_group_treasurer')),
+            (4, ref('vehicle_toll_admin.vta_group_auditor')),
+            (4, ref('vehicle_toll_admin.vta_group_collector')),
+        ]" />
+        <field name="domain_force">[
+            ('id', '!=', user.id),
+            ('group_id', '!=', False),
+            ('group_id.toll_hierarchy', '&gt;', user.group_id.toll_hierarchy)
+        ]</field>
+    </record>
+</odoo>

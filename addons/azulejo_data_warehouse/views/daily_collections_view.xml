@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="daily_collections_view_tree" model="ir.ui.view">
+            <field name="name">dc.dayly.collections.view.tree</field>
+            <field name="model">dc.dayly.collections</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="state" />
+                    <field name="warehouse_toll_id" />
+                    <field name="day" />
+                    <field name="amount_cash_treasury" string="Monto Efectivo (Tesoreria)"/>
+                    <field name="amount_bank_treasury" string="Monto Banco (Tesoreria)" />
+                    <field name="amount_total_treasury" string="Monto Total (Tesoreria)" />
+                    <field name="amount_cash" string="Monto Efectivo"/>
+                    <field name="amount_bank" string="Monto Banco"/>
+                    <field name="amount_total" string="Monto Total"/>
+                    <!-- <field name="token" /> -->
+                </tree>
+            </field>
+        </record>   
+
+        <record id="daily_collections_view_view_form" model="ir.ui.view">
+            <field name="name">dc.dayly.collections.view.form</field>
+            <field name="model">dc.dayly.collections</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="warehouse_toll_id" />
+                            <field name="day" />
+                            <field name="amount_cash" />
+                            <field name="amount_bank" />
+                            <field name="amount_total" />
+                            <field name="state" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- <record id="model_name_view_search" model="ir.ui.view">
+            <field name="name">model_name.view.search</field>
+            <field name="model"></field>
+            <field name="arch" type="xml">
+                <search string="">
+                    
+                </search>
+            </field>
+        </record> -->
+
+
+        <record id="daily_collections_action" model="ir.actions.act_window">
+            <field name="name">daily_collections</field>
+            <field name="res_model">dc.dayly.collections</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <menuitem name="Azulejo Warehouse" id="daily_collections_action_root" sequence="20" />
+
+         <menuitem
+            id="daily_collections_menu"
+            name="Daily Collections"
+            sequence="5"
+            action="daily_collections_action"
+            parent="daily_collections_action_root"
+        />
+
+    </data>
+</odoo>

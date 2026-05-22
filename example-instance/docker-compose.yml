@@ -1,0 +1,44 @@
+version: '3.3'
+services:
+  web:
+    restart: always
+    build:
+      context: ../../pp_azulejo
+      dockerfile: ./dockerfiles/odoo/dockerfile
+    container_name: odoo_extrainstance
+    command: odoo -u vehicle_toll_admin
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ../../../addons:/mnt/extra-addons
+      - ./datas/config:/etc/odoo
+      - ./datas/filestore:/var/lib/odoo/filestore
+      - ./datas/odoo-web-data:/var/lib/odoo
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      azulejo_network:
+        ipv4_address: 172.19.0.2
+  db:
+    restart: always
+    image: postgres:13
+    container_name: db_extrainstance
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - ./datas/odoo-db-data:/var/lib/postgresql/data/pgdata
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      azulejo_network:
+        ipv4_address: 172.19.0.3
+networks:
+  azulejo_network:
+    external: true

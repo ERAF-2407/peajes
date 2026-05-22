@@ -1,0 +1,374 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_res_users_tree_view">
+            <field name="name">vta.users.tree.view</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <tree delete="0">
+                    <field name="name" />
+                    <field name="last_name" />
+                    <field name="login" />
+                    <field name="identification" />
+                    <field name="login_date" />
+                    <!-- Campo 'active' para controlar archivo -->
+                    <field name="active" invisible="1" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Form definition -->
+        <!-- Formulario simple -->
+        <record model="ir.ui.view" id="vta_res_users_form_view">
+            <field name="name">vta.users.form.view</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <form string="Users" duplicate="0" delete="0">
+                    <field name="id" invisible="1"/>
+                    <field name="email" invisible="1"/>
+                    <field name="active" invisible="1" />
+
+                    <header>
+                        <!-- <button string="Send Reset Password Instructions" type="object" name="action_reset_password" attrs="{'invisible': [('state', '!=', 'active')]}" groups="vehicle_toll_admin.vta_group_change_self_password"/> -->
+                        <!-- <button string="Send an Invitation Email" type="object" name="action_reset_password" context="{'create_user': 1}" attrs="{'invisible': [('state', '!=', 'new')]}"/> -->
+                        <field name="state" widget="statusbar"/>
+                        <!-- Botón para archivar -->
+                        <!-- <button 
+                            name="action_archive" 
+                            type="object" 
+                            string="Archivar" 
+                            groups="base.group_system,vehicle_toll_admin.vta_group_administrator"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('active', '=', False)]}" -->
+                        <!-- /> -->
+                        <!-- Botón para desarchivar -->
+                        
+                        <!-- <button 
+                            name="action_unarchive" 
+                            type="object" 
+                            string="Desarchivar"
+                            groups="base.group_system,vehicle_toll_admin.vta_group_administrator" 
+                            class="oe_highlight"
+                            attrs="{'invisible': [('active', '=', True)]}"
+                        /> -->
+                    </header>
+
+                    <div class="alert alert-success text-center o_form_header" attrs="{'invisible': [('signup_valid', '!=', True)]}" role="alert">
+                        <a class="close" data-dismiss="alert" href="#" aria-label="Close">x</a>
+                        <div attrs="{'invisible': [('state', '!=', 'active')]}">
+                            <strong>A password reset has been requested for this user. An email containing the following link has been sent:</strong>
+                        </div>
+                        <div attrs="{'invisible': [('state', '!=', 'new')]}">
+                            <strong>An invitation email containing the following subscription link has been sent:</strong>
+                        </div>
+                        <div>
+                            <field name="signup_url" widget="url"/>
+                        </div>
+                        <field name="signup_valid" invisible="1"/>
+                    </div>
+
+
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" style="text-align: right;">
+                                <button name="toggle_active" type="object" class="oe_stat_button " icon="fa-archive" groups="base.group_system,vehicle_toll_admin.vta_group_administrator" confirm="Estas seguro que deseas Archivar o Desarchivar este usuario?">
+                                    <span attrs="{'invisible': [('active', '=', True)]}" style="color: green !important; font-weight: bold;">Desarchivar</span>
+                                    <span attrs="{'invisible': [('active', '=', False)]}" style="color: red !important; font-weight: bold;">Archivar</span>
+                                </button>
+                            </div>
+                            <div style="margin-top: 20px;"></div>
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="identification" readonly="0" placeholder="Identificacion"/>
+                                </h1>
+                            </div>
+                        <div class="alert alert-info text-center mb-3" attrs="{'invisible': [('id', '&gt;', 0)]}" role="alert">
+                            You are inviting a new user.
+                        </div>
+
+                        <group col="2">
+                            <group string="Información del Perfil">
+                                <field name="name" required="1" />
+                                <field name="last_name" required="1" />
+                                <field name="phone" widget="phone"/>
+                                <field name="mobile" widget="phone"/>
+                            </group>
+
+                            <group string="Acceso Barcode" groups="vehicle_toll_admin.show_barcodes">
+                                <field name="barcode_id" invisible="1"/>
+                                <field name="user_barcode" class="oe_edit_only" />
+                                <div attrs="{'invisible': ['|', ('barcode_id', '!=', False), ('user_barcode', '!=', False)]}">
+                                    <div class="alert alert-info text-center" role="alert">
+                                        <p>Este usuario aún no tiene un código de barras de acceso.</p>
+                                        <button name="generate_access_barcode" type="object" string="Generate Access Barcode" />
+                                    </div>
+                                </div>
+                                <div attrs="{'invisible': [('barcode_id', '=', False)]}">
+                                    <field name="barcode_datas" widget="image" options="{'preview_image': 'barcode_datas'}" />
+                                    <div>
+                                        <label for="barcode_datas_download" string="Download Barcode" />
+                                        <field name="barcode_datas_download" filename="barcode_name" />
+                                    </div>
+                                </div>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Profile Info">
+                                <group>
+                                    <group>
+                                        <field name="login" placeholder="email@yourcompany.com" string="Username" />
+                                        <label for="group_id" invisible="context.get('mode_myprofile')"></label>
+                                        <field name="group_id" options="{'no_create_edit': 1, 'no_open': 1}" required="1" nolabel="1" />
+                                    </group>
+                                    <group>
+                                        <field name="partner_id" groups="base.group_system" readonly="1" required="0" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- Formulario simple My profile -->
+        <record model="ir.ui.view" id="vta_res_users_my_profile_form_view">
+            <field name="name">vta.users.my.profile.form.view</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <form string="Users" duplicate="0" delete="0" create="0" copy="0">
+                    <header>
+                        <button name="preference_change_password" string="Change Password" type="object" class="btn btn-secondary"/>
+                    </header>
+                    <div class="alert alert-danger text-center o_form_header" attrs="{'invisible': [('password_is_default', '=', False)]}" role="status">
+                        <field name="password_is_default" invisible="1"/>
+                        <a class="close" data-dismiss="alert" href="#" aria-label="Close">x</a>
+                        <div>
+                            <strong>You have a default password, we recommend changing it to a more secure password</strong>
+                        </div>
+                    </div>
+                    <div class="alert alert-danger text-center o_form_header" attrs="{'invisible': [('password_is_dued', '=', False)]}" role="status">
+                        <field name="password_is_dued" invisible="1"/>
+                        <a class="close" data-dismiss="alert" href="#" aria-label="Close">x</a>
+                        <div>
+                            <strong>Your password is dued, we recommend that you change this please.</strong>
+                        </div>
+                    </div>
+
+                    <sheet>
+                        <group>
+                            <group string="Información del Perfil">
+                                <field name="email" invisible="1"/>
+                                <!-- <field name="login" placeholder="email@yourcompany.com" string="Username" /> -->
+                                <field name="name" required="1" />
+                                <field name="last_name" required="1" />
+                                <field name="partner_id" groups="base.group_system" />
+                                <field name="partner_id" invisible="1" />
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Profile Info">
+                                <group>
+                                    <group>
+                                        <field name="login" placeholder="email@yourcompany.com" string="Username" />
+                                        <label for="group_display_name" invisible="context.get('mode_myprofile')"></label>
+                                        <field name="group_display_name" options="{'no_create_edit': 1, 'no_open': 1}" required="1" nolabel="1" />
+                                    </group>
+                                    <group>
+                                        <field name="partner_id" groups="base.group_system" readonly="1" required="0" />
+                                    </group>
+                                </group>
+                            </page>
+                            </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="res_users_view_form_profile">
+            <field name="name">res.users.view.form.profile</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="hr.res_users_view_form_profile" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='address_id']" position="attributes">
+                    <attribute name="options">{'always_reload': 1, 'highlight_first_line': 1, 'no_open': 1}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='department_id']" position="attributes">
+                    <attribute name="options">{'no_open': 1}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='address_home_id']" position="attributes">
+                    <attribute name="options">{'no_open': 1}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="res_users_view_form_simple_modif">
+            <field name="name">res.users.view.form.profile</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="hr.res_users_view_form_simple_modif" />
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/div[1]" position="after">
+                    <div class="alert alert-danger text-center o_form_header" attrs="{'invisible': [('password_is_default', '=', False)]}" role="status">
+                        <field name="password_is_default" invisible="1"/>
+                        <a class="close" data-dismiss="alert" href="#" aria-label="Close">x</a>
+                        <div>
+                            <strong>You have a default password, we recommend changing it to a more secure password</strong>
+                        </div>
+                    </div>
+                    <div class="alert alert-danger text-center o_form_header" attrs="{'invisible': [('password_is_dued', '=', False)]}" role="status">
+                        <field name="password_is_dued" invisible="1"/>
+                        <a class="close" data-dismiss="alert" href="#" aria-label="Close">x</a>
+                        <div>
+                            <strong>Your password is dued, we recommend that you change this please.</strong>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_users_form_simple_modif" model="ir.ui.view">
+            <field name="name">res.users.preferences.form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form_simple_modif" />
+            <field name="priority" eval="17" />
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='preferences']/group[2]/div/button" position="replace" />
+            </field>
+        </record>
+
+        <!-- Vista principal de res users heredada para agregar campos extra -->
+        <record model="ir.ui.view" id="vta_inherit_res_users_form_view">
+            <field name="name">vta.inherit.users.form.view</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form" />
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <label for="last_name" class="oe_edit_only"/>
+                    <h1><field name="last_name" required="0" /></h1>
+                </field>
+                <xpath expr="//div/group/field[@name='partner_id']" position="after">
+                    <field name="group_id" invisible="0" />
+                    <field name="identification" attrs="{'invisible': [('group_id', '=', False)]}" readonly="1" />
+                </xpath>
+            </field>
+        </record>
+
+
+        <!-- View Search -->
+        <record model="ir.ui.view" id="vta_inherit_res_users_view_search">
+            <field name="name">vta.inherit.res.users.search</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_ids']" position="after">
+                    <field name="identification" string="Identification" />
+                    <field name="last_name" string="Last Name"/>
+                    <field name="group_id" string="Group" />
+                    <field name="company_id" string="Company" />
+                </xpath>
+                <xpath expr="//filter[@name='Inactive']" position="after">
+                    <filter name="group_id" string="Grupo del peaje" context="{'group_by': 'group_id'}" />
+                    <filter name="company_id" string="Company" context="{'group_by': 'company_id'}" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="vta_res_users_profie_act_window" model="ir.actions.act_window">
+            <field name="name">My Profile</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="vehicle_toll_admin.vta_res_users_my_profile_form_view" />
+            <field name="context">{
+                'tz':'America/Caracas',
+                'mail_create_nolog':'1',
+                'mode_toll_users': True
+            }</field>
+        </record>
+
+        <!-- my profile -->
+        <record id="vta_res_users_profie_act_server" model="ir.actions.server">
+            <field name="name">My Profile</field>
+            <field name="model_id" ref="model_res_users"/>
+            <field name="binding_view_types">form</field>
+            <field name="state">code</field>
+            <field name="code">
+act = env.ref('vehicle_toll_admin.vta_res_users_profie_act_window').sudo()
+act.update({
+    'res_id': env.uid
+})
+action = act.read()[0]
+            </field>
+        </record>
+
+        <!-- Action res users -->
+        <record id="vta_res_users_act_window" model="ir.actions.act_window">
+            <field name="name">Users</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" eval="False" />
+            <field name="domain">[]</field>
+            <field name="context">{
+                'tz':'America/Caracas',
+                'mail_create_nolog':'1',
+                'mode_toll_users': True,
+                'filter_users_by_hierarchy': 1,
+                'no_driver': 1,
+            }</field>
+        </record>
+
+        <record id="vta_res_users_form_act_window_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="3"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="vehicle_toll_admin.vta_res_users_form_view"/>
+            <field name="act_window_id" ref="vta_res_users_act_window"/>
+        </record>
+
+        <record id="vta_res_users_tree_act_window_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="vehicle_toll_admin.vta_res_users_tree_view"/>
+            <field name="act_window_id" ref="vta_res_users_act_window"/>
+        </record>
+
+        <!-- Action rivers -->
+        <record id="vta_drivers_act_window" model="ir.actions.act_window">
+            <field name="name">Drivers</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" eval="False" />
+            <field name="domain" eval="[
+                ('group_id', '=', ref('vehicle_toll_admin.vta_group_driver') )
+            ]" />
+        </record>
+
+        <!-- <record id="vta_res_users_act_server" model="ir.actions.server">
+            <field name="name">Users</field>
+            <field name="model_id" ref="model_res_users"/>
+            <field name="state">code</field>
+            <field name="code">
+action = env.ref('vehicle_toll_admin.vta_res_users_act_window').sudo().read()[0]
+domain = [('partner_id.synchronizable', '=', False)]
+if env.user.group_id:
+    domain += [(
+        'group_id.toll_hierarchy', '&gt;', env.user.group_id.toll_hierarchy 
+    )]
+action.update({
+    'domain': domain
+})
+            </field>
+        </record> -->
+
+        <!-- Password Change rewrite -->
+        <record id="base.change_password_wizard_action" model="ir.actions.act_window">
+            <field name="groups_id" eval="[
+                (4, ref('base.group_system')),
+                (4, ref('vehicle_toll_admin.vta_group_change_others_password')),
+                (4, ref('vehicle_toll_admin.vta_group_change_self_password')),
+            ]" />
+            <field name="context">{'no_apply_user_rule': True}</field>
+        </record> 
+    </data>
+</odoo>

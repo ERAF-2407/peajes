@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_vehicle_category_tree_view" model="ir.ui.view">
+            <field name="name">vta.vehicle.category.view.tree</field>
+            <field name="model">vta.vehicle.category</field>
+            <field name="arch" type="xml">
+                <tree create="0">
+                    <field name="name" />   
+                </tree>
+            </field>
+        </record>
+        <record id="vta_vehicle_category_form_view" model="ir.ui.view">
+            <field name="name">vta.vehicle.category.view.form</field>
+            <field name="model">vta.vehicle.category</field>
+            <field name="arch" type="xml">
+                <form create="0">
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                        </group>
+                        <notebook>
+                            <page id="producs" string="Linked products">
+                                <field name="products_ids" readonly="1" nolabel="1">
+                                    <tree>
+                                        <field name="default_code" />
+                                        <field name="name" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="vta_vehicle_category_action" model="ir.actions.act_window">
+            <field name="name">Vehicle Category</field>
+            <field name="res_model">vta.vehicle.category</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

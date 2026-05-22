@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  	<data>      					
+		<!-- menuitem Terminal Punto de venta -->
+		<record id="point_of_sale.menu_point_root" model="ir.ui.menu">
+			<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_point_of_sale_access'),]) ]" />
+			<field name="sequence" eval="0" />
+			<field name="active" eval="False" />
+		</record>
+			
+			<record id="point_of_sale.menu_point_of_sale" model="ir.ui.menu">
+				<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_point_of_sale_orders')])]" />
+			</record>
+
+			<record id="point_of_sale.pos_config_menu_catalog" model="ir.ui.menu">
+				<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_point_of_sale_products')])]" />
+			</record>
+
+			<record id="point_of_sale.menu_point_rep" model="ir.ui.menu">
+				<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_point_of_sale_reports')])]" />
+			</record>
+
+		<!-- menuitem Conversaciones -->
+		<record id="mail.menu_root_discuss" model="ir.ui.menu">
+			<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_Discussions'),]) ]" />
+			<field name="sequence" eval="6" />
+			<field name="active" eval="False" />
+		</record>
+
+		<!-- menuitem del Sitio Web -->
+		<record id="website.menu_website_configuration" model="ir.ui.menu">
+			<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_website'),]) ]" />
+			<field name="sequence" eval="10" />
+			<field name="active" eval="False" />
+		</record>
+
+		<!-- menuitem del modulo de facturacion -->
+		<record id="account.menu_finance" model="ir.ui.menu">
+			<field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vehicle_toll_admin.menu_invoicing'),]) ]" />
+			<field name="sequence" eval="12" />
+			<field name="active" eval="False" />
+		</record>
+		
+		<!-- menuitem del modulo de empleados -->
+        <record id="hr.menu_hr_root" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]" />
+			<field name="sequence" eval="13" />
+            <field name="active" eval="True" />
+        </record>
+		
+		<!-- Inventario -->
+		<record id="stock.menu_stock_root" model="ir.ui.menu">
+			<field name="groups_id" eval="[(6, 0, [ ref('base.group_system') ] )]" />
+			<field name="active" eval="False" />
+		</record>		
+  	</data>
+</odoo>

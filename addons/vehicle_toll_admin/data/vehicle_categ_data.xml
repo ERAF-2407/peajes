@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="vta.vehicle.category" id="vta_category_vehicle_vl">
+            <field name="name">Vehiculo liviano</field>
+            <field name="token">bdc1a3fc86a49b7a14c19aa6c16ecd027b2bfa7440571c249b7e549507f58a133b6343f726b5d184a8befa3baaf69bf1</field>
+        </record>
+        <record model="vta.vehicle.category" id="vta_category_vehicle_m">
+            <field name="name">Microbus</field>
+            <field name="token">7006e6c4d53901ece45245df7c792f36311b543dff85c1f6c839ab74bc0a3ae1e1e14872ccd0eb2717013cb345d60ce7</field>
+        </record>
+        <record model="vta.vehicle.category" id="vta_category_vehicle_a">
+            <field name="name">Autobus</field>
+            <field name="token">9701bc28c53ca6380a6b3b796d804703f1b857354535616bd29d6167cd9ecb50ba2f0fd228fa8838c5d5fef340bce38f</field>
+        </record>
+        <record model="vta.vehicle.category" id="vta_category_vehicle_350">
+            <field name="name">350</field>
+            <field name="token">03bed10456dc20f1f1125aa41a95149944e3da0aeca1be1233547a75e83295c3488b5d87ca473da7331bcf082f01c310</field>
+        </record>
+        <record model="vta.vehicle.category" id="vta_category_vehicle_750">
+            <field name="name">750</field>
+            <field name="token">8f202f926179bac39395ef75682c7f79472f807a0a92481ee02e587167793fef484dcbb4109070065671774c2b90d8a0</field>
+        </record>
+        <record model="vta.vehicle.category" id="vta_category_vehicle_c">
+            <field name="name">Camión</field>
+            <field name="token">89ad2b7f51990093b452b030ef5ed33454b2f6d2f947a298527a058b3b3ede2735ea7e1d76747420d08ed4bbd13da7ab</field>
+        </record>
+    </data>
+</odoo>

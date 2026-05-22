@@ -1,0 +1,30 @@
+a.paginate-custom{
+	font-size: 15px;
+	padding: 5px 15px 3px 15px;
+	color: #444;
+	text-decoration: none;
+	cursor: pointer;
+}
+a.paginate-custom.current{
+	border-bottom: 1px solid #c82333;
+	color: #c82333;	
+}
+a.paginate-custom.disabled{
+	opacity: 0.7;
+	cursor: default;
+}
+.table th,
+.table td {
+	padding: 0.3rem;
+}
+div.dataTables_wrapper div.dataTables_paginate {
+	padding-top: 0;
+	border-left-width: 0 !important;
+	border-right-width: 0 !important;
+}
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select{
+	border: hidden;
+	border-bottom: 1px solid rgba(0, 110, 126, 0.6);
+	border-radius: 0 0 4px 4px;
+}

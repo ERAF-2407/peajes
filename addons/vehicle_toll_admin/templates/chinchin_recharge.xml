@@ -1,0 +1,40 @@
+<odoo>
+    <template id="wallet_chinchin_recharge" name="Wallet Chinchin Recharge">
+        <t t-name="vehicle_toll_admin.wallet_chinchin_recharge">
+            <div class="modal fade" id="walletChinchinModal" tabindex="-1" role="dialog" aria-labelledby="walletChinchinModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="walletChinchinModalLabel">Crear Orden</h5>
+                        </div>
+                        <div class="modal-body">
+                            <form id="form_chinchin_recharge">
+                                <div class="form-group">
+                                    <label for="identity_number">Cédula/RIF</label>
+                                    <input type="text" class="form-control" id="identity_number" name="identity_number" required="1"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Teléfono</label>
+                                    <input type="text" class="form-control" id="phone" name="phone" required="1"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="amount">Monto</label>
+                                    <input type="number" class="form-control" id="amount" name="amount" required="1" min="1"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reference">Referencia</label>
+                                    <input type="text" class="form-control" id="reference" name="reference" required="1" minlength="4" maxlength="6"/>
+                                </div>
+                                <button type="button" class="btn btn-secondary t-call special-cancel" data-dismiss="modal">
+                                  <i class="fa fa-ban"></i> Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Recargar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+        <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/wallet_chinchin.js"></script>
+    </template>
+</odoo>

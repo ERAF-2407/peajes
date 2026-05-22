@@ -1,0 +1,39 @@
+body.knight-mode,
+body.knight-mode .bg-white,
+body.knight-mode .bg-gradient-white,
+body.knight-mode .o_control_panel,
+body.knight-mode .o_base_settings .o_setting_container .settings,
+body.knight-mode .o_kanban_view .o_kanban_record, .o_kanban_view .o_kanban_quick_create,
+body.knight-mode .o_list_view .o_list_table,
+body.knight-mode .o_form_view,
+body.knight-mode .o_form_view .o_form_statusbar,
+body.knight-mode .o_form_view .o_form_sheet_bg > .o_form_sheet,
+body.knight-mode .breadcrumb,
+body.knight-mode .o_searchview,
+body.knight-mode .o_searchview .o_searchview_input_container .o_searchview_input,
+body.knight-mode .btn-secondary.disabled{
+    background-color: #000 !important;
+    color: #eee;
+}
+
+body.knight-mode .o_list_view .o_list_table tfoot{
+    background-color: #666;
+    color: #eee;
+}
+body.knight-mode .o_list_view thead{
+    background-color: #555;
+    border-bottom: #333;
+    color: #eee;
+}
+
+body.knight-mode .bg-gradient-white{
+    background: rgb(67, 74, 78);
+    background: linear-gradient(332deg, rgb(0, 0, 0) 37%, rgba(56, 57, 58, 0.886) 73%);
+}
+
+body.knight-mode .table thead th{
+    border-bottom: 2px solid #dee2e6;
+}
+body.knight-mode button[data-name="action_toggle_mode"].knight_mode-active{
+    color: #f55;
+}

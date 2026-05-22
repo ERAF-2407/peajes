@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--TEMPLATE MY PROFILE-->
+    <template id="vta_profile_template"> 
+        <t t-call="website.layout">
+            <t t-set="title">My Profile</t>
+            <div class="oe_structure oe_empty my-website pl-3 pt-3" id="profile_page">
+                <div class="row">
+                    <div class="col-2 offset-1">
+                        <button id="btn-block" class="btn btn-default btn-block t-call alter-active" data-call="profile_info" data-url="/my/ajax/personal" data-editable="0">
+                            <i class="fa fa-user"></i> <span>My Profile</span>
+                        </button>
+                        <button id="btn-block" class="btn btn-default btn-block t-call alter-active" data-call="vehicle_info" data-url="/vehicle/ajax">
+                            <i class="fa fa-automobile"></i> <span>Vehicles</span>
+                        </button>
+                        <hr/>
+                    </div>
+
+                    <div id="callable_template" class="col-8">
+                    </div>
+                </div>
+
+                <div id="modal_opener"></div>
+            </div>
+        </t>
+    </template>
+</odoo>

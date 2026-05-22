@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- company -->
+        <record id="generate_unique_prefix" model="ir.sequence">
+            <field name="name">Generete unique prefix</field>
+            <field name="code">res.company</field>
+            <field name="prefix">-</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+        <!-- Wallet movement -->
+        <record id="wallet_movement_sequence" model="ir.sequence">
+            <field name="name">Sequence for movements of payment</field>
+            <field name="code">vta.wallet.movement</field>
+            <field name="prefix">%(range_year)s%(month)s%(day)s</field>
+            <field name="padding">8</field>
+            <field name="number_next">10000000</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True" />
+        </record>    
+    </data>
+</odoo>

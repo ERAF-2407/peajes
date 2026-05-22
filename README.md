@@ -1,9 +1,5 @@
 #
-## **Proyecto azulejo**
 
-[Repositorio principal para el Proyecto Peaje Azulejo](http://gitlab.alcaravan.com.ve/jonathanperezy195/pp_azulejo), con el uso de docker, odoo y otras herramientas que puedan ser necesarias para la facil implementacion de cada instancia.</p>
-
-#
 ## **Generar instancia**
 >>
 > El archivo <strong>bin</strong> permite generar y montar nuevas instancias a partir de un sencillo comando, cada
@@ -30,10 +26,6 @@
 > 3. Crear archivos de instancia (odoo.conf y docker-compose)
 >
     $ ./bin <name> -stop -p <odoo port> -db <postgres port>
-
-> <p> Nota: Las instancias generadas quedaran almacenadas en la ruta /home/user/pp_azulejo/nombre_instancia/</p>
-> <p> Opcionalmente, se puede ejecutar el comando con la banderilla -global para generar un comando de uso desde
-> cualquier punto del equipo, quedando disponible el comando <strong>azulejo</strong>  con el mismo comportamiento del archivo bin. </p>
 
 >
 	$ ./bin -global

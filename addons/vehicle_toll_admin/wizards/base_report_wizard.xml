@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_base_report_wizard" model="ir.ui.view">
+            <field name="name">vta_base_report_wizard</field>
+            <field name="model">vta.base.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <mark style="overflow-x:hidden; background-color:#fcf8e300;">
+                            <group name="filter_company" groups="base.group_multi_company">
+                                <field name="by_company" class="oe_inline" nolabel="1" />
+                                <label for="by_company" string="Select companies ?" />
+                                <group></group>
+                            </group>
+                            <div class="o_row" name="div_filter_company" attrs="{'invisible': [('by_company', '=', False)]}" style="margin-top: -30px;">
+                                <group>
+                                    <field name="company_ids" widget="many2many_tags" attrs="{'required': [('by_company', '=', True)]}" />
+                                </group>
+                            </div>
+
+                            <group name="filter_dates">                                
+                                <field name="by_date" class="oe_inline" nolabel="1" />
+                                <label for="by_date" string="Select Dates ?" />
+                                <group></group>
+                            </group>
+                            
+                            <div class="o_row" attrs="{'invisible': [('by_date', '=', False)]}" style="margin-top: -30px;" name="div_filter_dates">
+                                <label for="date_from" string="From / To" />
+                                <div>
+                                    <field name="date_from" attrs="{'required': [('by_date', '=', True)]}" class="oe_inline" /> -
+                                    <field name="date_to" attrs="{'required': [('by_date', '=', True)]}" class="oe_inline" />
+                                </div>
+                            </div>
+                        </mark>
+                    </sheet>
+                    <footer>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                        <button string="Generate" name="print_report" type="object" class="btn-primary" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="vehicle_toll_admin.profile_inputs">
+        <div class="card-body">
+            <div class="container ml-1">
+                <div class="row">
+                    <div class="col-2 pl-1">
+                        <div class="col-12 pb-1">
+                            <label for="name">Names</label>
+                        </div>
+                        <div class="col-12 pb-1">
+                            <label for="last_name">Last Names</label>
+                        </div>
+                        <div class="col-12 pb-1">
+                            <label for="identification">Identification</label>
+                        </div>
+                        <div class="col-12 pb-1">
+                            <label for="email">Email</label>
+                        </div>
+                    </div>
+
+                    <div class="col-6" >
+                        <div class="col-10 pb-1">
+                            <t t-if="editable == '0'">
+                                <label id="name"><t t-esc="data['name']" /></label>
+                            </t>
+                            <t t-else="">
+                                <input id="name" type="text" name="name" class="form-control" t-att-value="data['name']" required="1" />
+                                <span class="underline bg-primary" for="name"></span>
+                            </t>
+                        </div>
+                        <div class="col-10 pb-1">
+                            <t t-if="editable == '0'">
+                                <label id="last_name"><t t-esc="data['last_name'] or ''" /></label>
+                            </t>
+                            <t t-else="">
+                                <input id="last_name" type="text" name="last_name" class="form-control" t-att-value="data['last_name']" required="1" />
+                                <span class="underline bg-primary" for="last_name"></span>
+                            </t>
+                        </div>
+                        <div class="col-10 pb-1">
+                            <t t-if="editable == '0'">
+                                <label id="identification"><t t-esc="data['identification'] or ''" /></label>
+                            </t>
+                            <t t-else="">
+                                <input id="identification" type="text" name="identification"  placeholder="V-12345678" class="form-control" t-att-value="data['identification']" required="1"/>
+                                <span class="underline bg-primary" for="identification"></span>
+                            </t>
+                            <script>
+                                if($("input[name='identification']")){
+                                    $("input[name='identification']").mask('Z-00000000', {
+                                        translation: {
+                                            'Z': {
+                                                pattern: /[Vv|Ee]/, optional: false
+                                                }
+                                            }
+                                    }); 
+                                    $(document).on('blur', "input[name='identification']", function () {
+                                        $(this).val(function (_, val) {
+                                            return val.toUpperCase();
+                                        });
+                                    });
+                                }
+                            </script>
+                        </div>
+                        <div class="col-10 pb-1">
+                            <t t-if="editable == '0'">
+                                <label id="email"><t t-esc="data['email'] or ''" /></label>
+                            </t>
+                            <t t-else="">
+                                <input id="email" type="text" name="email" class="form-control" t-att-value="data['email']" required="1" />
+                                <span class="underline bg-primary" for="email"></span>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <br/> -->
+
+            <!-- <div class="container ml-1">
+                <t t-if="editable == '1'">
+                    <button type="button" class="btn btn-default special-cancel" data-call="profile_info" data-url="/my/ajax/personal" data-editable="0">
+                        <i class="fa fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-confirm special-save ml-3" data-call="profile_info" data-url="/my/ajax/personal" data-editable="0">
+                        <i class="fa fa-send"></i> Save
+                    </button>
+                </t>
+                <t t-else="">
+                    <button type="button" class="btn btn-confirm t-call" data-call="profile_info" data-url="/my/ajax/personal" data-editable="1">
+                        <i class="fa fa-pencil"></i> Update
+                    </button>
+                </t>
+            </div> -->
+        </div>
+
+        <div class="card-footer">
+            <div class="row">
+                <t t-if="editable == '1'">
+                    <div class="col-3">
+                        <button type="button" class="btn btn-default special-cancel" data-call="profile_info" data-url="/my/ajax/personal" data-editable="0">
+                            <i class="fa fa-times"></i> Cancel
+                        </button>
+                    </div>
+                    <div class="col-3 offset-6">
+                        <button type="submit" class="btn az-dark-medium special-save ml-3" data-call="profile_info" data-url="/my/ajax/personal" data-editable="0">
+                            <i class="fa fa-send"></i> Save
+                        </button>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="col-3"></div>
+                    <div class="col-3 offset-6">
+                        <button type="button" class="btn btn-default t-call" data-call="profile_info" data-url="/my/ajax/personal" data-editable="1">
+                            <i class="fa fa-pencil"></i> Update
+                        </button>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="vehicle_toll_admin.profile_form">
+        <form t-attf-action="/my/ajax/update/#{data['id']}" method="POST" id="profile_update_form">
+            <t t-set="editable" t-value="'1'" />
+            <t t-call="vehicle_toll_admin.profile_inputs" />
+        </form>
+    </t>
+
+    <!-- información del perfil -->
+    <t t-name="vehicle_toll_admin.profile_info">
+        <div class="card text-white" id="profile-box">
+            <div class="card-header header-gradient">
+                <h5 class="card-title text-center"></h5>
+            </div>
+            <t t-if="editable == '1'">
+                <t t-call="vehicle_toll_admin.profile_form" />
+            </t>
+            <t t-else="">
+                <t t-call="vehicle_toll_admin.profile_inputs" />
+            </t>
+        </div>
+    </t>
+
+</templates>

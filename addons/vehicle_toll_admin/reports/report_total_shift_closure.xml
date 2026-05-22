@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="paperformat_total_shift_closure" model="report.paperformat">
+            <field name="name">paperformat total shift clousure template</field>
+            <field name="default" eval="False"/>
+            <field name="format">Letter</field>
+            <field name="orientation">Portrait</field> 
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">23</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">20</field>
+            <field name="dpi">90</field>
+        </record>
+
+		<!-- <record id="report_total_shift_closure" model="ir.actions.report">
+            <field name="name">Reporte de Cierre de Turno</field>
+            <field name="model">pos.session</field> 
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">vehicle_toll_admin.report_total_shift_closure_template</field> 
+            <field name="print_report_name">('Reporte Cierre de Turno')</field> 
+            <field name="binding_model_id" ref="vehicle_toll_admin.model_pos_session" /> 
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="vehicle_toll_admin.paperformat_total_shift_closure" /> 
+        </record> -->
+
+        <template id="vehicle_toll_admin.report_total_shift_closure_template">
+            <t t-call="web.html_container">
+                <t t-set="company" t-value="request.env.company"/>
+
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 18px; padding: 20px;">
+                       <table style="border: 1px solid #333; font-size: 14px; width:100%;">
+                            <thead>
+                                <tr>
+                                    <th colspan="5" style="text-align:center; padding-top:20px;">CIERRE TOTAL DE TURNO</th>
+                                </tr>
+                                <tr>
+                                    <th colspan="5" style="text-align:center;">Estado <t t-esc="company.state_id.name"/></th>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="text-align:right;width:75%"><strong>Fecha:</strong></td>
+                                    <td style="text-align:left; padding-left: 6px;"><t t-esc="data['today']"/></td> 
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="text-align:right;"><strong>Hora:</strong></td>
+                                    <td style="text-align:left; padding-left: 6px;"><t t-esc="data['current_time']"/></td>
+                                </tr>
+                                 <tr>
+                                    <td colspan="3" style="text-align:right;width:75%"><strong>Canal:</strong></td>
+                                    <td style="text-align:left; padding-left: 6px;"><t t-esc="data['session']['config_name']"/></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td colspan="3" style="text-align:right;"><strong>Turno:</strong></td>
+                                    <td style="text-align:left; padding-left: 6px;">
+                                        <t t-esc="data['session']['shift_type']"/>
+                                    </td>
+                                </tr>
+                            </thead>
+                        </table>
+                        <br/>
+                       <t t-if="data.get('sessions')">
+                            <t t-foreach="data['sessions']" t-as="session">
+                                <div style="margin-bottom: 30px;">
+                                    <p style="font-size: 16px; font-weight: bold;">Sesión: <t t-esc="session['name']"/></p>
+                                    <p style="font-size: 14px;">Usuario: <t t-esc="session['user']"/></p>
+                                    <p style="font-size: 14px;">Estado: <t t-esc="session['state']"/></p>
+
+                                    <table style="border: 1px solid #333; font-size: 14px; width:100%;">
+                                        <thead style="font-size:13px;">
+                                            <tr style="text-align:center;">
+                                                <th style="border: 1px solid #333; padding: 8px 5px;">Forma de Pago</th>
+                                                <th style="border: 1px solid #333; padding: 8px 5px;">Recaudación</th>
+                                                <th style="border: 1px solid #333; padding: 8px 5px;">Tesorería</th>
+                                                <th style="border: 1px solid #333; padding: 8px 5px;">Diferencia</th>
+                                                <th style="border: 1px solid #333; padding: 8px 5px;">%</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="session['rows']" t-as="line">
+                                                <tr>
+                                                    <td style="border: 1px solid #333; padding: 8px 5px;">
+                                                        <t t-esc="line['payment_method']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                        <t t-esc="line['revenue']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                        <t t-esc="line['treasury']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                        <t t-esc="line['difference']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                        <t t-esc="line['percentage']"/>%
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                        </t>
+
+                        <t t-else="">
+                            <div style="margin-bottom: 10px;">
+                                <p style="font-size: 16px; font-weight: bold; margin: 0;">Sesión: <t t-esc="data['session']['name']"/></p>
+                                <p style="font-size: 14px; margin: 0;">Usuario: <t t-esc="data['session']['user']"/></p>
+                                <p style="font-size: 14px; margin: 0;">Estado: <t t-esc="data['session']['state']"/></p>
+
+                                <table style="border: 1px solid #333; font-size: 14px; width:100%; margin-top: 5px;">
+                                    <thead style="font-size:13px;">
+                                        <tr style="text-align:center;">
+                                            <th style="border: 1px solid #333; padding: 8px 5px;">Forma de Pago</th>
+                                            <th style="border: 1px solid #333; padding: 8px 5px;">Recaudación</th>
+                                            <th style="border: 1px solid #333; padding: 8px 5px;">Tesorería</th>
+                                            <th style="border: 1px solid #333; padding: 8px 5px;">Diferencia</th>
+                                            <th style="border: 1px solid #333; padding: 8px 5px;">%</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="data['rows']" t-as="line">
+                                            <tr>
+                                                <td style="border: 1px solid #333; padding: 8px 5px;">
+                                                    <t t-esc="line['payment_method']"/>
+                                                </td>
+                                                <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                    <t t-esc="line['revenue']"/>
+                                                </td>
+                                                <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                    <t t-esc="line['treasury']"/>
+                                                </td>
+                                                <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                    <t t-esc="line['difference']"/>
+                                                </td>
+                                                <td style="border: 1px solid #333; padding: 8px 5px;text-align:center;">
+                                                    <t t-esc="line['percentage']"/>%
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </t>
+                       <div style="margin-top: 40px; text-align: center; font-size: 16px;">
+                            <p><strong>Recaudador:</strong></p>
+                            <br/>
+                            <p style="border-top: 1px solid #333; display: inline-block; padding-top: 5px; width: 300px;">
+                                <t t-esc="data['session']['user']"/><br/>
+                                <t t-esc="data['session']['user_dni']"/>
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

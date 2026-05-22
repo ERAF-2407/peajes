@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="report_traffic_income_wizard" model="ir.ui.view">
+            <field name="name">report_traffic_income_wizard</field>
+            <field name="model">vta.report.traffic.income.wizard</field>
+            <field name="inherit_id" ref="vehicle_toll_admin.vta_base_report_wizard" />
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="attributes">
+                    <attribute name="create">1</attribute>
+                </xpath>
+                <xpath expr="//group[@name='filter_dates']" position="replace" />
+                <xpath expr="//form" position="inside">
+                    <field name="by_date" invisible="1"/>
+                </xpath>
+                <xpath expr="//div[@name='div_filter_dates']" position="after">
+                    <group>
+                        <field name="check_xls"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="vehicle_traffic_gross_revenue_action" model="ir.actions.act_window">
+            <field name="name">Reporte de Flujo Vehicular E Ingresos Brutos Diario</field>
+            <field name="res_model">vta.report.traffic.income.wizard</field>
+            <field name="view_id" ref="report_traffic_income_wizard" />
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+    </data>
+</odoo>

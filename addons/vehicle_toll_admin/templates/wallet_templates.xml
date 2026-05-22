@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--TEMPLATE WALLET-->
+    <template id="vta_wallet_template">
+        <t t-call="website.layout">
+            <t t-set="title">Wallet</t>
+            <div class="oe_structure oe_empty my-website" id="wallet_page" t-att-data-wallet_id="wallet['id']">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="wallet-icon-box p-2 d-flex flex-column align-items-center" >
+                            <button class="btn btn-default btn-block t-call mb-2" data-call="wallet_amounts" data-url="/wallet/boxes/amounts" data-toggle="tooltip" data-placement="right" title="Balance">
+                                <i class="fa fa-money fa-2x"></i>
+                            </button>
+                            <!-- <button class="btn btn-default btn-block t-call mb-2" data-call="wallet_bank_form" data-url="/wallet/boxes/recharge/form">
+                                <i class="fa fa-credit-card fa-2x"></i>
+                            </button> -->
+                            <button class="btn btn-default btn-block mb-2" data-toggle="modal" data-target="#walletChinchinModal" title="Recargar saldo">
+                                <i class="fa fa-credit-card fa-2x"></i>
+                            </button>
+                            <button class="btn btn-default btn-block t-call " data-call="wallet_movements" data-url="/wallet/boxes/movements" data-toggle="tooltip" data-placement="right" title="Movimientos">
+                                <i class="fa fa-eye fa-2x"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="callable_template" class="col-8">
+                    </div>
+                </div>
+            </div>
+            <t t-call="vehicle_toll_admin.wallet_chinchin_recharge"/>
+            <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/wallet_chinchin.js"></script>
+
+        </t>
+    </template>
+</odoo>

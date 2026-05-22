@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_recharge_payments_wizard_form" model="ir.ui.view">
+            <field name="name">vta_recharge_payments_wizard form</field>
+            <field name="model">vta.recharge.payments.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>   
+                        <group>
+                            <div style="padding:15px">
+                                <mark style="overflow-x:hidden;background-color:#fcf8e300;">                         
+                                    <group string="Datos del Pago">
+                                        <field name="wallet_recharge_id" invisible="1" force_save="1"/>
+                                        <field name="method_id"></field>
+                                        <field name="amount" />
+                                        <field name="reference" />
+                                        <field name="payment_date" />
+                                        <field name="action" invisible="1"/>
+                                        <field name="reason" attrs="{'invisible':[('action','!=','2')], 'required':[('action','=','2')]}" />
+                                        <field name="confirmation_email" />
+                                        <field name="confirm"/>
+                                    </group>
+                                </mark>
+                            </div>
+                        </group>
+                        <footer>
+                            <button string="Cancel" class="btn-default" special="cancel"/>
+                            <button string="Confirm" class="btn-primary" special="save"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="vta_recharge_payments_wizard_action" model="ir.actions.act_window">
+            <field name="name">Confirmar Recarga</field>
+            <field name="res_model">vta.recharge.payments.wizard</field>
+            <field name="view_id" ref="vta_recharge_payments_wizard_form" />
+            <field name="view_mode">tree,form</field>
+            <field name="target">new</field>
+        </record>
+    
+    </data>
+</odoo>

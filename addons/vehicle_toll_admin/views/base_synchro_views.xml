@@ -1,0 +1,62 @@
+<odoo>
+    <data>
+        <record id="view_base_synchro" model="ir.ui.view">
+            <field name="name">base.synchro.server tree_view</field>
+            <field name="model">base.synchro.server</field>
+            <field name="inherit_id" ref="base_synchro.view_base_synchro_server_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position='before'>
+                   <header>
+                        <button string="Sync now" type="object" name="action_synchronize_company" class="btn btn-primary" attrs="{'invisible': [('id', '=', False)]}" />
+
+                            <!-- Condicionar para que solo salga en la data warehouse -->
+                        
+                        <button string="Sincronizar" type="object" name="action_synchronize_company_warehouse" class="btn btn-primary" attrs="{'invisible': [('id', '=', False)]}" />                            
+                    </header>
+                </xpath>
+
+                <field name="server_port" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                    <attribute name="required">0</attribute>
+                </field>
+            </field>
+        </record>
+
+        <record id="base_synchro_obj_tree" model="ir.ui.view">
+            <field name="name">base.synchro.obj_tree_view</field>
+            <field name="model">base.synchro.obj</field>
+            <field name="inherit_id" ref="base_synchro.base_synchro_obj_tree" />
+            <field name="arch" type="xml">
+                <field name="synchronize_date" position="after">
+                    <field name="massive" />
+                    <field name="domain" />
+                </field>
+            </field>
+        </record>
+
+        <record id="base_synchro_obj_form" model="ir.ui.view">
+            <field name="name">base.synchro.obj_tree_form</field>
+            <field name="model">base.synchro.obj</field>
+            <field name="inherit_id" ref="base_synchro.base_synchro_obj_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//separator[1]" position="before">
+                    <group col="8">
+                        <field name="massive" readonly="1" />
+                        <field name="register" readonly="1" />
+                        <field name="update" readonly="1" />
+                        <field name="update_date_in_massive" string="Sync date in massive" readonly="1" />
+                    </group>
+                </xpath>
+
+                <field name="avoid_ids" position="after">
+                    <separator string="Massive Fields Not Sync."/>
+                    <field name="massive_avoid_ids">
+                        <tree string="Fields" editable="bottom">
+                            <field name="name"/>
+                        </tree>
+                    </field>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

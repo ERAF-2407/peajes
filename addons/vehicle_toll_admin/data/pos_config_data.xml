@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="point_of_sale.pos_config_main" model="pos.config">
+        <field name="module_pos_hr" eval="True" />
+    </record>
+</odoo>

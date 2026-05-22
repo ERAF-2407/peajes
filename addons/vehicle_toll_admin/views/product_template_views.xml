@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- View Form definition -->
+    <record model="ir.ui.view" id="product_template_only_form_view">
+        <field name="name">vta.inherit.product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <field name="to_weight" position="replace">
+                <field name="is_exonered" readonly="1" />
+            </field>
+            <field name='categ_id' position="after">
+                <field name="vehicle_categ_id" />
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_only_tree_view">
+        <field name="name">vta.inherit.product.template.tree</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <tree create="0" editable="bottom" delete="0">
+                <field name="sequence" widget="handle" />
+                <field name="display_name" />
+                <field name="list_price" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_view" model="ir.ui.view">
+        <field name="name">Product.template.product.kanban</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="replace">
+                <field name="display_name" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_action_prices" model="ir.actions.act_window">
+        <field name="name">Products Update</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="vehicle_toll_admin.product_template_only_tree_view" />
+        <field name="context" eval="{'search_default_filter_to_availabe_pos': 1, 'default_available_in_pos': True}"/>
+        <field name="domain">[('available_in_pos', '=', True)]</field>
+    </record>
+</odoo>

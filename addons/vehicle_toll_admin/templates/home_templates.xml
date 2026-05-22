@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vta_home_template">
+        <t t-call="website.layout">
+            <t t-set="title">Home</t>
+            <section class="s_cover parallax s_parallax_is_fixed pt96 pb96 s_parallax_no_overflow_hidden" id="img_azulejo" data-name="Cover" style="background-image: none;">
+                <span class="s_parallax_bg oe_img_bg oe_custom_bg" style="background-image: url(&quot;/vehicle_toll_admin/static/src/img/azulejo_inicio.png&quot;); background-position: 20.2% 13.86%;"></span>
+                <div class="container">
+                    <div class="row s_nb_column_fixed">
+                        <div class="col-lg-12 s_btn pt16 pb16 text-left" data-name="Buttons">
+                            <!-- <a t-att-href="'/web/signup' if not active_session else '#'" class="btn btn-delta rounded" id="btn-register"  data-original-title="" title="" aria-describedby="tooltip567403">Registrate</a> -->
+                            <!-- <a href="/contactus" class="btn btn-primary rounded o_default_snippet_text" id="btn-register">Contáctenos</a> -->
+                            <button class="btn btn-delta rounded" id="btn-consult-home"  data-toggle="modal" data-target="#prepaidConsultModal">
+                                Consultar
+                            </button>
+                            <button id="btn-recharge" class="btn btn-delta rounded" data-toggle="modal" data-target="#walletBankModal">
+                                Recargar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s_text_image pt32 pb32" id="img-txt" data-name="Text - Image">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 pt16 pb16">
+                            <img src="vehicle_toll_admin/static/src/img/azulejo3.png" class="img img-fluid mx-auto" alt="Odoo • Texto e imagen" data-original-title="" title="" aria-describedby="tooltip402806" />
+                        </div>
+                        <div class="col-lg-6 pt16 pb16" style="color: #005280;">
+                            <h2 style="font-weight: 900;">Ventajas de deteccion automatica<br/></h2>
+                                Como funciona, registro de placas, etc etc etc etc etc
+                                <!-- <div class="s_btn pt16 pb16 text-left" data-name="Buttons">
+                                    <a href="#" class="btn btn-primary o_default_snippet_text">Descubre más </a>
+                                </div> -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s_text_image pt32 pb32" id="img-txt" data-name="Image - Text">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 pt16 pb16">
+                            <img src="vehicle_toll_admin/static/src/img/azulejo4.png" class="img img-fluid mx-auto" alt="Odoo • Imagen y texto" />
+                        </div>
+                        <div class="col-lg-6 pt16 pb16" style="color: #005280;">
+                        <h2 style="font-weight: 900;">Peajes atendidos <br/></h2>
+                        <p class="o_default_snippet_text">Escriba uno o dos párrafos describiendo su producto o servicios. <br/>Para tener éxito su contenido debe ser útil a sus lectores.</p>
+                        <p class="o_default_snippet_text">Comience con el cliente – descubra lo que quiere y déselo.</p>
+                            <!-- <div class="s_btn text-left pt16 pb16">
+                                <a href="#" class="btn btn-outline-primary">Descubra más</a>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <t t-call="vehicle_toll_admin.wallet_recharge_modal"/>
+            <t t-call="vehicle_toll_admin.prepaid_consult_modal"/>
+
+
+
+        </t>
+    </template>
+
+</odoo>

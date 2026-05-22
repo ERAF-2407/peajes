@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <template id="report_pos_auto_config_template">
+    <t t-call="web.external_layout">
+        <div class="page">
+            <main>
+                <div class="content">
+                <div>
+                    <h1 style="text-align: right">Gobernación de Guárico </h1>
+                    <h3 style="text-align: right;">TURNO: <span t-esc="docs.shift"/></h3>
+                    <h3 style="text-align: right;">FECHA: <span t-esc="docs.end_date" /></h3>
+                </div>
+                <t t-set="treasury_cash" t-value="0"/>
+                <t t-set="recaudo_cash" t-value="0" />
+                <t t-set="difference_cash" t-value="0"/>
+                <t t-set="recaudo_bank" t-value="0" />
+                <t t-set="treasury_bank" t-value="0"/>
+                <t t-set="difference_bank" t-value="0" />
+                <t t-foreach="docs.get_data_report()" t-as="data">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr style="background-color: #f1f1f1; text-align: left;">
+                                <th style="padding: 10px; border: 1px solid #ddd;">Formas de Pago</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Recaudación</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Tesorería</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Diferencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                             <t t-foreach="data" t-as="dato">
+                                <tr style="border: 1px solid #ddd;">
+                                    <td style="padding: 10px; border: 1px solid #ddd;">
+                                        <span t-esc="dato.name"/>
+                                    </td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                        <span t-esc="dato.amount"/>
+                                        <t t-set="recaudo_cash" t-value="recaudo_cash + dato.amount"/>
+                                        <t t-set="recaudo_bank" t-value="recaudo_bank + dato.amount"/>
+                                    </td>
+                                    <t t-set="treasury" t-value="0"/>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                            <t t-if="dato.name == 'Efectivo'" t-set="treasury" 
+                                            t-value="dato.amount + dato.session_id.difference_amount"/>
+
+                                            <t t-if="dato.name == 'Banco'" t-set="treasury" 
+                                            t-value="dato.amount + dato.session_id.difference_amount_bank"/>
+                                            
+                                            <t t-set="treasury_cash" t-value="treasury_cash + treasury"/>
+                                            <t t-set="treasury_bank" t-value="treasury_bank + treasury"/>
+                                        <span t-if="dato.name == 'Banco' or dato.name == 'Efectivo'" t-esc="treasury"/>
+
+                                    </td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                        <span t-if="dato.name == 'Efectivo'" t-esc="dato.session_id.difference_amount"/>
+                                        <span t-if="dato.name == 'Banco'" t-esc="dato.session_id.difference_amount_bank"/>
+
+                                        <t t-set="difference_cash" t-value="difference_cash + dato.session_id.difference_amount"/>
+                                        <t t-set="difference_bank" t-value="difference_bank + dato.session_id.difference_amount_bank"/>
+
+                                    </td>
+                                </tr>
+                            </t>
+                           <tr>
+                                <td colspan="4" style="text-align:center;">
+                                    <br/>
+                                    <hr style="border-width:30;color:black;background-color:black"/>
+                                    <span t-esc="data.session_id.user_id.name"/><br/>
+                                    <span t-esc="data.session_id.user_id.identification" />
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </t>
+                <h2 style="text-align: center">RESUMEN GENERAL</h2>
+                <table class="table table-bordered" string="RESUMEN GENERAL">
+                        <thead>
+                            <tr style="background-color: #f1f1f1; text-align: left;">
+                                <th style="padding: 10px; border: 1px solid #ddd;">Formas de Pago</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Recaudación</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Tesorería</th>
+                                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Diferencia</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    Banco
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                    <span t-esc="recaudo_bank"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                    <span t-esc="treasury_bank"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                    <span t-esc="difference_bank"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    Efectivo
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                            <span t-esc="recaudo_cash"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                    <span t-esc="treasury_cash"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">
+                                    <span t-esc="difference_cash"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                
+                    
+                </div>
+            </main>
+        </div>
+    </t>
+</template>
+
+    <report 
+        id="action_report_pos_auto_config"
+        name="vehicle_toll_admin.report_pos_auto_config_template"
+        model="pos.session.report.wizard"
+        report_type="qweb-pdf"
+        string="Session Totalization Report"
+        file="vehicle_toll_admin.report_pos_auto_config_template"
+        attachment_use="False"
+    />
+
+</odoo>

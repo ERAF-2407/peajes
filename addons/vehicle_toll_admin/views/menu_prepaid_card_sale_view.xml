@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record model="ir.ui.view" id="vta_prepaid_card_sale_menu_tree_view">
+        <field name="name">vta.wallet.prepaid.sale.tree</field>
+        <field name="model">vta.wallet.prepaid.sale</field>
+        <field name="arch" type="xml">
+            <tree string="Lista de Ventas" create="0" duplicate="0" delete="0">
+                <field name="date"/>
+                <field name="customer_id" string="Cliente"/>
+                <field name="card_id" />
+                <field name="pricelist_id" string="Lista de Precios Usada"/>
+                <field name="transaction_type" string="Tipo de Transacción"/>
+                <field name="date" />
+                <field name="reference" />
+                <field name="create_date" />
+                <field name="create_uid" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="vta_wallet_menu_prepaid_card_sale_act_window" model="ir.actions.act_window">
+            <field name="name">Ventas</field>
+            <field name="res_model">vta.wallet.prepaid.sale</field>
+            <field name="view_mode">tree</field>
+    </record>
+
+</odoo>

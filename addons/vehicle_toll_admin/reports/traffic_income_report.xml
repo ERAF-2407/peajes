@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="paperformat_traffic_income" model="report.paperformat">
+            <field name="name">Paperformat Flujo Vehicular</field>
+            <field name="default" eval="False"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">23</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">20</field>
+            <field name="dpi">90</field>
+        </record>
+		<record id="traffic_income_report" model="ir.actions.report">
+			<field name="name">Flujo Vehicular</field>
+			<field name="model">vta.report.traffic.income.wizard</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">vehicle_toll_admin.traffic_income</field>
+			<field name="print_report_name">('Vehicle Flow')</field>
+			<field name="binding_model_id" ref="vehicle_toll_admin.model_vta_report_traffic_income_wizard" />
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="vehicle_toll_admin.paperformat_traffic_income"></field>
+		</record>
+
+		<template id="vehicle_toll_admin.traffic_income">
+			<t t-call="web.html_container">
+				<t t-set="docs" t-value="rows" />
+				<t t-set="company" t-value="request.env['res.company']" />
+
+				<t t-call="web.external_layout"> 
+					<div class="page" style="font-size:18px;">
+						<div style="padding-top:30px;">
+							<table style="font-size: 14px; width:100%;">
+								<thead>
+									<tr style="font-size: 20px;">
+										<th colspan="4" style="text-align:center;">TRANSITO VEHICULAR E INGRESOS BRUTOS POR CATEGORIA</th>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;width:75%"><strong>Fecha:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="today"/></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+										<td colspan="2" style="text-align: center;">
+											<t t-if="filtered">
+												Se muestran registros desde <t t-esc="filtered[0]"/> hasta <t t-esc="filtered[1]"/>
+											</t>
+										</td>
+										<td style="text-align:right;"><strong>Hora:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="hours"/></td>
+									</tr>
+								</thead>
+							</table>
+							
+
+							<br/>
+
+							<table class="table" style="font-size: 14px; width:49%; float:left;">
+								<thead class="thead-dark">
+									<tr style="height:60px;text-align:center;vertical-align:middle;">
+										<th>Categoria</th>
+										<!-- <th style="width:14%;padding: 8px 5px;">Cant. (00-24)</th> -->
+										<!-- <th style="width:22%;padding: 8px 5px;">Ingresos (00-24)</th> -->
+										<th style="width:20%;padding: 8px 5px;">Transito Vehicular</th>
+										<th style="width:30%;padding: 8px 5px;">Ingresos Brutos (Bs) por Categoria</th>
+									</tr>
+								</thead>
+								<tbody>                    
+									<!-- <t t-set="qty_daily_total" t-value="float(0)" /> -->
+									<!-- <t t-set="amount_daily_total" t-value="0" /> -->
+									<t t-set="qty_total" t-value="float(0)" />
+									<t t-set="amount_total" t-value="0" />
+					
+									<t t-foreach="categories" t-as="product_id">
+										<t t-set="line" t-value="categories[product_id]" />
+
+										<!-- <t t-set="qty_daily_total" t-value="qty_daily_total + line['qty_daily']" /> -->
+										<!-- <t t-set="amount_daily_total" t-value="amount_daily_total + line['total_amount_daily']" /> -->
+										<t t-set="qty_total" t-value="qty_total + line['qty']" />
+										<t t-set="amount_total" t-value="amount_total + line['total_amount']" />
+
+										<tr>
+											<td style="padding: 8px 5px;">
+												<t t-esc="line['product']"/>
+											</td>
+											<!-- <td style="padding: 8px 5px;text-align:center;">
+												<t t-esc="line['qty_daily']"/>
+											</td>
+											<td style="padding: 8px 5px;text-align:right;">
+												<t t-esc="company._format_amount(float(line['total_amount_daily']))"/>
+											</td> -->
+											<td style="padding: 8px 5px;text-align:center;">
+												<t t-esc="line['qty']"/>
+											</td>
+											<td style="padding: 8px 5px;text-align:right;">
+												<t t-esc="company._format_amount(float(line['total_amount']))"/>
+											</td>
+										</tr>
+									</t>
+									<tr>
+										<th style="text-align:left;padding: 8px 5px;">Totales</th>
+										<!-- <th style="text-align:center;padding: 8px 5px;">
+											<t t-esc="int(qty_daily_total)"/>
+										</th>
+										<th style="text-align:right;padding: 8px 5px;">
+											<t t-esc="company._format_amount(amount_daily_total)" />
+										</th> -->
+										<th style="text-align:center;padding: 8px 5px;">
+											<t t-esc="int(qty_total)"/>
+										</th>
+										<th style="text-align:right;padding: 8px 5px;">
+											<t t-esc="company._format_amount(amount_total)" />
+										</th>
+									</tr>
+								</tbody>
+								<tfooter style="font-size: 14px;">
+									<tr>
+										<td colspan="4">
+											Nota*: Flujo Vehicular sin prepagados
+										</td>
+									</tr>
+								</tfooter>
+							</table>
+
+
+							<table class="table" style="font-size: 14px; width:49%; float:left; margin-left:1%;">
+								<thead class="thead-dark">
+									<tr style="height:60px;text-align:center;vertical-align:middle;">
+										<th style="width:20%;padding: 8px 5px;">Fecha</th>
+										<!-- <th style="width:20%;padding: 8px 5px;">Sistema(00-24)</th> -->
+										<th style="width:20%;padding: 8px 5px;">Sistema</th>
+										<th style="width:20%;padding: 8px 5px;">Recaudación</th>
+										<th style="width:20%;padding: 8px 5px;">Diferencia</th>
+									</tr>
+								</thead>
+								<tbody>                    
+									<t t-set="total_loaded" t-value="0" />
+									<t t-set="amount_total" t-value="0" />
+									<!-- <t t-set="daily_total" t-value="0" /> -->
+					
+									<t t-foreach="dates" t-as="date_key">
+										<t t-set="row" t-value="dates[date_key]" />
+										<t t-set="total_loaded" t-value="total_loaded + row['amount_loaded']" />
+										<t t-set="amount_total" t-value="amount_total + row['amount_total']" />
+										<!-- <t t-set="daily_total" t-value="daily_total + row['amount_total_day']" /> -->
+
+										<tr>
+											<td style="padding: 8px 5px;"><t t-esc="row['label']"/></td>
+											<!-- <td style="padding: 8px 5px;text-align:right;">
+												<t t-esc="company._format_amount(row['amount_total_day'])"/> 
+											</td>  -->
+											<td style="padding: 8px 5px;text-align:right;"><t t-esc="company._format_amount(row['amount_total'])"/></td>
+											<td style="padding: 8px 5px;text-align:right;"><t t-esc="company._format_amount(row['amount_loaded'])"/></td>
+											<td style="padding: 8px 5px;text-align:right;"><t t-esc="company._format_amount(row['dif'])"/></td>
+										</tr>
+									</t>
+									<tr>
+										<th style="text-align:left;padding: 8px 5px;">Totales</th>
+										<!-- <th style="text-align:right;padding: 8px 5px;"><t t-esc="company._format_amount(daily_total)"/></th> -->
+										<th style="text-align:right;padding: 8px 5px;"><t t-esc="company._format_amount(amount_total)" /></th>
+
+										<th style="text-align:right;padding: 8px 5px;"><t t-esc="company._format_amount(total_loaded)" /></th>
+										<th style="text-align:right;padding: 8px 5px;"><t t-esc="company._format_amount(total_loaded - amount_total)" /></th>
+									</tr>
+								</tbody>
+								<tfooter style="font-size: 14px;">
+									<tr>
+										<td colspan="4">
+											Nota*: El monto en la columna Sistema debe coincidir con el monto en ingresos brutos (Bs.) por Categoria de la tabla
+											de la izquierda.
+											<br/>
+											Nota*: Los montos diarios por tabulacion corresponden a las aperturas diarias desde las <t t-esc="open_turn" /> hasta las <t t-esc="open_turn" /> del dia siguiente.
+										</td>
+									</tr>
+								</tfooter>
+							</table>
+						</div>
+					
+					</div>
+				</t>
+			</t>
+		</template>
+
+	</data>
+</odoo>

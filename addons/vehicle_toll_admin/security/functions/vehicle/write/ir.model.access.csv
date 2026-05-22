@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_vehicle_brand_vta_group_write_vehicle,vta.vehicle.brand,model_vta_vehicle_brand,vehicle_toll_admin.vta_group_write_vehicle,0,1,0,0
+access_vta_vehicle_category_vta_group_write_vehicle,vta.vehicle.category,model_vta_vehicle_category,vehicle_toll_admin.vta_group_write_vehicle,0,1,0,0
+access_vta_vehicle_vta_group_write_vehicle,vta.vehicle,model_vta_vehicle,vehicle_toll_admin.vta_group_write_vehicle,0,1,0,0

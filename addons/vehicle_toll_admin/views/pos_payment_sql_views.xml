@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+    
+        <record id="vta_pos_payment_sql_view_tree" model="ir.ui.view">
+            <field name="name">vta.pos.payment.sql.view.tree</field>
+            <field name="model">vta.pos.payment.sql</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date_session" string="Fecha turno"/>
+                    <field name="channel_id" string="Canal"/>
+                    <field name="turn_id" string="Turno"/>
+                    <field name="cashier" string="Cajero"/>
+                    <field name="payment_method_id" string="Método de pago"/>
+                    <field name="pos_order_id" string="Orden"/>
+                    <field name="amount" string="Importe"/>
+                    <field name="amount_exonerated" string="Importe exonerado"/>
+                    <field name="amount_prepaid" string="Importe prepagado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vta_pos_payment_sql_view_form_inheri" model="ir.ui.view">
+            <field name="name">vta.pos.payment.sql.view.form</field>
+            <field name="model">vta.pos.payment.sql</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <div class="oe_title" style="margin-bottom: 20px;">
+                            <h1>
+                                <field name="pos_order_name" string="Orden"/>
+                                <span style="margin: 0 8px; color: #666;"> - </span>
+                                <field name="payment_method_name" widget="label" readonly="1" options="{'no_open': True}"/>
+                            </h1>
+                        </div>
+                        <group col="2">
+                            <group string="Información de Pagos">
+                                <field name="cashier"/>
+                                <field name="session_id"/>
+                                <field name="pos_order_id" readonly="1" />
+                                <field name="amount"/>
+                            </group>
+                            <group string="Información Administrativa" col="2">
+                                <field name="turn_id"/>
+                                <field name="date_session"/>
+                                <field name="payment_method_id" readonly="1" />
+                                <field name="automatic" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook colspan="4">
+                            <page string="Notas">
+                                <field name="description" nolabel="1" widget="text"/>
+                            </page>
+                        </notebook>
+                        <group class="oe_subtotal_footer oe_right" colspan="2" name="order_total">
+                            <field name="amount_tax" widget="monetary"/>
+                            <div class="oe_subtotal_footer_separator oe_inline">
+                                <label for="amount_total"/>
+                                <button name="button_dummy" string="(update)" class="oe_edit_only oe_link"/>
+                            </div>
+                            <field name="amount_total" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                            <div class="oe_subtotal_footer_separator oe_inline">
+                                <label for="amount_paid_rounded">
+                                    <b>Total Pagado (con redondeo):</b>
+                                </label>
+                            </div>
+                        </group>
+                        <div class="oe_clear"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="vta_pos_payment_sql_view_search" model="ir.ui.view">
+            <field name="name">vta.pos.payment.sql.view.search</field>
+            <field name="model">vta.pos.payment.sql</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="amount"/>
+                    <field name="pos_order_id" />
+                    <group expand="0" string="Agrupar por">
+                        <filter string="Mes Actual" name="current_month" domain="[('date_session', '&gt;=', (context_today().strftime('%Y-%m-01')))]" />
+                        <filter string="Fecha turno" name="grp_date" context="{'group_by':'date_session:day'}" />
+                        <filter string="Turno" name="turn" domain="[('turn_id', '!=', False)]" context="{'group_by': 'turn_id'}" />
+                        <filter name="group_by_payment_method" string="Método de pago" domain="[]"  context="{'group_by':'payment_method_id'}"/>
+                        <filter name="group_by_session" string="Sesión" domain="[]"  context="{'group_by':'session_id'}"/>
+                        <filter name="advances" string="Avance" domain="[('pos_advance_id', '!=', False)]" context="{'group_by': 'pos_advance_id'}" />
+                        <filter name="cashiers" string="Cajero" domain="[('cashier', '!=', False)]" context="{'group_by': 'cashier'}" />
+                        <filter name="chennels" string="Canal" domain="[('channel_id', '!=', False)]" context="{'group_by': 'channel_id'}" />
+                        <filter name="deposits" string="Deposito" domain="[('deposit_id', '!=', False)]" context="{'group_by': 'deposit_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_pos_payment_sql_action" model="ir.actions.act_window">
+            <field name="name">Pagos</field>
+            <field name="res_model">vta.pos.payment.sql</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{
+                'search_default_grp_date': 1,
+                'search_default_group_by_payment_method': 1,
+                'search_default_current_month': 1,
+            }</field>
+        </record>
+
+    
+    </data>
+    
+
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <!-- Inherit tree view -->
+    <record id="pos_payment_method_view_tree" model="ir.ui.view">
+        <field name="name">pos.payment.method.tree.form</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="editable">bottom</attribute>
+            </xpath>
+
+            <field name="use_payment_terminal" position="replace" />
+            
+            <field name="split_transactions" position="after">
+                <field name="method_type" />
+                <field name="active" />
+                <field name="show_in_advances" />
+            </field>
+        </field>
+    </record>
+
+    <!-- Inherit form view -->
+    <record id="pos_payment_method_view_form" model="ir.ui.view">
+        <field name="name">pos.payment.method.view.form</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <field name="use_payment_terminal" position="after">
+                <field name="active" />
+                <field name="show_in_advances" />
+            </field>
+        </field>
+    </record>
+</odoo>

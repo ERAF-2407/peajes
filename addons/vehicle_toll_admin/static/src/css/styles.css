@@ -1,0 +1,275 @@
+body{
+    font-family: "PaloSeco" !important;
+}
+
+span.underline {
+    display: block;
+    height: 2px;
+    margin: auto;
+    width: 0px;
+    border-radius: 10px 10px 0 0;
+}
+button.btn-default,
+a.btn-default{
+    border: 1px solid #ccc;
+}
+header#top nav.navbar,
+header.o_header_affix.affix nav.navbar{
+	background-color: #ffff !important;
+	color: #bbb;
+}
+.navbar-light .navbar-nav .nav-link {
+	color: #005280;
+}
+.navbar-light .navbar-nav .show > .nav-link, 
+.navbar-light .navbar-nav .active > .nav-link, 
+.navbar-light .navbar-nav .nav-link.show, 
+.navbar-light .navbar-nav .nav-link.active {
+	color: #908888;
+}
+.navbar-light .navbar-nav .nav-link:hover, 
+.navbar-light .navbar-nav .nav-link:focus {
+	color: #908888;
+}
+.navbar ul.nav > li.divider {
+	display: none;
+	border-right: 1px solid #666;
+}
+header#top .dropdown-menu,
+header.o_header_affix.affix .dropdown-menu{
+	background-color: rgb(255, 248, 248);
+}
+
+header#top .dropdown-menu .dropdown-item,
+header.o_header_affix.affix .dropdown-menu .dropdown-item{
+	color: #005280;
+}
+
+header#top .dropdown-menu .dropdown-item:hover,
+header#top .dropdown-menu .dropdown-item:focus,
+header.o_header_affix.affix .dropdown-menu .dropdown-item:hover,
+header.o_header_affix.affix .dropdown-menu .dropdown-item:focus{
+	background-color: #005280;
+	color: #eee;
+}
+.bg-dark-medium,
+.bg-dark-medium:hover,
+.bg-dark-medium:focus{
+	background-color: #333;
+	color: #eee;
+}
+
+button.t-call.alter-active{
+	text-align: left;
+}
+button.t-call.alter-active span{
+	padding-left: 4px;
+    font-size: 0.91em;
+    font-family: sans-serif;
+    margin-left: 10px;
+    color: #eee;
+}
+
+.btn-primary,
+.btn-primary:hover{
+    color: #FFFFFF;
+    background-color: #369bbb;
+    border-color: #369bbb;
+}
+
+/* WALLET AND PROFILE BUTTONS */
+.my-website .row button.alter-active{
+    position: relative;
+    background-color: #369bbb;
+    width: 70%;
+    border-radius: 10px;
+    box-shadow: 0px 2px 0px #cdc2c2;
+    display: inline-block;
+    padding: 10px 5px 10px 15px;
+}
+
+#btn-block::before{
+    content: '';
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background-color: #369bbb;
+    z-index: -1;
+    transform: translateY(1px);
+    border-radius: 10px;
+
+}
+
+#btn-block:active{
+    transform: translateY(1px);
+}
+
+/* azulejo colors */
+.az-dark-medium{
+    background-color: #005280;
+    color: #fff;
+}
+.btn.az-dark-medium:hover {
+    color: #aaa;
+    text-decoration: none;
+}
+.btn.az-primary{
+    background-color: #369bbb;
+    color: #fff;
+}
+
+/* cards */
+
+.header-gradient{
+    background:linear-gradient(71deg,#ffff, #8db7cb, #369bbb, #005280) !important;
+    color: white;
+}
+
+#callable_template div.card{
+    background-color: #8db7cb;
+    box-shadow: 0px 2px 0px #cdc2c2;
+    margin-bottom: 48px;
+}
+#callable_template div.card .card-footer{
+    background-color: #ffffff;
+}
+
+#callable_template .card-header {
+	margin-bottom: 0px;
+	padding: 0.1rem 1.25rem;	
+}
+
+/* ICONOS WALLET */
+.fa-money:before {
+    content: "\f0d6";
+    font-size: 23px;
+    color: #eee;
+}
+
+.fa-credit-card:before {
+    content: "\f09d";
+    font-size: 23px;
+    color: #eee;
+}
+
+.fa-eye:before {
+    content: "\f06e";
+	font-size: 23px;
+    color: #eee;
+}
+
+/* BOTON PARA BORRAR INFORMACION DEL VEHICULO */
+#btn-trash{
+    color: #FFFFFF;
+    background-color: #005280;
+    border-color: #005280;
+}
+
+.o_footer {
+    background-color: #005280 !important;
+    color: #ffff;
+}
+
+/* ICONOS */
+.fa-user:before {
+    content: "\f007";
+    font-size: 23px;
+    color: #eee;
+}
+
+.fa-automobile:before {
+    content: "\f1b9";
+    font-size: 23px;
+    color: #eee;
+}
+
+.btn{
+    vertical-align: none !important;
+}
+
+.btn-confirm{
+	background-color: #005280;
+    color: #eee;
+    margin-top: 31px;
+}
+
+label.disable{
+    opacity: .7;
+}
+/* Modal */
+.modal-header{
+    padding: .5rem 1rem
+}
+
+.modal-footer{
+	justify-content: initial;	
+}
+
+/* HOME */
+#img_azulejo{
+    padding-top: 830px !important
+}
+
+#img-txt{
+    background-color: #eaf8ff;
+}
+
+.btn .btn-primary .btn-lg .o_website_form_sen{
+    background-color: #005280;
+}
+
+/* Responsive adjusment */
+@media only screen and (max-width: 820px){
+	*, ::before, ::after {
+		box-sizing: unset;
+	}
+	.my-website button span{
+		display: None;
+	}
+	.my-website button.t-call.alter-active {
+		text-align: center;
+	}
+	.my-website .row .col-1:first{
+		flex: 0 0 80%;
+		max-width: unset;
+	}
+	.my-website .row .col-1:first button{
+		width: auto;
+		display: inline-block;
+	}
+	#callable_template, #callable_template .form-control, #callable_template button{
+		font-size: 11px !important;
+	}
+	#callable_template .card-body {
+		padding: 0.35rem;
+	}
+	#callable_template input.form-control {
+		height: calc(0.5em + 0.75rem - 5px);
+	}	
+	#callable_template .col-10 {
+		max-width: 91%;
+	}
+}
+
+@media screen and (max-width: 1280px){
+    #callable_template .col-8{
+        flex: 0 0 66.66666667%;  
+        width: 100%;  
+    }
+}  
+
+@media screen and (max-width: 800px){
+    #callable_template .col-8{
+        flex: 0 0 66.66666667%;    
+        width: 50%;  
+    }
+}  
+
+@media screen and (max-width: 480px){
+    #callable_template .col-8{
+        flex: 0 0 66.66666667%;    
+        width: auto;  
+    }
+}

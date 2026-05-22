@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_detector_vta_group_create_detector,vta.detector,model_vta_detector,vehicle_toll_admin.vta_group_create_detector,0,0,1,0
+access_vta_group_create_detector,vta.detector.config,model_vta_detector_config,vehicle_toll_admin.vta_group_create_detector,0,0,1,0
+access_vta_company_vta_group_create_detector,res.company,model_res_company,vta_group_create_detector,0,0,1,0

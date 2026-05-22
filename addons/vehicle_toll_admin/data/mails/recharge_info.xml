@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="vta_recharge_info_mail" model="mail.template">
+        <field name="name">Envias correo electronico</field>
+        <field name="model_id" ref="vehicle_toll_admin.model_vta_wallet_recharge"/>
+        <field name="email_from">${object.user_id.company_id.email|safe}</field>
+        <field name="email_to">${object.user_id.email}</field>
+        <field name="subject">Estatus de Recarga</field>
+        <field name="body_html">
+            <![CDATA[
+                <div>
+                    <p>La recarga efectuada el ${object.payment_date.day}/${object.payment_date.month}/${object.payment_date.year} que estaba en proceso, ha sido evaluada y cambiado de estatus. </p>
+                    <br />
+                    
+                    <p t-if="object.state == 'conciled'">El monto de la recarga se encuentra reflejado en el saldo disponible de su billetera. </p>
+                    <p t-if="object.state == 'canceled'">Verifique que los datos de la recarga son correctos, de ser así contactenos y nos encargamos de solucionar el inconveniente.</p>
+
+                    <br /> <br />
+                    <p><strong>Gracias, </strong></p>
+                    <p><strong>Sistema de Peaje Automatizado.</strong></p>
+                </div>
+            ]]>    
+        </field>
+    </record>
+
+        
+    
+    </data>
+
+</odoo>

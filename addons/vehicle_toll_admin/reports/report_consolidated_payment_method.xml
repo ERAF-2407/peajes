@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="paperformat_consolidated_payment_method" model="report.paperformat">
+            <field name="name">paperformat consolidado por método de pago</field>
+            <field name="default" eval="False"/>
+            <field name="format">Letter</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">23</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">20</field>
+            <field name="dpi">90</field>
+        </record>
+		<record id="consolidated_payment_method_report" model="ir.actions.report">
+			<field name="name">Consolidado por método de pago</field>
+			<field name="model">vta.consolidated.payment.method.wizard</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">vehicle_toll_admin.consolidated_payment_method</field>
+			<field name="print_report_name">('Consolidado por método de pago')</field>
+			<field name="binding_model_id" ref="vehicle_toll_admin.model_vta_consolidated_payment_method_wizard" />
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="vehicle_toll_admin.paperformat_consolidated_payment_method"></field>
+		</record>
+
+		<template id="vehicle_toll_admin.consolidated_payment_method">
+			<t t-call="web.html_container">
+				<t t-set="docs" t-value="rows" />
+				<t t-set="company" t-value="request.env['res.company']" />
+
+				<t t-call="web.external_layout"> 
+					<div class="page" style="font-size:18px;">
+						<div style="padding-top: 20px;">
+							<table style="border: 1px solid #333; font-size: 14px; width:100%;">
+								<thead>
+									<tr>
+										<th colspan="4" style="text-align:center; padding-top:20px;">Sistema de Peaje Automatizado</th>
+									</tr>
+									<tr>
+										<th colspan="4" style="text-align:center;">Estado <t t-esc="company.state_id.name"/> </th>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;width:75%"><strong>Fecha:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="today"/></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+										<td colspan="2" style="font-size: 11px; text-align: center;">
+											<t t-if="filtered">
+												Se muestran registros desde <t t-esc="filtered[0]"/> hasta <t t-esc="filtered[1]"/>
+											</t>
+										</td>
+										<td style="text-align:right;"><strong>Hora:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="hours"/></td>
+									</tr>
+								</thead>
+							</table>
+							<br/>
+							<table style="border: 1px solid #333; font-size: 14px; width:100%;">
+								<thead style="font-size:13px;">
+									<tr style="text-align:center;">
+										<th colspan="6" style="padding: 8px 5px;">Consolidado por Método de pago</th>
+									</tr>
+									<tr>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Fecha</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Estado</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Peaje</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Medio</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Vehiculos</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Ingreso</th>
+									</tr>
+								</thead>
+								<tbody>
+									<t t-foreach="dates" t-as="line">
+										<tr>
+											<td style="border: 1px solid #333; padding: 8px 5px;"><t t-esc="line['label']"/></td>
+											<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['state']"/></td>
+											<td style="border: 1px solid #333; padding: 8px 5px;text-align:center" ><t t-esc="line['company']"/></td>
+											<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['method']"/></td>
+											<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['vehicles']"/></td>
+											<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['amount_total_day']"/></td>
+										</tr>
+									</t>
+								</tbody>
+							</table>
+						</div>
+					
+					</div>
+				</t>
+			</t>
+		</template>
+
+		<!-- <template id="vehicle_toll_admin.consolidated_payment_method">
+			<t t-call="web.html_container">
+				<t t-set="docs" t-value="rows" />
+				<t t-set="company" t-value="request.env['res.company']" />
+
+				<t t-call="web.external_layout"> 
+					<div class="page" style="font-size:18px;">
+						<div style="padding-top: 20px;">
+							<table style="border: 1px solid #333; font-size: 14px; width:100%;">
+								<thead>
+									<tr>
+										<th colspan="4" style="text-align:center; padding-top:20px;">Sistema de Peaje Automatizado</th>
+									</tr>
+									<tr>
+										<th colspan="4" style="text-align:center;">Estado <t t-esc="company.state_id.name"/> </th>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;width:75%"><strong>Fecha:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="today"/></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+										<td colspan="2" style="font-size: 11px; text-align: center;">
+											<t t-if="filtered">
+												Se muestran registros desde <t t-esc="filtered[0]"/> hasta <t t-esc="filtered[1]"/>
+											</t>
+										</td>
+										<td style="text-align:right;"><strong>Hora:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="hours"/></td>
+									</tr>
+								</thead>
+							</table>
+							<br/>
+							<table style="border: 1px solid #333; font-size: 14px; width:100%;">
+								<thead style="font-size:13px;">
+									<tr style="text-align:center;">
+										<th colspan="6" style="padding: 8px 5px;">Consolidado por Método de pago</th>
+									</tr>
+									<tr>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Fecha</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Estado</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Peaje</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Medio</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Vehiculos</th>
+										<th style="border: 1px solid #333; padding: 8px 5px;text-align:center;">Ingreso</th>
+									</tr>
+								</thead>
+								<tbody>
+									<t t-foreach="dates" t-as="date_group">
+										<t t-foreach="date_group" t-as="key">
+											<t t-set="line" t-value="date_group[key]" />
+											<tr>
+												<td style="border: 1px solid #333; padding: 8px 5px;"><t t-esc="line['label']"/></td>
+												<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['state']"/></td>
+												<td style="border: 1px solid #333; padding: 8px 5px;text-align:center" ><t t-esc="line['company']"/></td>
+												<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['method']"/></td>
+												<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['vehicles']"/></td>
+												<td style="border: 1px solid #333; padding: 8px 5px;text-align:center;"><t t-esc="line['amount_total_day']"/></td>
+											</tr>
+										</t>
+									</t>
+								</tbody>
+							</table>
+						</div>
+					
+					</div>
+				</t>
+			</t>
+		</template> -->
+
+	</data>
+</odoo>

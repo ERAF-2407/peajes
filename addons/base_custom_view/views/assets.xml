@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" inherit_id="web.assets_backend" name="Custom views backend assets">
+        <xpath expr="link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/base_custom_view/static/src/css/kanban.css"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/base_custom_view/static/src/js/tools/tools.js"></script>
+            <script type="text/javascript" src="/base_custom_view/static/src/js/chrome/action_manager.js"></script>
+            <script type="text/javascript" src="/base_custom_view/static/src/js/kanban/kanban_controller.js"></script>
+            <script type="text/javascript" src="/base_custom_view/static/src/js/kanban/kanban_record.js"></script>
+            <script type="text/javascript" src="/base_custom_view/static/src/js/kanban/kanban_view.js"></script>
+        </xpath>
+    </template>
+</odoo>

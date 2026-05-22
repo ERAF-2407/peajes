@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_by_turn">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="request.env.company" />
+            <t t-foreach="pages" t-as="page">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size:10px">                
+						<div style="padding-top:10px;">
+							<table style="font-size: 14px; width:100%;">
+								<thead>
+									<tr style="font-size: 20px;">
+										<th colspan="2" style="text-align:center;">CIERRRE TOTAL DE TURNO</th>
+									</tr>
+									<tr style="">
+                                        <td colspan="2"> Gobernación de <t t-esc="state_name" /></td>
+									</tr>
+									<tr style="">
+                                        <td style="width:14%; text-align">TURNO: </td> <td style="text-align: left;"><t t-esc="page['turn']" /></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+                                        <td style="width:14%; text-align">FECHA: </td> <td style="text-align: left;"><t t-esc="start_date" /></td>
+									</tr>
+								</thead>
+							</table>
+							
+
+							<br/>
+
+                            <t t-foreach="page['rows']" t-as="row">
+                                <table class="table float-left" style="margin-bottom:20px; width: 49%; max-width: 49%; margin-left: 1%; line-height: 2px;">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>FORMA DE PAGO</th>
+                                            <th>RECAUDACION</th>
+                                            <th>TESORERIA</th>
+                                            <th>DIFERENCIA</th>
+                                            <th>%</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>EFECTIVO</td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['cash'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['cash_loaded'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['cash_dif'])" /></td>
+                                            <td style="text-align:center;"><t t-esc="row['cash_percent']" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td>PDV</td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank_loaded'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank_dif'])" /></td>
+                                            <td style="text-align:center;"><t t-esc="row['bank_percent']" /></td>
+                                        </tr>
+                                        <tr style="background-color:#999;">
+                                            <td></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank'] + row['cash'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank_loaded'] + row['cash_loaded'])" /></td>
+                                            <td style="text-align:right;"><t t-esc="company._format_amount(row['bank_dif'] + row['cash_dif'])" /></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="5">TOTAL TABULADO: <t t-esc="company._format_amount(row['cashier_turn'])" /></td>
+                                        </tr>
+                                    </tbody>
+
+                                    <tfooter>
+                                        <tr>
+                                            <td colspan="5" style="padding-top: 30px;">
+                                                <div class="text-center" style="font-size: 12px; padding-top:5px; border-top: 2px solid black;">
+                                                    <t t-esc="row['cashier']" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tfooter>
+                                </table>
+                            </t>
+
+                            <br/>
+                            <br/>
+
+                            <table class="table float-left" style="margin-bottom:20px; width: 49%; max-width: 49%; margin-left: 1%; line-height: 2px;">
+                                <thead>
+                                    <tr>
+                                        <td style="padding-top: 100px;">
+                                            <p style="height:2px; background-color: black; vertical-align:middle;"></p>
+                                            <p class="text-center" style="color: black;">Tesorero</p>
+                                        </td>
+                                    </tr>
+                                </thead>
+                            </table>
+
+                            <table class="table float-left" style="margin-bottom:20px; width: 49%; max-width: 49%; margin-left: 1%; line-height: 2px;">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th colspan="5" style="text-align:center;">RESUMEN GENERAL</th>
+                                    </tr>
+                                    <tr>
+                                        <th>FORMA DE PAGO</th>
+                                        <th>RECAUDACION</th>
+                                        <th>TESORERIA</th>
+                                        <th>DIFERENCIA</th>
+                                        <th>%</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>EFECTIVO</td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['cash_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['cash_loaded_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['cash_dif_total'])" /></td>
+                                        <td><t t-esc="page['cash_percent_total']" /></td>
+                                    </tr>
+                                    <tr>
+                                        <td>PDV</td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_loaded_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_dif_total'])" /></td>
+                                        <td><t t-esc="page['bank_percent_total']" /></td>
+                                    </tr>
+                                    <tr style="background-color:#999;">
+                                        <td></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_total'] + page['cash_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_loaded_total'] + page['cash_loaded_total'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['bank_dif_total'] + page['cash_dif_total'])" /></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5">TOTAL TABULADO: <t t-esc="company._format_amount(page['cashier_total_turn'])" /></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div style="text-align: right; font-size: 16px;">
+                                <p>Generado por: <span><t t-esc="generated_by" /></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <report 
+        id="action_report_by_turn"
+        name="vehicle_toll_admin.report_by_turn"
+        model="vta.turn.report.wizard"
+        report_type="qweb-pdf"
+        string="Totalizaciones por turn"
+        file="vehicle_toll_admin.report_by_turn"
+        attachment_use="False"
+    />
+
+    <template id="report_by_turn_detailed">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="request.env.company" />
+            <t t-foreach="pages" t-as="page">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size:10px">                
+						<div style="padding-top:10px;">
+							<table style="font-size: 14px; width:100%;">
+								<thead>
+									<tr style="font-size: 20px;">
+										<th colspan="2" style="text-align:center;">CIERRRE TOTAL DE TURNO DETALLADO</th>
+									</tr>
+									<tr style="">
+                                        <td colspan="2"> Gobernación de <t t-esc="state_name" /></td>
+									</tr>
+									<tr style="">
+                                        <td style="width:14%; text-align">TURNO: </td> <td style="text-align: left;"><t t-esc="page['turn']" /></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+                                        <td style="width:14%; text-align">FECHA: </td> <td style="text-align: left;"><t t-esc="start_date" /></td>
+									</tr>
+								</thead>
+							</table>
+							
+							<br/>
+
+                            <table class="table" style="margin-bottom:20px; width: 100%; line-height: 2px;">
+                                <thead class="thead-dark">
+                                    <tr style="text-align:center;">
+                                        <!-- <th style="width: 25%;">CAJERO</th> -->
+                                        <th style="width: 10%;">AVANCE</th>
+                                        <t t-foreach="denominations" t-as="denomination">
+                                        <th><t t-esc="company._format_amount(denominations[denomination])" /></th>
+                                        </t>
+                                        <th style="width: 6%;">EFECTIVO</th>
+                                        <th style="width: 6%;">PDV</th>
+                                        <th style="width: 6%;">TOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="page['rows']" t-as="row">
+                                        <t t-if="not row['cashier']">
+                                            <tr>
+                                                <td><t t-esc="row['advance']" /></td>
+                                                <t t-foreach="row['denominations']" t-as="denomination">
+                                                    <td style="text-align:center;"><t t-esc="denomination" /></td>
+                                                </t>
+                                                <td style="text-align:right;"><t t-esc="company._format_amount(row['cash'])" /></td>
+                                                <td style="text-align:right;"><t t-esc="company._format_amount(row['bank'])" /></td>
+                                                <td style="text-align:right;"><t t-esc="company._format_amount(row['total'])" /></td>
+                                            </tr>
+                                        </t>
+
+                                        <t t-if="row['cashier']">         
+                                            <tr style="background-color:#ddd; border-bottom: 2px solid #555; text-align: center;">                                   
+                                                <td t-att-colspan="4 + len(denominations)"><t t-esc="row['cashier']" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <tr style="background-color:#999; border: 1px solid #888;">
+                                        <td></td>
+                                        <t t-foreach="denominations" t-as="denomination">
+                                            <td style="text-align:center;"><t t-esc="page['totals']['denominations'][denomination]" /></td>
+                                        </t>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['totals']['cash'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['totals']['bank'])" /></td>
+                                        <td style="text-align:right;"><t t-esc="company._format_amount(page['totals']['total'])" /></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div style="text-align: right; font-size: 16px;">
+                                <p>Generado por: <span><t t-esc="generated_by" /></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <report 
+        id="action_report_by_turn_detailed"
+        name="vehicle_toll_admin.report_by_turn_detailed"
+        model="vta.turn.report.wizard"
+        report_type="qweb-pdf"
+        string="Totalizaciones por turno detallado"
+        file="vehicle_toll_admin.report_by_turn_detailed"
+        attachment_use="False"
+    />
+
+</odoo>

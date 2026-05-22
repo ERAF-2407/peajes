@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_detector_vta_group_read_team_turn,vta.team.turn,model_vta_team_turn,vehicle_toll_admin.vta_group_read_team_turn,1,0,0,0

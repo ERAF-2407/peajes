@@ -1,0 +1,200 @@
+.custom_kanban.o_kanban_record .oe_kanban_details{
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+}
+/* .o_kanban_view.o_kanban_ungrouped .custom_kanban.o_kanban_record{
+    width: 20% !important;
+} */
+.kanban-button-container{
+    display: inline-block;
+    vertical-align: bottom;
+    max-height: 100px;
+}
+.custom_kanban button{
+    min-width: 70px;
+    min-height: 65px;
+    border-radius: 6px;
+    box-shadow: 1px 1px 10px #666;
+}
+.custom_kanban button i{
+    font-size: 37px;
+}
+
+.custom_kanban .kanban-button-container p{
+    font-size: 12px;
+    padding: 10px 0px;
+}
+
+.btn.w20,
+.btn.w25,
+.btn.w33,
+.btn.w50,
+.btn.w66,
+.btn.w100{
+    min-height: 65px;
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+    line-height: 1;
+}
+.custom_kanban_info{  
+    min-height: 65px;
+    font-size: 20px;
+    padding: 10px;
+    display: inline-block;
+    vertical-align: top;
+}
+.custom_kanban_info.with-button{
+    padding-top: 0;
+}
+
+.btn.w20 span,
+.btn.w25 span,
+.btn.w33 span,
+.btn.w50 span,
+.btn.w66 span,
+.btn.w100 span{
+    font-size: 1.12rem;
+}
+
+.w20{
+    width: 19% !important;
+}
+.w25{
+    width: 24% !important;
+}
+.w33{
+    width: 32% !important;
+}
+.w50{
+    width: 49.3% !important;
+}
+.w66{
+    width: 65% !important;
+}
+.w75{
+    width: 74% !important;
+}
+.w100{
+    width: 98.6% !important;
+}
+.bg-transparent{
+    background-color: transparent !important;
+}
+.custom_kanban{
+    text-transform: uppercase;
+    min-height: 260px;
+}
+
+.bg-gradient-yellow,
+.bg-gradient-green,
+.bg-gradient-grey,
+.bg-gradient-turquoise,
+.bg-gradient-dark-blue,
+.bg-gradient-blue,
+.bg-gradient-ui-light,
+.bg-gradient-ui-medium,
+.bg-gradient-ui-dark,
+.bg-ui-gradient{
+    color: white;
+}
+
+.bg-gradient-white-cloud{
+    background: rgb(220,236,254);
+    background: linear-gradient(0deg, rgba(220,236,254,1) 39%, rgba(229,230,247,1) 99%);
+}
+
+.bg-gradient-yellow{
+    background: rgb(204,214,47);
+    background: linear-gradient(0deg, rgba(204,214,47,1) 50%, rgba(249,255,185,1) 100%);
+}
+
+.bg-gradient-red{
+    background: rgb(245, 245, 245);
+    background: linear-gradient(0deg, rgba(135,4,4,1) 37%, rgba(198,92,92,1) 100%);
+}
+
+.bg-gradient-green{
+    background: rgb(36,110,55);
+    background: linear-gradient(0deg, rgba(36,110,55,1) 37%, rgba(99,177,71,1) 100%);
+}
+
+.bg-gradient-grey{
+    background: rgb(106,106,106);
+    background: linear-gradient(0deg, rgba(106,106,106,1) 34%, rgb(151, 147, 161) 79%);
+}
+
+.bg-gradient-turquoise{
+    background: rgb(14,191,171);
+    background: linear-gradient(0deg, rgba(14,191,171,1) 36%, rgba(125,242,242,1) 100%);
+}
+
+.bg-gradient-dark-blue{
+    background: rgb(1,8,42);
+    background: linear-gradient(0deg, rgba(1,8,42,1) 39%, rgba(25,35,85,1) 100%);
+}
+
+.bg-gradient-black{
+    background: rgb(1,4,17);
+    background: linear-gradient(0deg, rgba(1,4,17,1) 39%, rgba(63,65,79,1) 100%);
+}
+
+.bg-gradient-blue{
+    /* background: rgb(0,91,194);
+    background: linear-gradient(0deg, rgba(0,91,194,1) 37%, rgba(118,142,238,1) 99%); */
+    background: rgb(1,80,131);
+    background: linear-gradient(0deg, rgba(1,80,131,1) 27%, rgba(74,187,236,1) 100%);
+}
+
+.bg-gradient-ui-light{
+    background: rgb(30,132,184);
+    background: linear-gradient(0deg, rgba(30,132,184,1) 0%, rgba(182,218,236,1) 100%);
+}
+
+.bg-gradient-ui-medium{
+    background: rgb(40,121,180);
+    background: linear-gradient(0deg, rgba(40,121,180,1) 37%, rgba(152,195,230,1) 98%);
+}
+
+.bg-gradient-ui-dark{
+    background: rgb(0,82,128);
+    background: linear-gradient(0deg, rgba(0,82,128,1) 0%, rgba(5,118,181,1) 100%);
+}
+
+.bg-ui-gradient{
+    background: rgb(0,82,128);
+    background: linear-gradient(0deg, rgba(0,82,128,1) 23%, rgba(54,155,187,1) 61%, rgba(141,183,203,1) 83%);
+}
+
+.bg-gradient-red{
+    background: rgb(245, 245, 245);
+    background: linear-gradient(0deg, rgba(135,4,4,1) 37%, rgba(198,92,92,1) 100%);
+}
+
+.img-background{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    opacity: 0.25;
+}
+.img-background i{
+    font-size: 10rem;
+    position: absolute;
+    right: 1%;
+    bottom: 10px;
+}
+
+body.body-custom-view .o_kanban_view.o_kanban_ungrouped .o_kanban_record{
+    min-width: 400px;
+    min-height: 330px;
+}
+
+@media (max-width: 847px) {
+    body.body-custom-view .o_kanban_view.o_kanban_ungrouped .o_kanban_record{
+        min-width: auto;
+        min-height: 335px;
+    }    
+}

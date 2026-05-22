@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+         <record id="wallet_price_1" model="vta.prepaid.card.pricelist">
+            <field name="date">2025-04-01</field>
+            <field name="type">prepaid</field>
+            <field name="list_price" eval="35" />
+        </record>
+    </data>
+</odoo>

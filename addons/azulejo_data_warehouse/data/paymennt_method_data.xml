@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<odoo noupdate="0">
+    <record model="data.payment.method" id="payment_metodo_EFEC">
+        <field name="name">Efectivo</field>
+        <field name="code">EFEC</field>
+    </record>
+
+    <record model="data.payment.method" id="payment_metodo_BANC">
+        <field name="name">Banco</field>
+        <field name="code">BANC</field>
+    </record>
+
+    <record model="data.payment.method" id="payment_metodo_BD">
+        <field name="name">Billetera Digital</field>
+        <field name="code">BD</field>
+    </record>
+
+    <record model="data.payment.method" id="payment_metodo_PREP">
+        <field name="name">Tarjeta Prepagada</field>
+        <field name="code">PREP</field>
+    </record>
+
+    <record model="data.payment.method" id="payment_metodo_EXO">
+        <field name="name">Exonerado</field>
+        <field name="code">EXO</field>
+    </record>
+
+    <record model="data.payment.method" id="payment_metodo_MIX">
+        <field name="name">Mixto</field>
+        <field name="code">MIX</field>
+    </record>
+
+</odoo>

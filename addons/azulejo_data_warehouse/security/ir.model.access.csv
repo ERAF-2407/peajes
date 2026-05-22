@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dc_dayly_collections,dc.dayly.collections,model_dc_dayly_collections,,1,1,1,1
+access_data_warehouse_toll,data.warehouse.toll,model_data_warehouse_toll,,1,1,1,1
+access_flow_payment_methodl,flow.payment.method,model_flow_payment_method,,1,1,1,1
+access_data_payment_method,data.payment.method,model_data_payment_method,,1,1,1,1

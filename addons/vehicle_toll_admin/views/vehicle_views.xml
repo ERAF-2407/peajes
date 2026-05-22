@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+    
+        <record id="vta_vehicle_view_form" model="ir.ui.view">
+            <field name="name">vta.vehicle.view.form</field>
+            <field name="model">vta.vehicle</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <!-- <div>
+                            <field name="owner_id" string="Name" />
+                            <field name="owner_lastname" string="Lastname" />
+                            <field name="photo_id" domain="[('id', '=', 0)]" nolabel="1" />
+                            
+                        </div> -->
+                        <field name="img_datas" widget="image" class="oe_avatar" nolabel="1" />
+                        <div class="oe_title">
+                            <label for="owner_id" />
+                            <h1 class="ml-1">
+                                <span><field name="owner_id" /></span>
+                                <span class="ml-2"><field name="owner_lastname" /></span>
+                            </h1>
+
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label for="wallet_id" class="oe_edit_only" string="Affiliated Wallet"/>
+                                </div>
+                                <div class="col-sm-6">
+                                    <field name="wallet_id" class="oe_edit_only" options="{'no_create_edit': 1, 'no_open': 1}" required="1" />
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label for="photo_id" class="oe_edit_only" string="Attachment"/>
+                                </div>
+                                <div class="col-sm-6">
+                                    <field name="photo_id" class="oe_edit_only" domain="[('mimetype', 'in', ['image/png', 'image/jpg', 'image/jpeg'])]"  />
+                                </div>
+                            </div>
+                        </div>
+
+                        <notebook>
+                            <page string="Tecnical Data" name="tecnical_data">
+                                <group>
+                                    <group string="Info">
+                                        <field name="plate" />
+                                        <field name="model" /> 
+                                        <field name="vehicle_type_id" /> 
+                                        <field name="brand_id" /> 
+                                        <field name="color" />
+                                        <field name="vehicle_use" widget="radio" />
+                                    </group>
+                                    <group string="PDV">
+                                        <field name="product_id" />
+                                        <field name="min_amount" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+        
+        <record id="vta_vehicle_view_tree" model="ir.ui.view">
+            <field name="name">vta.vehicle.view.tree</field>
+            <field name="model">vta.vehicle</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="owner_id" string="Owner Name"/> 
+                    <field name="owner_lastname" string="Owner Lastname"/> 
+                    <field name="plate" /> 
+                    <field name="vehicle_type_id" /> 
+                    <field name="brand_id" /> 
+                    <field name="model" /> 
+                    <field name="color" />
+                    <field name="vehicle_use" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Search -->
+        <record id="vta_vehicle_view_search" model="ir.ui.view">
+            <field name="name">vta.vehicle.view.search</field>
+            <field name="model">vta.vehicle</field>
+            <field name="arch" type="xml">
+                <search string="View Search Vehicle">
+                    <field name="plate" />
+                    <field name="owner" string="Owner"/> 
+                    <field name="product_id" />
+                    <field name="brand_id" />
+                    <filter name="owner_id" string="Owner" context="{'group_by': 'owner'}" />
+                    <filter name="product_id" string="Product" context="{'group_by': 'product_id'}" />
+                    <filter name="brand_id" string="Brand" context="{'group_by': 'brand_id'}" />
+                    <filter name="vehicle_type_id" string="Vehicle Type" context="{'group_by': 'vehicle_type_id'}" />
+                    <filter name="vehicle_use" string="Vehicle Use" context="{'group_by': 'vehicle_use'}" />
+                    <filter name="color" string="Color" context="{'group_by': 'color'}" />
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_vehicle_info_action" model="ir.actions.act_window">
+            <field name="name">Vehicles</field>
+            <field name="res_model">vta.vehicle</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

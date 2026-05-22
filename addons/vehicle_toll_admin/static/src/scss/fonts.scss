@@ -1,0 +1,25 @@
+// ------------------------------------------------------------------
+// Palo seco
+// ------------------------------------------------------------------
+$paloseco-font-path: '../fonts/paloseco';
+
+@mixin paloseco-font($type, $weight, $style) {
+    @font-face {
+        font-family: 'Paloseco';
+        src: url('#{$paloseco-font-path}/Paloseco-#{$type}.ttf') format('truetype');
+        font-weight: $weight;
+        font-style: $style;
+    }
+    @font-face {
+        font-family: 'Paloseco-#{$type}';
+        src: url('#{$paloseco-font-path}/Paloseco-#{$type}.ttf') format('truetype');
+    }
+}
+
+@mixin paloseco-font-pair($type, $weight) {
+    @include paloseco-font('#{$type}', $weight, normal);
+    @include paloseco-font('#{$type}italic', $weight, italic);
+}
+
+@include paloseco-font-pair('Light', 100);
+@include paloseco-font-pair('Medium', 400);

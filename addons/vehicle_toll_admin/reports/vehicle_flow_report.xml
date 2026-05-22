@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="paperformat_vehicule_flow" model="report.paperformat">
+            <field name="name">paperformat vehicule flow</field>
+            <field name="default" eval="False"/>
+            <field name="format">Letter</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">23</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">20</field>
+            <field name="dpi">90</field>
+        </record>
+		<record id="vehicle_flow_report" model="ir.actions.report">
+			<field name="name">Vehicle Flow report</field>
+			<field name="model">vta.report.vehicular.flow.wizard</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">vehicle_toll_admin.vehicle_flow</field>
+			<field name="print_report_name">Flujo Vehicular</field>
+			<field name="binding_model_id" ref="vehicle_toll_admin.model_vta_report_vehicular_flow_wizard" />
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="vehicle_toll_admin.paperformat_vehicule_flow"></field>
+		</record>
+
+		<!-- <report 
+			id="vehicle_flow_report"
+			string="Vehicle Flow report"
+			model="vta.report.vehicular.flow.wizard"
+			report_type="qweb-pdf"
+			name="vehicle_toll_admin.vehicle_flow"
+			file="vehicle_toll_admin.vehicle_flow"
+			menu="False"
+			print_report_name="'Vehicle Flow'"
+		/> -->
+
+		<template id="vehicle_toll_admin.vehicle_flow">
+			<t t-call="web.html_container">
+				<t t-set="docs" t-value="rows" />
+				<t t-set="company" t-value="request.env['res.company']" />
+
+				<t t-call="web.external_layout">
+					<div class="page" style="font-size:18px;">
+						<div style="padding-top:30px;">
+							<table style="font-size: 14px; width:100%;">
+								<thead>
+									<tr style="font-size: 20px;">
+										<th colspan="4" style="text-align:center;">FLUJO VEHICULAR</th>
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align:right;width:75%"><strong>Fecha:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="today"/></td>
+									</tr>
+									<tr style="border-bottom: 1px solid #333;">
+										<td colspan="2" style="text-align: center;">
+											<t t-if="filtered">
+												Se muestran registros desde <t t-esc="filtered[0]"/> hasta <t t-esc="filtered[1]"/>
+											</t>
+										</td>
+										<td style="text-align:right;"><strong>Hora:</strong></td>
+										<td style="text-align:left; padding-left: 6px;"><t t-esc="hours"/></td>
+									</tr>
+								</thead>
+							</table>
+
+							<br/>
+
+							<table class="table" style="font-size: 14px; width:100%;">
+								<thead class="thead-dark">
+									<tr style="height:60px;text-align:center;vertical-align:middle;">
+										<th style="width:20%;padding: 8px 5px;">Categoria</th>
+										<th style="width:12%;padding: 8px 5px;">Efectivo</th>
+										<th style="width:12%;padding: 8px 5px;">Banco</th>
+										<th style="width:12%;padding: 8px 5px;">Mixto</th>
+										<th style="width:12%;padding: 8px 5px;">Exonerado</th>
+										<th style="width:12%;padding: 8px 5px;">Tarjeta Prepagada</th>
+										<th style="width:12%;padding: 8px 5px;">Tránsito Vehicular</th>
+										<th style="width:8%;padding: 8px 5px;">Total</th>
+									</tr>
+								</thead>
+								<tbody>
+									<t t-set="qty_total" t-value="float(0)" />
+									<t t-set="amount_total" t-value="0" />
+
+									<t t-foreach="rows" t-as="line">
+										<tr>
+											<td style="padding: 8px 5px;"><t t-esc="line['type']"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('efectivo', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('banco', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('mixto', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('exonerado', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('tarjeta prepagada', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('transito vehicular', 0)"/></td>
+											<td style="padding: 8px 5px;text-align:center;"><t t-esc="line.get('total', 0)"/></td>
+										</tr>
+									</t>
+									<tr>
+										<th style="text-align:left;padding: 8px 5px;">Totales</th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('efectivo', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('banco', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('mixto', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('exonerado', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('tarjeta prepagada', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('efectivo', 0) + totals.get('banco', 0) + totals.get('mixto', 0)"/></th>
+										<th style="text-align:center;padding: 8px 5px;"><t t-esc="totals.get('total', 0)"/></th>
+									</tr>
+								</tbody>
+								<tfoot style="font-size: 14px;">
+									<tr>
+									</tr>
+								</tfoot>
+							</table>
+						</div>
+					</div>
+				</t>
+			</t>
+		</template>
+
+
+	</data>
+</odoo>

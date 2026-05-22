@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_channel_movements_wizard_vta_group_download_report_channel,vta.channel.movement.wizard.report.channel,model_vta_channel_movements_wizard,vehicle_toll_admin.vta_group_download_report_channel,1,1,1,0

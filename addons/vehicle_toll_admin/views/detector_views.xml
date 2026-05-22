@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_detector_form_vieww">
+            <field name="name">vta.detector.form.view</field>
+            <field name="model">vta.detector</field>
+            <field name="arch" type="xml">
+                <form create="1" edit="1" delete="1">
+                    <header>
+                        <!-- header buttons or states-->    
+                    </header>
+                    <sheet>         
+                        <group class="oe_edit_only">
+                            <field name="mac" class="oe_edit_only" placeholder="example: 001122334455" />
+                        </group>
+
+                        <group class="oe_read_only">
+                            <field name="display_mac" />
+                        </group>
+
+                        <group>
+                            <field name="type_device" />
+                            <field name="type_net" attrs="{'invisible':[('type_device','!=', 'cpu')], 'required': [('type_device', '=', 'cpu')]}"/>
+                        </group>
+                        
+                        <group string="Toll Info">
+                            <!-- <field name="location" /> -->
+                            <field name="company_id" readonly="1" string="Toll" />
+                        </group>
+
+                        <notebook invisible="context.get('hide_channel_ids', False)">
+                            <page name="channels" string="Channels">
+                                <field name="channel_ids" readonly="1">
+                                    <tree>
+                                        <field name="display_name" />
+                                        <field name="channel" />
+                                        <field name="channel_address" />
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page name="configuration" string="Configuration" attrs="{'invisible':['|',('id', '=', False),('type_device', '!=', 'cpu')]}">
+                                <field name="detector_config_ids" >
+                                    <tree create="0" delete="0" editable="bottom">
+                                        <field name="g"/>
+                                        <field name="yi"/>
+                                        <field name="xi"/>
+                                        <field name="xf"/>
+                                        <field name="yf"/>
+                                        <field name="lateral"/>
+                                        <field name="umbral"/>
+                                        <field name="brecha"/>
+                                        <field name="precision"/>
+                                        <field name="XI"/>
+                                        <field name="YI"/>
+                                        <field name="XF"/>
+                                        <field name="YF"/>
+                                        <field name="objetos"/>
+                                    </tree>
+                                </field>    
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_detector_tree_view">
+            <field name="name">vta.detector.tree.view</field>
+            <field name="model">vta.detector</field>
+            <field name="arch" type="xml">
+                <tree create="1" edit="1" delete="1">            
+                    <field name="company_id" invisible="1"/>
+                    <field name="name" />
+                    <field name="type_device" />
+                    <field name="display_mac"/>
+                    <field name="type_net" />
+                    <field name="company_id" />
+                    <field name="channel_ids" widget="many2many_tags" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Search -->
+        <record id="vta_detector_view_search" model="ir.ui.view">
+            <field name="name">vta.detector.view.search</field>
+            <field name="model">vta.detector</field>
+            <field name="arch" type="xml">
+                <search string="Detector">
+                    <field name="name" />
+                    <field name="mac" />
+                    <field name="company_id" />
+                    <filter name="type_device" string="Type Device" context="{'group_by': 'type_device'}" />
+                    <filter name="type_net" string="Type Net" context="{'group_by': 'type_net'}" />
+                    <filter name="company_id" string="Company" context="{'group_by': 'company_id'}" />                    
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_detector_action_window" model="ir.actions.act_window">
+            <field name="name">Detectors</field>
+            <field name="res_model">vta.detector</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

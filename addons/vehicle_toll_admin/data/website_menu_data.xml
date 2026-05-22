@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+        <record id="vta_menu_my_profile" model="website.menu">
+            <field name="name">My Profile</field>
+            <field name="url">/my/home</field>
+            <field name="parent_id" >4</field>
+            <field name="website_id" ref="website.default_website"/>
+            <field name="sequence" type="int">20</field>        
+            <field name="group_ids" eval="[
+                (4, ref('base.group_system')),
+                (4, ref('vehicle_toll_admin.vta_group_driver')),
+            ]" />  
+        </record>
+
+        <record id="vta_menu_wallet" model="website.menu">
+            <field name="name">Wallet</field>
+            <field name="url">/wallet</field>
+            <field name="parent_id" >4</field>
+            <field name="website_id" ref="website.default_website"/>
+            <field name="sequence" type="int">30</field>        
+            <field name="group_ids" eval="[
+                (4, ref('base.group_system')),
+                (4, ref('vehicle_toll_admin.vta_group_driver')),
+            ]" />
+        </record>
+        
+	</data>
+</odoo> 

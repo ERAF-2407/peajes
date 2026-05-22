@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record model="ir.ui.view" id="vta_prepaid_card_pricelist_tree_view">
+        <field name="name">vta.prepaid.card.pricelist.tree</field>
+        <field name="model">vta.prepaid.card.pricelist</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="display_name"/>
+                <field name="date" />
+                <field name="type" />
+                <field name="list_price"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="vta_prepaid_card_pricelist_form_view">
+        <field name="name">vta.prepaid.card.pricelist.form</field>
+        <field name="model">vta.prepaid.card.pricelist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1 class="oe_title">
+                        <field name="display_name" class="oe_inline"/>
+                    </h1>
+                    <group>
+                        <group string="Informacion de la lista">
+                            <field name="date" />
+                            <field name="type" string="Tipo" />
+                            <field name="list_price" />
+                        </group>
+                        <group string="Otros datos">
+                            <field name="create_uid" string="Creado por" />
+                            <field name="create_date" string="Creado el" />
+                            <field name="active" string="Activo"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="vta_wallet_prepaid_pricelist_cards_act_window" model="ir.actions.act_window">
+            <field name="name">Lista de Precios Tarjetas Prepagadas</field>
+            <field name="res_model">vta.prepaid.card.pricelist</field>
+            <field name="view_mode">tree,form</field>
+    </record>
+    
+</odoo>

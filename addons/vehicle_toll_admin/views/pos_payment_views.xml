@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- Inherit form view -->
+    <record id="pos_payment_view_form_inherit" model="ir.ui.view">
+        <field name="name">vta.pos.payment.form.view</field>
+        <field name="model">pos.payment</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_payment_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="oe_title" style="margin-bottom: 20px;">
+                    <h1>
+                        <field name="pos_order_name" string="Orden"/>
+                        <span style="margin: 0 8px; color: #666;"> - </span>
+                        <field name="payment_method_name" widget="label" readonly="1" options="{'no_open': True}"/>
+                    </h1>
+                </div>
+            </xpath>
+
+
+            <xpath expr="//sheet/group[1]" position="before">
+                <group col="2">
+                    <group string="Información de Pagos">
+                        <field name="cashier"/>
+                        <field name="session_id"/>
+                        <field name="pos_order_id"/>
+                        <field name="amount"/>
+
+                    </group>
+                    <group string="Información Administrativa" col="2">
+                        <field name="turn_id"/>
+                        <field name="date_session"/>
+                        <field name="payment_method_id"/>      
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//sheet/group/field[@name='currency_id']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='name']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='amount']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='pos_order_id']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='payment_method_id']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='card_type']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='transaction_id']" position="replace"/>
+            <xpath expr="//sheet/group/field[@name='session_id']" position="replace"/>
+
+            <xpath expr="//sheet" position="inside">
+                <notebook colspan="4">
+                    <page string="Notas">
+                        <field name="name"/>
+                        <field name="description" nolabel="1" widget="text"/>
+                    </page>
+                </notebook>
+
+                <xpath expr="//sheet" position="inside">
+                    <group class="oe_subtotal_footer oe_right" colspan="2" name="order_total">
+                        <field name="amount_tax" widget="monetary"/>
+                        <div class="oe_subtotal_footer_separator oe_inline">
+                            <label for="amount_total"/>
+                            <button name="button_dummy" string="(update)" class="oe_edit_only oe_link"/>
+                        </div>
+                        <field name="amount_total" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                        <div class="oe_subtotal_footer_separator oe_inline">
+                            <label for="amount_paid_rounded">
+                                <b>Total Pagado (con redondeo):</b>
+                            </label>
+                        </div>
+                    </group>
+                    <div class="oe_clear"/>
+                </xpath>
+            </xpath>
+
+            <field name="payment_method_id" position="after">
+                <field name="automatic" readonly="1" />
+            </field>
+        </field>
+    </record>
+    
+    <!-- inherit tree view -->
+    <record id="pos_payment_view_tree_inherit" model="ir.ui.view">
+        <field name="name">vta.pos.payment.tree.view</field>
+        <field name="model">pos.payment</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_payment_tree"/>
+        <field name="arch" type="xml">
+            <field name="payment_date" position="after">
+                <field name="channel_id" string="Canal" />
+                <field name="turn_id" />
+                <field name="cashier" />
+            </field>
+            <field name="amount" position="after" >
+                <field name="amount_exonerated" />
+                <field name="amount_prepaid" string="Monto prepagado"/>
+                <field name="automatic" optional="hide" />
+            </field>
+            <field name="payment_date" position="replace">
+                <field name="create_date" string="Fecha" />
+            </field>
+        </field>
+    </record>
+
+    <!-- inherit search view -->
+    <record id="pos_payment_view_search_inherit" model="ir.ui.view">
+        <field name="name">vta.pos.payment.search.view</field>
+        <field name="model">pos.payment</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_payment_search"/>
+        <field name="arch" type="xml">
+            <filter name="group_by_payment_method" position="before">
+                <filter string="Date" name="grp_date" context="{'group_by':'create_date:day'}" />
+                <filter string="Fecha Turno" name="grp_date_turn" context="{'group_by':'date_session:day'}" />
+                <filter string="Turn" name="turn" domain="[('turn_id', '!=', False)]" context="{'group_by': 'turn_id'}" />
+            </filter>
+        </field>
+    </record>
+
+    <record id="pos_payment_view_view_pivot" model="ir.ui.view">
+        <field name="name">vta.pos.payment.view.pivot</field>
+        <field name="model">pos.payment</field>
+        <field name="arch" type="xml">
+            <pivot string="" disable_linking="true">
+                <field name="cashier" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    
+    <!-- inherit action window -->
+    <record id="point_of_sale.action_pos_payment_form" model="ir.actions.act_window">
+        <field name="view_mode">tree,kanban,form,pivot</field>
+        <field name="context">{
+            'search_default_grp_date': 1,
+            'search_default_group_by_payment_method': 1,
+        }</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<odoo>
+    <template id="vehicle_toll_admin.wallet_box_display">
+
+    <t t-name="vehicle_toll_admin.wallet_box_display" >
+
+        <div>
+            <p>Balance: <span  t-esc="balance"/></p>
+            <p>Balance diferido: <span  t-esc="deferred_balance"/></p>
+            <p>Balance total: <span  t-esc="total_balance"/></p>
+        </div>
+
+    </t>
+    </template>
+</odoo>

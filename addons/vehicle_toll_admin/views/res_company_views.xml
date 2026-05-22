@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_company_form_view">
+            <field name="name">res.company.tree.view</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="address_venezuela.res_company_view_municipality_parish" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="string">Manager Contact</attribute>
+                </xpath>
+                <xpath expr="//field[@name='company_registry']" position="after">
+                    <field name="prefix" />
+                    <field name="active_from" />
+                    <field name="slogan" />
+                </xpath>
+                <xpath expr="//field[@name='vat']" position="attributes">
+                    <attribute name="string">RIF</attribute>
+                </xpath>
+                <field name="phone" position="attributes">
+                    <attribute name="widget">phone</attribute>
+                    <attribute name="options">{'enable_sms':True}</attribute>
+                    <attribute name="on_change">1</attribute>
+                </field>
+                <field name="state_id" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                <field name="municipality_id" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                <field name="parish_id" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                <field name="country_id" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                <field name="city" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                
+                <!-- <xpath expr="//group[@name='social_media']" position="after">
+                    <group string="Channels">
+                        <field name="channel_ids" widget="many2many_tags" nolabel="1" options="{'no_create_edit':true, 'can_delete':false}" group="base.group_no_one" />
+                    </group>
+                </xpath> -->
+                <xpath expr="//notebook/page" position="inside">
+                    <hr />
+                    <group string="Description">
+                        <field name="toll_description" nolabel="1" />
+                    </group>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Tecnic Information" name="tecnic_info">
+                        <!-- <group string="Payments">
+                            <group>
+                                <field name="automatic_payment" />
+                            </group>
+                            <group>
+                                <field name="manual_payment" />
+                            </group>
+                        </group>
+                        <group string="Devices and Connection">
+                            <group>
+                                <field name="internet_connectivity" />
+                                <field name="architecture_type" />
+                            </group>
+                        </group> -->
+                        <group string="Registered Detectors">
+                            <field name="detector_ids" nolabel="1">
+                                <tree create="0" edit="0" delete="0">                            
+                                    <field name="name" />
+                                    <field name="type_device" />
+                                    <field name="display_mac"/>
+                                    <field name="type_net" />
+                                </tree>
+                            </field>
+                        </group>
+                    </page>
+                    <page string="Geo Location" name="geo_location">
+                        <group string="Coordinates">
+                            <field name="latitude" class="lat" force_save="1"/>
+                            <field name="longitude" class="lng" force_save="1"/>
+                        </group>
+                        <div class="oe_edit_only">
+                            <div class="col-lg-12 col-md-12" id="mapLeafletContent" height="500px">
+                                <input id="companyzoom" type="hidden" value="9" />
+                                <div class="alert alert-primary" role="alert">
+                                    <t t-esc="map_msg">
+                                        <i class="fa fa-map-marker" role="img"/> Click on your location. 
+                                    </t>
+                                </div>
+                                <div id="map" class="info" style="top:0; bottom:0; width:100%; height:90%; resize: none;overflow: hidden;"></div>
+                                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"
+                                    integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ=="
+                                    crossorigin="" />
+                                    
+                                <script src="/vehicle_toll_admin/static/src/depends/leaflet/leaflet.js" ></script>
+                                <script src="/vehicle_toll_admin/static/src/depends/jquery.mask.min.js" ></script>
+                                <script type="text/javascript" src="/vehicle_toll_admin/static/src/js/leaflet.js"/>
+                            </div>
+                        </div>
+                        
+                    </page>
+                </xpath>                
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="base_vat.company_form_vat">
+            <field name="active" eval="False" />
+        </record> 
+
+    </data>
+</odoo>

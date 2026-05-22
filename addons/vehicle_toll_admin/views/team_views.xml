@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_team_form_view"> 
+            <field name="name">vta.team.form.view</field>
+            <field name="model">vta.team</field>
+            <field name="arch" type="xml">
+                <form delete="0">
+                    <!-- <header>
+                        <button string="Open"  class="btn-success" name='%(vehicle_toll_admin.vta_turn_management_action)d' 
+                            type="action" attrs="{'invisible':[('status','=','open')]}" context="{'default_action': 'action_button_open'}"/>
+                                                                                            
+                        <button string="Close" class="btn-danger" name='%(vehicle_toll_admin.vta_turn_management_action)d' 
+                            type="action" attrs="{'invisible':[('status','=','close')]}" context="{'default_action': 'action_button_close'}"/>
+
+                        <field name="status" widget="statusbar" statusbar_visible="open,close" />
+                    </header> -->
+                    <sheet>
+                        <!-- <widget name="web_ribbon" title="Open" attrs="{'invisible': [('status','!=','open')]}" />
+                        <widget name="web_ribbon" title="Close" attrs="{'invisible': [('status','!=','close')]}" bg_color="bg-danger" /> -->
+                        <!-- fields -->
+                        <group>
+                            <group>
+                                <field name="name" />
+                                <field name="user_id" domain="[('group_id', '!=', False), ('partner_id.synchronizable', '=', False)]" options="{'no_edit': 1, 'no_create': 1, 'no_open': 1}" context="{'display_using_lastname': True}"/>
+                            </group>
+                            <!-- <group>
+                                <field name="turn_id" groups="base.group_system,vehicle_toll_admin.vta_group_administrador" />
+                                <field name="check_in" />
+                                <field name="check_out" />
+                            </group> -->
+                        </group>
+                        <notebook>
+                            <page string="Members" name="team_members">
+                                <field name="member_ids" options="{'no_create': 1, 'no_edit': 1}">
+                                    <tree>
+                                        <field name="name" />
+                                        <field name="last_name" />
+                                        <field name="login" />
+                                        <field name="group_id" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_team_tree_view">
+            <field name="name">vta.team.tree.view</field>
+            <field name="model">vta.team</field>
+            <field name="arch" type="xml">
+                <tree create="1" edit="1" delete="0">
+                    <field name="name" />
+                    <field name="turn_id" />
+                    <field name="check_in" />
+                    <field name="check_out" />
+                    <field name="user_id" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Kanban definition -->
+        <record model="ir.ui.view" id="vta_team_kanban_view">
+            <field name="name">vta_team_kanban_view</field>
+            <field name="model">vta.team</field>
+            <field name="arch" type="xml">
+                <kanban>
+                   <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details oe_highlight">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <!-- <div class="col-8" style="padding-left: 0px; padding-bottom: 0px; text-aling: justify;" >
+                                                <h4>
+                                                 
+                                                </h4>
+                                            </div> -->
+                                            <!-- <div class="col-md" style="padding-right: 0px; text-aling: justify;" >
+                                                <div class="d-flex flex-row-reverse" >
+
+                                                    <field name="status" widget="statusbar" statusbar_visible="open,close" invisible="True"/> 
+
+                                                    <button class="btn-success"
+                                                        name='%(vehicle_toll_admin.vta_turn_management_action)d' type="action" style="margin-left:5px" 
+                                                        attrs="{'invisible':[('status','=','open')]}" context="{'default_action': 'action_button_open'}"> Open </button>
+                                                                                            
+                                                    <button class="btn-danger"
+                                                        name='%(vehicle_toll_admin.vta_turn_management_action)d' type="action" 
+                                                        attrs="{'invisible':[('status','=','close')]}" context="{'default_action': 'action_button_close'}"> Close </button>
+                                                    
+                                                </div>
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                    <group>
+                                        <ul>
+                                            <li>
+                                               <h2 class="text-muted"><field name="name" /></h2>
+                                            </li>
+                                            <li>
+                                               <strong> Asgined to:  </strong> <field name="user_id" />
+                                            </li>
+                                            <li>
+                                               <strong> Turn: </strong> <field name="turn_id" />
+                                            </li>
+                                            <li>
+                                                <strong> Check in:  </strong> <field name="check_in" />
+                                            </li>
+                                            <li>
+                                                <strong>  Check out:  </strong>  <field name="check_out" />
+                                            </li>
+                                            <!-- <li>
+                                                <strong>  Status:  </strong> <field name="status"  widget="state_selection" readonly="True" bg_color="bg-primary"/>
+                                            </li> -->
+                                        </ul>
+                                        
+                                    </group>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="vta_team_action" model="ir.actions.act_window">
+            <field name="name">Teams</field>
+            <field name="res_model">vta.team</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+    </data>
+</odoo>

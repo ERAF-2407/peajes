@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_vta_report_deposit_wizard" model="ir.ui.view">
+            <field name="name">vta_report_deposit_wizard_views</field>
+            <field name="model">vta.report.deposit.wizard</field>
+            <field name="inherit_id" ref="vehicle_toll_admin.vta_base_report_wizard" />
+            <field name="arch" type="xml">
+                <xpath expr="//label[@for='by_date']" position="replace" />
+                <xpath expr="//field[@name='by_date']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="vta_report_deposit_wizard_action" model="ir.actions.act_window">
+            <field name="name">Reporte de deposito</field>
+            <field name="res_model">vta.report.deposit.wizard</field>
+            <field name="view_id" ref="view_vta_report_deposit_wizard" />
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+    </data>
+</odoo>

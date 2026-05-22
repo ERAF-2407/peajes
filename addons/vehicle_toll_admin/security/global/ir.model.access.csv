@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_base_synchro_all,base.synchro.obj.all,model_base_synchro_obj,,1,1,1,0
+access_vta_pos_payment_sql_all,vta.pos.payment.sql.all,model_vta_pos_payment_sql,,1,1,1,0
+access_base_synchro_server_all,base.synchro.server.all,model_base_synchro_server,,1,0,0,0
+access_vta_wallet_recharge_method_all,vta.wallet.recharge.method.all,model_vta_wallet_recharge_method,,1,0,0,0
+access_vta_prepaid_card_pricelist_all,vta.prepaid.card.pricelist.all,model_vta_prepaid_card_pricelist,,1,0,0,0
+access_vta_wallet_prepaid_sale_all,vta.wallet.prepaid.sale.all,model_vta_wallet_prepaid_sale,,1,0,1,0
+access_vta_wallet_prepaid_card_all_users,vta.wallet.prepaid.card.all.users,model_vta_wallet_prepaid_card,,1,1,1,0
+access_vta_wallet_movement_all,vta.wallet.movement.all,model_vta_wallet_movement,,1,0,1,0
+access_vta_pos_order_report_sql_all,vta.pos.order.report.sql.all,model_vta_pos_order_report_sql,,1,1,1,0
+access_vta_wizard_period_selector_all,vta.wizard.period.selector.all,model_vta_wizard_period_selector,,1,1,1,0

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'VEF')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record id="base.VEF" model="res.currency">
+            <field name="symbol">Bs.D</field>
+            <field name="rounding" eval="0.01" />
+        </record>
+
+        <function model="ir.model.data" name="write">
+            <value model="ir.model.data" search="[('module', '=', 'base'), ('name', '=', 'VEF')]"/>
+            <value eval="{'noupdate': True}"/>
+        </function>
+    </data>
+</odoo>

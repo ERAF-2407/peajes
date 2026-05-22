@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <form t-extend="ChangePassword">
+        <t t-jquery="tr" t-operation="append">
+            <td>
+                <a href="#" class="btn btn-default password_review">
+                    <i class="fa fa-eye"></i>
+                </a>
+            </td>
+        </t>
+
+        <t t-jquery="div.o_form_view" t-operation="append">
+            <script type="text/javascript">
+                $('.password_review').each(function(){
+                    $(this).on('click', function(e){
+                        e.preventDefault();
+                        var $i = $(this).find('i');
+                        var $input = $(this).closest('tr').find('input');
+                        if($i.hasClass('fa-eye')){
+                            $i.removeClass('fa-eye').addClass('fa-eye-slash');
+                            $input.attr('type', 'text');
+                        }else{
+                            $i.removeClass('fa-eye-slash').addClass('fa-eye');
+                            $input.attr('type', 'password');
+                        }
+                    })
+                })
+            </script>
+        </t>
+    </form>
+
+    <t t-extend="UserMenu.Actions">
+        <t t-jquery="a[data-menu='settings']" t-operation="replace" />
+        <t t-jquery="a[data-menu='account']" t-operation="replace" />
+        <t t-jquery="a[data-menu='support']" t-operation="replace" />
+    </t>
+
+</templates>

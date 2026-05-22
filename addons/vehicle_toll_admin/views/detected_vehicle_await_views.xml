@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="vta_detected_vehicle_await_tree" model="ir.ui.view">
+        <field name="name">detected.vehicle.await.tree</field>
+        <field name="model">vta.detected.vehicle.await</field>
+        <field name="arch" type="xml">
+            <tree string="Detected Vehicle in await" edit="0" create="0" default_order="id desc">
+                <field name="ip_address" />
+                <field name="vehicle_id" />
+                <field name="plate" />
+                <field name="product_id" />
+                <field name="date_detection" />
+                <field name="status" />
+                <field name="processed" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- View Search -->
+    <record id="vta_detected_vehicle_await_search" model="ir.ui.view">
+        <field name="name">detected.vehicle.await.tree</field>
+        <field name="model">vta.detected.vehicle.await</field>
+        <field name="arch" type="xml">
+            <search string="View Search Vehicle">
+                <field name="vehicle_id" /> 
+                <field name="ip_address" />
+                <filter name="ip_address" string="IP address" context="{'group_by': 'ip_address'}" />
+                <filter name="status" string="Status" context="{'group_by': 'status'}" />
+                <filter name="product_id" string="Finded Product" context="{'group_by': 'product_id'}" />
+                <filter name="processed" string="Current Proccess" context="{'group_by': 'processed'}" />
+            </search>
+        </field>
+    </record>
+
+    <record id="vta_detected_vehicle_await_action" model="ir.actions.act_window">
+        <field name="name">Detected Vehicle await</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">vta.detected.vehicle.await</field>
+        <field name="binding_view_types">tree</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+</odoo>

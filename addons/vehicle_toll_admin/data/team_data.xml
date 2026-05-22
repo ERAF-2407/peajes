@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="vta_team_1st_team" model="vta.team">
+            <field name="name">Equipo Uno</field>
+            <!-- <field name="turn_id" ref="vehicle_toll_admin.vta_team_turn_1st_turn" /> -->
+        </record>
+        <record id="vta_team_2nd_team" model="vta.team">
+            <field name="name">Equipo Dos</field>
+            <!-- <field name="turn_id" ref="vehicle_toll_admin.vta_team_turn_2nd_turn" /> -->
+        </record>
+        <record id="vta_team_3rd_team" model="vta.team">
+            <field name="name">Equipo Tres</field>
+            <!-- <field name="turn_id" ref="vehicle_toll_admin.vta_team_turn_3rd_turn" /> -->
+        </record>
+        <record id="vta_team_alternate_team" model="vta.team">
+            <field name="name">Equipo Suplente</field>
+            <!-- <field name="turn_id" ref="vehicle_toll_admin.vta_team_turn_alternate" /> -->
+        </record>
+    </data>
+</odoo>

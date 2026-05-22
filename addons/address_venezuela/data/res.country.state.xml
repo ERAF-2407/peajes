@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+	  
+	<!-- Estados -->
+	<record id="est_ve_AMA" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">AMA</field>
+		<field name="name">Amazonas</field>
+		<field name="centroid_long">-65.945861</field>
+		<field name="centroid_lat">3.604028</field>
+		<field name="code_v2">22</field>
+	</record>
+
+	<record id="est_ve_ANZ" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">ANZ</field>
+		<field name="name">Anzoátegui</field>
+		<field name="centroid_long"> -64.464472</field>
+		<field name="centroid_lat">9.149083</field>
+		<field name="code_v2">2</field>
+	</record>
+	
+	<record id="est_ve_APU" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">APU</field>
+		<field name="name">Apure</field>
+		<field name="centroid_long">-68.654000</field>
+		<field name="centroid_lat">6.967472</field>
+		<field name="code_v2">3</field>
+	</record>
+	
+	<record id="est_ve_ARA" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">ARA</field>
+		<field name="name">Aragua</field>
+		<field name="centroid_long">-67.266278</field>
+		<field name="centroid_lat">10.101806</field>
+		<field name="code_v2">4</field>
+	</record>
+	
+	<record id="est_ve_BAR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">BAR</field>
+		<field name="name">Barinas</field>
+		<field name="centroid_long">-69.595083</field>
+		<field name="centroid_lat">8.302083</field>
+		<field name="code_v2">5</field>
+	</record>
+
+	<record id="est_ve_BOL" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">BOL</field>
+		<field name="name">Bolívar</field>
+		<field name="centroid_long">-63.628333</field>
+		<field name="centroid_lat">6.545722</field>
+		<field name="code_v2">6</field>
+	</record>
+	
+	<record id="est_ve_CAR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">CAR</field>
+		<field name="name">Carabobo</field>
+		<field name="centroid_long">-68.046507</field>
+		<field name="centroid_lat">10.179682</field>
+		<field name="code_v2">7</field>
+	</record>
+	
+	<record id="est_ve_COJ" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">COJ</field>
+		<field name="name">Cojedes</field>
+		<field name="centroid_long">-68.419528</field>
+		<field name="centroid_lat">9.414722</field>
+		<field name="code_v2">8</field>
+	</record>
+	
+	<record id="est_ve_DEA" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">DEA</field>
+		<field name="name">Delta Amacuro</field>
+		<field name="centroid_long">-61.371806</field>
+		<field name="centroid_lat">8.959222</field>
+		<field name="code_v2">23</field>
+	</record>
+
+	<record id="est_ve_DTC" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">DTC</field>
+		<field name="name">Distrito Capital</field>
+		<field name="centroid_long">-66.995028</field>
+		<field name="centroid_lat">10.467889</field>
+		<field name="code_v2">1</field>
+	</record>
+
+	<record id="est_ve_FAL" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">FAL</field>
+		<field name="name">Falcón</field>
+		<field name="centroid_long">-69.687889</field>
+		<field name="centroid_lat">11.129500</field>
+		<field name="code_v2">9</field>
+	</record>
+
+	<record id="est_ve_GUA" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">GUA</field>
+		<field name="name">Guárico</field>
+		<field name="centroid_long"> -66.469472</field>
+		<field name="centroid_lat">8.698667</field>
+		<field name="code_v2">10</field>
+	</record>
+
+	<record id="est_ve_LAR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">LAR</field>
+		<field name="name">Lara</field>
+		<field name="centroid_long">-69.957611</field>
+		<field name="centroid_lat">10.226611</field>
+		<field name="code_v2">11</field>
+	</record>
+
+	<record id="est_ve_MER" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">MER</field>
+		<field name="name">Mérida</field>
+		<field name="centroid_long">-71.341889</field>
+		<field name="centroid_lat">8.606361</field>
+		<field name="code_v2">12</field>
+	</record>
+	
+	<record id="est_ve_MIR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">MIR</field>
+		<field name="name">Miranda</field>
+		<field name="centroid_long">-66.439694</field>
+		<field name="centroid_lat">10.259556</field>
+		<field name="code_v2">13</field>
+	</record>
+
+	<record id="est_ve_MON" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">MON</field>
+		<field name="name">Monagas</field>
+		<field name="centroid_long">-63.008778</field>
+		<field name="centroid_lat">9.474333</field>
+		<field name="code_v2">14</field>
+	</record>
+
+	<record id="est_ve_NVE" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">NVE</field>
+		<field name="name">Nueva Esparta</field>
+		<field name="centroid_long">-63.978306</field>
+		<field name="centroid_lat">10.996000</field>
+		<field name="code_v2">15</field>
+	</record>
+
+	<record id="est_ve_POR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">POR</field>
+		<field name="name">Portuguesa</field>
+		<field name="centroid_long">-69.299222</field>
+		<field name="centroid_lat">9.084750</field>
+		<field name="code_v2">16</field>
+	</record>
+
+	<record id="est_ve_SUC" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">SUC</field>
+		<field name="name">Sucre</field>
+		<field name="centroid_long">-63.376806</field>
+		<field name="centroid_lat">10.410361</field>
+		<field name="code_v2">17</field>
+	</record>
+
+	<record id="est_ve_TAC" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">TAC</field>
+		<field name="name">Táchira</field>
+		<field name="centroid_long">-72.001083</field>
+		<field name="centroid_lat">7.937722</field>
+		<field name="code_v2">18</field>
+	</record>
+
+	<record id="est_ve_TRU" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">TRU</field>
+		<field name="name">Trujillo</field>
+		<field name="centroid_long"> -70.523417</field>
+		<field name="centroid_lat">9.468917</field>
+		<field name="code_v2">19</field>
+	</record>
+	
+	<record id="est_ve_VAR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">VAR</field>
+		<field name="name">La Guaira</field>
+		<field name="centroid_long"> -66.866639</field>
+		<field name="centroid_lat">10.590000</field>
+		<field name="code_v2">24</field>
+	</record>
+
+	<record id="est_ve_YAR" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">YAR</field>
+		<field name="name">Yaracuy</field>
+		<field name="centroid_long">-68.718833</field>
+		<field name="centroid_lat">10.313611</field>
+		<field name="code_v2">20</field>
+	</record>
+
+	<record id="est_ve_ZUL" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">ZUL</field>
+		<field name="name">Zulia</field>
+		<field name="centroid_long">-72.473500</field>
+		<field name="centroid_lat">9.772194</field>
+		<field name="code_v2">21</field>
+	</record>
+
+	<record id="est_ve_DPF" model="res.country.state">
+		<field name="country_id" ref="base.ve"/>
+		<field name="code">DPF</field>
+		<field name="name">Dependencias Federales</field>
+		<field name="centroid_long">-65.339424</field>
+		<field name="centroid_lat">10.935523</field>
+		<field name="code_v2">25</field>
+	</record>
+
+	</data>
+</odoo>

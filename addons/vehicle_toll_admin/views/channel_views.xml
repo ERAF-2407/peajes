@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_channel_form_view"> 
+            <field name="name">vta.channel.form.view</field>
+            <field name="model">vta.channel</field>
+            <field name="arch" type="xml">
+                <form create="1" edit="1" delete="1" colors="blue:state == 'draft'"> 
+                    <header>
+                        <!-- header buttons or states-->    
+                        <field name="status"  widget="state_selection" invisible="True" />
+
+                        <button string="Draft"  class="btn-primary"
+                                name='action_button_draft' type="object" attrs="{'invisible':['|',('status','=','open'),('state','=','draft')]}" />
+
+                        <button string="Completed"  class="oe_highlight"
+                                name="action_button_completed" type="object" attrs="{'invisible':['|',('status','=','open'),('state','!=','draft')]}" />
+
+                        <button string="Validated"   class="oe_highlight"
+                                name='action_button_validated' type="object"  attrs="{'invisible':['|',('status','=','open'),('state','!=','completed')]}" />
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,completed,validated" statusbar_colors='{"draft":"red"}'/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Open" attrs="{'invisible': [('status','!=','open')]}" />
+                        <widget name="web_ribbon" title="Closed" attrs="{'invisible': [('status','!=','close')]}" bg_color="bg-danger" />
+                        <group>
+                            <group>
+                                <field name="readonly_detectors" invisible="1"/>
+                                <field name="channel" />
+                                <field name="channel_address" placeholder="Address#1 - Address#2"/>
+                                <field name="team_id" />
+                                <field name="team_member_ids" invisible="1" />
+                                <field name="team_member_id" attrs="{'invisible': [('team_id', '=', False)]}" options="{'no_create': 1, 'no_edit': 1, 'no_open': 1}" context="{'display_using_lastname': True}" domain="[('id', 'in', team_member_ids)]" />
+                                <!-- <field name="team_id" attrs="{'required': [('state', '=', 'completed')]}" /> -->
+                                <!-- <field name="team_member_id" attrs="{'invisible': [('team_id', '=', False)], 'required': [('state', '=', 'completed')]}" /> -->
+                            </group>
+                            
+                            <group>
+                                <field name="company_id" />
+                            </group>
+                        </group>
+
+                        <notebook attrs="{'invisible': [('id', '=', False)]}">
+                            <page name="Detectors" string="Detectors">                         
+                                <field name="detector_ids" attrs="{'readonly': [('readonly_detectors', '=', True)]}" context="{'hide_channel_ids': True}">
+                                <!-- <field name="detector_ids" attrs="{'readonly': [('state', '!=', 'draft')]}" context="{'hide_channel_ids': True}"> -->
+                                    <tree>
+                                        <field name="name" />
+                                        <field name="type_device" />
+                                        <field name="display_mac" />
+                                        <field name="type_net" optional="hide" />
+                                        <field name="company_id" optional="hide" />
+                                        <field name="channel_ids" widget="many2many_tags" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Movements">
+                                <field name="movement_ids" readonly="1">
+                                    <tree default_order="id desc">
+                                        <field name="status" />
+                                        <field name="user_id" string="By" />
+                                        <field name="reason" string="Description" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_channel_tree_view">
+            <field name="name">vta.channel.tree.view</field>
+            <field name="model">vta.channel</field>
+            <field name="arch" type="xml">
+                <tree create="1" edit="1" delete="1">
+                    <field name="display_name" />
+                    <field name="channel" />
+                    <field name="channel_address" />
+                    <field name="company_id" />
+                    <field name="team_id" />
+                    <field name="detector_ids" />
+                    <field name="readonly_detectors" invisible="1" />
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Kanban definition -->
+        <record id="vta_channel_kanban_view" model="ir.ui.view">
+            <field name="name">vta_channel_kanban_kanban</field>
+            <field name="model">vta.channel</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details oe_highlight">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-8" style="padding-left: 0px; padding-bottom: 0px; text-aling: justify;" >
+                                                <h4>
+                                                 
+                                                </h4>
+                                            </div>
+                                            <div class="col-md" style="padding-right: 0px; text-aling: justify;" >
+                                                <div class="d-flex flex-row-reverse">
+                                                    <field name="state" widget="statusbar" statusbar_visible="draft,completed,validated" invisible="True"/> 
+                                                    <button name="action_detector" type="object" context="{'active_id': active_id}" class="btn btn-primary oe_highlight btn-sm" style="margin-left:5px">Detectors</button>                                                     
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <group>
+                                        <ul>
+                                            <li>
+                                               <strong>  Channel Number:  </strong> <field name="channel" />
+                                            </li>
+                                            <li>
+                                               <strong> Address:  </strong> <field name="channel_address" /> 
+                                            </li>
+                                            <li>
+                                               <strong> No. Detectors: </strong> <field name="num_detectors"/>
+                                            </li>
+                                            <li>
+                                                <strong> Company:  </strong> <field name="company_id" />
+                                            </li>
+                                            <li>
+                                                <strong>  Create Date:  </strong>  <field name="create_date" />
+                                            </li>
+                                            <li>
+                                                <strong>  Current channel status:  </strong> <field name="status"  widget="state_selection" readonly="True" bg_color="bg-primary"/>
+                                            </li>
+                                        </ul>
+                                        
+                                    </group>
+                                </div>
+                            </div>
+
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- View Search definition -->
+        <record id="model_name_view_search" model="ir.ui.view">
+            <field name="name">vta.channel.view.search</field>
+            <field name="model">vta.channel</field>
+            <field name="arch" type="xml">
+                <search string="Channel">
+                    <field name="company_id" />
+                    <field name="team_id" />
+                    <filter name="company_id" string="Company" context="{'group_by': 'company_id'}" />
+                    <filter name="team_id" string="Team" context="{'group_by': 'team_id'}" />
+                    <filter name="state" string="State" context="{'group_by': 'state'}" />
+                    <filter name="status" string="Status" context="{'group_by': 'status'}" />
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_channel_action_windows" model="ir.actions.act_window">
+            <field name="name">Channels</field>
+            <field name="res_model">vta.channel</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+        
+    </data>
+</odoo>

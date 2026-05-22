@@ -1,0 +1,8 @@
+#callable_template .form-control{
+    height:calc(1.5em + 0.75rem - 5px);
+    margin-top: 2px;
+}
+
+#profile-box .card-footer .offset-6{
+    text-align: right;
+}

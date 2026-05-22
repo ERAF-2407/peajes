@@ -1,0 +1,1205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="vta_brand_acura" model="vta.vehicle.brand">
+            <field name="name">ACURA</field>
+            <field name="token">1a4d9b9bbcc57a984514c748aff66366fd2bad75640bf6c900ceb0e58586e8d5731392403a0e705e15521dc668c09776</field>
+        </record>
+        <record id="vta_brand_ag" model="vta.vehicle.brand">
+            <field name="name">AG</field>
+            <field name="token">084fb659ad471f37b908f377dc4a8f08dd93059edbe2ecc501f712d5775d2853ec3dc2dbcc164e33e5ff2a366309337a</field>
+        </record>
+        <record id="vta_brand_agamar" model="vta.vehicle.brand">
+            <field name="name">AGAMAR</field>
+            <field name="token">5452a2b48f43cd114f17a316100883ed230c29c007fd82d041e146878c8a2f323d2ba1e4c5f2b5a35ffdb481b4526e02</field>
+        </record>
+        <record id="vta_brand_agrale" model="vta.vehicle.brand">
+            <field name="name">AGRALE</field>
+            <field name="token">864dbe0a52333fa236a40022cd513e4ec3fa859647b60d1850f09f8097faa746f468a310abec31dbe7888395d3ee9910</field>
+        </record>
+        <record id="vta_brand_aguila" model="vta.vehicle.brand">
+            <field name="name">AGUILA</field>
+            <field name="token">48aa493a5dc26415217926015c5d28aba664b305c5a4f51f4aefc22140d3c6a86bf5ca1178ade636c430bf50384f6999</field>
+        </record>
+        <record id="vta_brand_alfa_romeo" model="vta.vehicle.brand">
+            <field name="name">ALFA ROMEO</field>
+            <field name="token">9c156a08fba74de92d65bd7de7b81308b081c2a8d2aa6540ffe50e0c27aa3407ed27b15e6ce68c8e7878bfaf5b2d941e</field>
+        </record>
+        <record id="vta_brand_american_motorcycle" model="vta.vehicle.brand">
+            <field name="name">AMERICAN MOTORCYCLE</field>
+            <field name="token">572456395aa28724b0a7dd5e39b5bf1c4b59f65309b1e3aa6b4a7cae749101b1695ba069514ecad8cc30f716e94c6e1c</field>
+        </record>
+        <record id="vta_brand_american_scooter" model="vta.vehicle.brand">
+            <field name="name">AMERICAN SCOOTER</field>
+            <field name="token">1c0a300ecd5a345daae89c0c09e172a2c44b76f58889042751ed2e74579ddb97a1eed4a6fbdce95390bcda34f861ed1b</field>
+        </record>
+        <record id="vta_brand_apolo" model="vta.vehicle.brand">
+            <field name="name">APOLO</field>
+            <field name="token">961aa9921064610b3c2f1dda65e0d31b2105fc0995993ecdb728326c42063e77b9d2d34330eb93e7ca4fb5f70a6d828a</field>
+        </record>
+        <record id="vta_brand_aprilia" model="vta.vehicle.brand">
+            <field name="name">APRILIA</field>
+            <field name="token">87f9b50c6f6046b6d3d2e5b67fecf3bbb3d7822dc0638f0e61fed5311c3f28e0f6b0c17e5701066a157d1437fafd1d10</field>
+        </record>
+        <record id="vta_brand_aro" model="vta.vehicle.brand">
+            <field name="name">ARO</field>
+            <field name="token">1f2d571723f2b6a5cbc87b95022cf03fd3350e3621c74e6d9594aa749cd6ef361d347ca753c9a514f504a6cd10ebfefc</field>
+        </record>
+        <record id="vta_brand_astra" model="vta.vehicle.brand">
+            <field name="name">ASTRA</field>
+            <field name="token">b0742fd203c0861a87d61d98043c632054862e3d1b721e351d9af6ced44286a3b5aab5bd70fa651cf0158d0837de1884</field>
+        </record>
+        <record id="vta_brand_audi" model="vta.vehicle.brand">
+            <field name="name">AUDI</field>
+            <field name="token">c380c44f82d5ebffe4e8aa6ebae885bc470fd32a0171f4699132efd6d3076b12f406d2820de7ce6242562a6ff3e1a14d</field>
+        </record>
+        <record id="vta_brand_autogago" model="vta.vehicle.brand">
+            <field name="name">AUTOGAGO</field>
+            <field name="token">29ffc55a6339c74099c79ba287c9c5c9520421ee848d73e8abec44b21bd7dd68ab62b55d2e3e4bdebfe87a28e91053e2</field>
+        </record>
+        <record id="vta_brand_ava" model="vta.vehicle.brand">
+            <field name="name">AVA</field>
+            <field name="token">4b9ffb6beeee65277f2078f9d34362de4fa7a6f07f0ddb7a6836cc5d4c144bbb21ad18bf6f044d501246799b145f261b</field>
+        </record>
+        <record id="vta_brand_avila" model="vta.vehicle.brand">
+            <field name="name">AVILA</field>
+            <field name="token">6a8ec62bf4da402e03457d2e2df73b2b98ebef2ab341ed4288f48ad9dd9d6fd4996d447ffa6c4b0e09cd7f2b28fe02dc</field>
+        </record>
+        <record id="vta_brand_bajaj" model="vta.vehicle.brand">
+            <field name="name">BAJAJ</field>
+            <field name="token">84cb44079e135a79bc5b8d39504992d8fff1c1392d8319f4156b8219477b6ede36d4c053c69d93dd96fa1ccb7ac6b3d5</field>
+        </record>
+        <record id="vta_brand_bateas_de_occidente" model="vta.vehicle.brand">
+            <field name="name">BATEAS DE OCCIDENTE</field>
+            <field name="token">e8cc917747cb906116e66d8976f45b97e68dab427bd72e40a0853dbd42c0b07e21218d130177c4e03ec94e6c56d681d5</field>
+        </record>
+        <record id="vta_brand_bateas_gerplap" model="vta.vehicle.brand">
+            <field name="name">BATEAS GERPLAP</field>
+            <field name="token">0749648f63c0570812b86c9787959ae63cca23636603145a00dedbbf82832f6484332de5b9a97f06b0aef4763afba2cf</field>
+        </record>
+        <record id="vta_brand_bateas_jm" model="vta.vehicle.brand">
+            <field name="name">BATEAS JM</field>
+            <field name="token">a8a5f6f3a596841c742948fbde1f4c8eabbb999348fd099e1463b6d447e571f988d8f7bed1c92b0215ab424f15c46a56</field>
+        </record>
+        <record id="vta_brand_bateas_lara" model="vta.vehicle.brand">
+            <field name="name">BATEAS LARA</field>
+            <field name="token">147a47b7d4f8d98a09582326ac50ab4f5e2638657309aff4a97bacc83fd6c14383f849c9a44bf8c906888a95bf6b8e47</field>
+        </record>
+        <record id="vta_brand_bateas_san_cristobal" model="vta.vehicle.brand">
+            <field name="name">BATEAS SAN CRISTOBAL</field>
+            <field name="token">b0ab30fe038207e7910525ed2eba8a8c01da918ed8ddeac6a379c8d4a5d23f3384695a9a3f0d21afd22e9956b095f80e</field>
+        </record>
+        <record id="vta_brand_benelli" model="vta.vehicle.brand">
+            <field name="name">BENELLI</field>
+            <field name="token">9dff1f857ddfdbe1f75aff3d54de363580519fdbda59eb4540e3ad06ad96a9c002443baa20e51980b11b4cef0a390aac</field>
+        </record>
+        <record id="vta_brand_bera" model="vta.vehicle.brand">
+            <field name="name">BERA</field>
+            <field name="token">9586400ed8a22347285ffb60aa5627572977ef8ecf4c2ff88b2ce4d87006bd36af73638b8ca0d948c735eb8d6d71928d</field>
+        </record>
+        <record id="vta_brand_bimi_force" model="vta.vehicle.brand">
+            <field name="name">BIMI FORCE</field>
+            <field name="token">5c56647a332bca0f46e134e4b1b139cc0d3922e666026ae3e1db05d9a7c1691175daa16d540adc6a5955344762f969c9</field>
+        </record>
+        <record id="vta_brand_blue_bird" model="vta.vehicle.brand">
+            <field name="name">BLUE BIRD</field>
+            <field name="token">81f87f466a2e6f481159cb1de0782c7ce4ea79d373300e8050ab4e5294572015149c164ebf86eb774833c3ec49b4ea45</field>
+        </record>
+        <record id="vta_brand_bmw" model="vta.vehicle.brand">
+            <field name="name">BMW</field>
+            <field name="token">34be75e5554532fb8b1f516fae386341b015aca062f2d822d11229c6f5aa10ead7170005fbbf7093e2bff09bea13b3dc</field>
+        </record>
+        <record id="vta_brand_bronx" model="vta.vehicle.brand">
+            <field name="name">BRONX</field>
+            <field name="token">e70bbeed2c08af2c8d8c4b1a11e96982e02b730cd7e600c2e392f412471003452e06d98216e72d4007e581a6ac81c22b</field>
+        </record>
+        <record id="vta_brand_brumoca" model="vta.vehicle.brand">
+            <field name="name">BRUMOCA</field>
+            <field name="token">eafb4833999ea89eea1b248808a0c924caa25f45d29a965695d48990b57a50fe4ed12dd87744c2bffe7bc1d2b0fd566d</field>
+        </record>
+        <record id="vta_brand_buick" model="vta.vehicle.brand">
+            <field name="name">BUICK</field>
+            <field name="token">ddcae1f62033ea99503cafcc0b75b6dbafe7badd1067db227cc8ba986bd009fb213d1a0851e01d675813d97aabd4bf2f</field>
+        </record>
+        <record id="vta_brand_byd" model="vta.vehicle.brand">
+            <field name="name">BYD</field>
+            <field name="token">1eb90e6994008de29e29adfd6c0601a112e4692072a48deb3699e28192c56f8a20c41ec8e12b31ade9aca4a88e19aa30</field>
+        </record>
+        <record id="vta_brand_cadillac" model="vta.vehicle.brand">
+            <field name="name">CADILLAC</field>
+            <field name="token">c187c4e5cb718cc94d5755f258d4a2535b530ea513a4b7b400b324774be7a7451fe6a371bfc86ebe1f2fabfa03274f11</field>
+        </record>
+        <record id="vta_brand_caribe" model="vta.vehicle.brand">
+            <field name="name">CARIBE</field>
+            <field name="token">abf6217d952b42c92d03bb912e0a9da2306379b055c5dd80b58305c98dbe8093e0574e0c14b4f09ff4faca09bfc6f5d1</field>
+        </record>
+        <record id="vta_brand_caroni" model="vta.vehicle.brand">
+            <field name="name">CARONI</field>
+            <field name="token">7bc4eae3a094d8582d502e98dca201c3a36498cb54928e262b71ad9504c627ba404ab2f2520c6189b8299be1d01cccb5</field>
+        </record>
+        <record id="vta_brand_carroceria_sn_marcos" model="vta.vehicle.brand">
+            <field name="name">CARROCERIA SN MARCOS</field>
+            <field name="token">309752d4f39e07f3ce097c225acd22a9eb2348c3d6055f5c3147418bb3fe1d8effdf6f02e413f2b3cc816d7c26bf60ec</field>
+        </record>
+        <record id="vta_brand_carrocerias_chama" model="vta.vehicle.brand">
+            <field name="name">CARROCERIAS CHAMA</field>
+            <field name="token">fc35c69f70c7de74602767e0dad0d055b5c74ff3a22629f1b6baeec890b1e8d33f0aa59518a7a9eba3bf2f853815ea56</field>
+        </record>
+        <record id="vta_brand_carrocerias_cortez" model="vta.vehicle.brand">
+            <field name="name">CARROCERIAS CORTEZ</field>
+            <field name="token">f1a2cea902d6039c42b97de7cf22cc4a31650a1617162f201edf4145b8456b8e6ee743764a94adf5e933c638d45a1791</field>
+        </record>
+        <record id="vta_brand_carrocerias_sucre" model="vta.vehicle.brand">
+            <field name="name">CARROCERIAS SUCRE</field>
+            <field name="token">4b3527892cd30dffe01d0ae53d050048a01d17eff7131e7ee00368e8796080ea842fe6a9823bbbde44f2a055e3105e7e</field>
+        </record>
+        <record id="vta_brand_caserta_group" model="vta.vehicle.brand">
+            <field name="name">CASERTA GROUP</field>
+            <field name="token">0bf8fae8b036320d01e9ab465c29750da6ca96c4154ec9852ced514163dfe910e7970eda8a982711dd09e542c21e2b21</field>
+        </record>
+        <record id="vta_brand_caterpillar" model="vta.vehicle.brand">
+            <field name="name">CATERPILLAR</field>
+            <field name="token">4ab0c75e3f725e7b1d6505a9a8a64a55e41c2de88c778a9801eba39e14926b7e19ac12a55dcfc3a2cb6fe773c20f09da</field>
+        </record>
+        <record id="vta_brand_celimo" model="vta.vehicle.brand">
+            <field name="name">CELIMO</field>
+            <field name="token">8e6362cb553d361d5cbde8a5182fec55a42c5dec1cba58d3a760eb52f7f34d9cc0984d9d72bd224cfd3f95984fb63b36</field>
+        </record>
+        <record id="vta_brand_chama" model="vta.vehicle.brand">
+            <field name="name">CHAMA</field>
+            <field name="token">06912c466100e36bc268f2118b093efa67483660e58e37b9789e9f357961d4540bdcb5d80cebaba583742f1a77776870</field>
+        </record>
+        <record id="vta_brand_chana" model="vta.vehicle.brand">
+            <field name="name">CHANA</field>
+            <field name="token">3c33c4e72fc3129a53c1b12e462b4973b226751c474d05432826f1c325548a0d0d5adfd1f53a733bf585a9325940c62c</field>
+        </record>
+        <record id="vta_brand_changhe" model="vta.vehicle.brand">
+            <field name="name">CHANGHE</field>
+            <field name="token">8e791069e011ba78dff5f92e20ca11fd8e50e276e8256ee7cadc900d761c4ec1da50ccc5a06eceb64a5f9358211ce594</field>
+        </record>
+        <record id="vta_brand_chery" model="vta.vehicle.brand">
+            <field name="name">CHERY</field>
+            <field name="token">0d4962505dfbc538ee64afbd443d8a66e897f5dbb4527d4116fe3a0bba130d70c9df56e197e2e3eda0bb0582b4c940ca</field>
+        </record>
+        <record id="vta_brand_chevrolet" model="vta.vehicle.brand">
+            <field name="name">CHEVROLET</field>
+            <field name="token">60655c6752a592f5142ea1594b7c1c172a395c918679011d5d7ee73b237dc0838b7e37349f3700472cb83f68f737be95</field>
+        </record>
+        <record id="vta_brand_chrysler" model="vta.vehicle.brand">
+            <field name="name">CHRYSLER</field>
+            <field name="token">ad9543903d9573fa341e5035ce3aa0556e11270461e07f8d77cd6078ea74692fe193899ef8ca965ffa2519768b591fae</field>
+        </record>
+        <record id="vta_brand_cimc" model="vta.vehicle.brand">
+            <field name="name">CIMC</field>
+            <field name="token">0f9a074462453b55dd6a0416718035000eb2e11974d84253237a55e7070c705a789b03257f03b5399481b1ced2c24e5d</field>
+        </record>
+        <record id="vta_brand_citroen" model="vta.vehicle.brand">
+            <field name="name">CITROEN</field>
+            <field name="token">b80d321cfa0353d2b1d268db72fe97d26be2f96ea5ee5fcbfdae2cf65df10fa3f6d854cdad60d22b56ae2ee72943df85</field>
+        </record>
+        <record id="vta_brand_conquistador" model="vta.vehicle.brand">
+            <field name="name">CONQUISTADOR</field>
+            <field name="token">95049c15fbd3729d806c89c50f1209cacb0fa940ccda28bd9b4d7df2f62f8bc114d3a86cb4aaae8f43e7133732eca8c2</field>
+        </record>
+        <record id="vta_brand_const_metalicas_leo" model="vta.vehicle.brand">
+            <field name="name">CONST. METALICAS LEO</field>
+            <field name="token">46a5cdb7f2590229012f1c0415a62d1870044d667e549aa86f721db287ab815c7f273b0bdcb3c857d95b3f3ffd95ec95</field>
+        </record>
+        <record id="vta_brand_d_innocenzo" model="vta.vehicle.brand">
+            <field name="name">D INNOCENZO</field>
+            <field name="token">d39a60c08a9eea04a10699da8d2aec362214b4e1c83e3613d4a9ceb78f804820d9a26e67f3a1e422c15c9f9a3380b7d8</field>
+        </record>
+        <record id="vta_brand_dacia" model="vta.vehicle.brand">
+            <field name="name">DACIA</field>
+            <field name="token">ca79798978ee0014a864fc817806402e00b42ce5d746b48d62ef9aa8a6faf69b51948c1a930aa591431014cf15d8bdd6</field>
+        </record>
+        <record id="vta_brand_daewoo" model="vta.vehicle.brand">
+            <field name="name">DAEWOO</field>
+            <field name="token">8e69dd7fb18efee30ac3d43dfe903c6f9e4cc128b2ce76ef4703c04b26e9c8e2ac133c55edb0a709a1b837497524e83d</field>
+        </record>
+        <record id="vta_brand_daewoo_polska" model="vta.vehicle.brand">
+            <field name="name">DAEWOO POLSKA</field>
+            <field name="token">99eb6ed54d85d2622b9cd48979cfd775e72978886d59cd6cd95bfd11e652c0274f69bac27c83b08e94ef6a23ad66a842</field>
+        </record>
+        <record id="vta_brand_dafu" model="vta.vehicle.brand">
+            <field name="name">DAFU</field>
+            <field name="token">1308036a7925303ab8051731ca251605738b8c0ea14519a051344cac14934ccd5cf24024ad7d68848ea66e4a9e06b3f9</field>
+        </record>
+        <record id="vta_brand_daihatsu" model="vta.vehicle.brand">
+            <field name="name">DAIHATSU</field>
+            <field name="token">98ed0bb080bd84954254ce58ea700f5007cc94b4acc564b08b8db91293320748349d6aa6e83045c0fc5bd47094fd32c2</field>
+        </record>
+        <record id="vta_brand_dayun" model="vta.vehicle.brand">
+            <field name="name">DAYUN</field>
+            <field name="token">f3b3d1b57b2809c1460e21ab5159c7805c5550ad25465fa44e790d12b2dfbcf2563e5b50df58179920830abaf29dc93f</field>
+        </record>
+        <record id="vta_brand_de_caro" model="vta.vehicle.brand">
+            <field name="name">DE CARO</field>
+            <field name="token">e821db96f83107092a27d0355770eccba35b1c8cccf307d1a6464fa099df55d0de2a7e9ba2cbb7d4049d0a197c899813</field>
+        </record>
+        <record id="vta_brand_de_caro_motos" model="vta.vehicle.brand">
+            <field name="name">DE CARO MOTOS</field>
+            <field name="token">7b73052b4ee26b2b2a423c08678a33a6b240663e1e25410d307705aab7828618a4640f048c3da2dfda7d48b4718240c7</field>
+        </record>
+        <record id="vta_brand_delage" model="vta.vehicle.brand">
+            <field name="name">DELAGE</field>
+            <field name="token">c71325bfe36f29c66053c5ae67bd55afcd00ede75eaa843726c38ab3e555fbf41fda4e5d6c855ae9f289cca30550552c</field>
+        </record>
+        <record id="vta_brand_dfm" model="vta.vehicle.brand">
+            <field name="name">DFM</field>
+            <field name="token">91af660c44c068432552d701bede41d64999186ea779339eac34456d7e80fe91dd211db51ffebe839884ab815f49ba56</field>
+        </record>
+        <record id="vta_brand_didi" model="vta.vehicle.brand">
+            <field name="name">DIDI</field>
+            <field name="token">d4f97f22fc816624cbf624e254648d3eba09aa6fcdc9306ba22cbec30f0b4a87a9f1db1167a3c3cf534aa6027793e906</field>
+        </record>
+        <record id="vta_brand_dite_/_motorca" model="vta.vehicle.brand">
+            <field name="name">DITE / MOTORCA</field>
+            <field name="token">0a6e0992256d990b17f5775d05d83c3e02e66face95427ea36fa976a92706163e6b77231c59820e79f55c25538c2726b</field>
+        </record>
+        <record id="vta_brand_divica" model="vta.vehicle.brand">
+            <field name="name">DIVICA</field>
+            <field name="token">5cee3d9c27fbd1dd3c45937a8c44f4f5094b66705d359fa0772c10b3c88c9f0b207d2828ce9995a946caef67d8de2ffc</field>
+        </record>
+        <record id="vta_brand_dodge" model="vta.vehicle.brand">
+            <field name="name">DODGE</field>
+            <field name="token">1dea97f5793518d6ab88721caa758570d6f8b3dbf3378bc5ce59d3e413a4394ca96528c36d185ca885c0ddd373fe0368</field>
+        </record>
+        <record id="vta_brand_dongfeng" model="vta.vehicle.brand">
+            <field name="name">DONGFENG</field>
+            <field name="token">8a948d80e0c34298598443bbd95edb67d2105fb61cdd2a42c5379f8ecd4bdfa4789f479b87ab2009ca21cc8c83d386c3</field>
+        </record>
+        <record id="vta_brand_ducati" model="vta.vehicle.brand">
+            <field name="name">DUCATI</field>
+            <field name="token">0594692d02fe42344a9bd6918c048939352d0ab1cb043b0a547d58bce0933377a842b0d1e12fb70a34a7c6fb639fd310</field>
+        </record>
+        <record id="vta_brand_ebro" model="vta.vehicle.brand">
+            <field name="name">EBRO</field>
+            <field name="token">48dc245172ba8bb61bfbaff9112adc1dc75c6f99edbc4cf8323c47ae9cfbb085cc296287ce8c91c2249f52f4deb4f46f</field>
+        </record>
+        <record id="vta_brand_edgaurist_c_a" model="vta.vehicle.brand">
+            <field name="name">EDGAURIST C.A</field>
+            <field name="token">2fc17569bf42f4e6990fc29e7cd71daaf066c7252513d7d9217aed0aacdd1d7a231a26ee26f80b509355431e121a5dab</field>
+        </record>
+        <record id="vta_brand_empire" model="vta.vehicle.brand">
+            <field name="name">EMPIRE</field>
+            <field name="token">ffd6862839e1d0a90f9563440ff72f8dcf255a26b617e9db102e8746bdb3be15451605be3b3a26bbada8633c93ce95b5</field>
+        </record>
+        <record id="vta_brand_encava" model="vta.vehicle.brand">
+            <field name="name">ENCAVA</field>
+            <field name="token">b2dcc0e78a49e488b15a29d660403093aa1682221e6213a9d0cf2dcfa00245b07acf9cb4827c2dd89bcabf75757c43da</field>
+        </record>
+        <record id="vta_brand_equivenca_c_a" model="vta.vehicle.brand">
+            <field name="name">EQUIVENCA. C.A</field>
+            <field name="token">bcc520762a7a95468d66262a7bfc638e56c1c426bb4b0f7a95baf88c7e4b9604d0dbca1535423c8007b6b13bba745a2f</field>
+        </record>
+        <record id="vta_brand_erox" model="vta.vehicle.brand">
+            <field name="name">EROX</field>
+            <field name="token">30d583c9e650180ce91c88209742c60dc25c7d57be605dd3c0837070595b152ca566477c3ca738e9279e65ebe8a1642a</field>
+        </record>
+        <record id="vta_brand_fabr_extranjera" model="vta.vehicle.brand">
+            <field name="name">FABR. EXTRANJERA</field>
+            <field name="token">29b798f96e48f684ec3c9246b3d31d26013e19ff4ff076c6a0c8d2a0514cf05f073988b23b00c83be0c4b331135b511e</field>
+        </record>
+        <record id="vta_brand_fabricación_nac" model="vta.vehicle.brand">
+            <field name="name">FABRICACIÓN NAC</field>
+            <field name="token">2896ba7db6bab172467682201250f56c72dbac51ab7a406615aa2c8b6e202b124733b1a12737ef8fb991e7bab6adb959</field>
+        </record>
+        <record id="vta_brand_fabrimonca" model="vta.vehicle.brand">
+            <field name="name">FABRIMONCA</field>
+            <field name="token">22480773549efbbfe4b94f5d4f30f1eb4cc2c376a64c7d47e17771959a21fcee7088dc4bf4160ce98b51b7e5ed704f5e</field>
+        </record>
+        <record id="vta_brand_facchini" model="vta.vehicle.brand">
+            <field name="name">FACCHINI</field>
+            <field name="token">fb909807dbef9f571acdfb6b8a571d822a56370ae7f8abba945e35fd42eea0ceda694f0917979527ce6455ef989d126f</field>
+        </record>
+        <record id="vta_brand_fareara" model="vta.vehicle.brand">
+            <field name="name">FAREARA</field>
+            <field name="token">884d3bd7124672c5ffd777328fdb147237136b0ab11aa2e612bb474aed8ae444223dd7b1c07809fb48ed236cedde4a07</field>
+        </record>
+        <record id="vta_brand_fargo," model="vta.vehicle.brand">
+            <field name="name">FARGO,</field>
+            <field name="token">42e3f25657d457f5f7f9b901e1abaef9ffb32232b5fa6d70cbd501f645179c023bbfa336d0e1d7e05fdb38c4e43d193c</field>
+        </record>
+        <record id="vta_brand_faw" model="vta.vehicle.brand">
+            <field name="name">FAW</field>
+            <field name="token">caea9ce9ee553ffd98c51bc94ca7d0d2c34cac83d4f5d62a656b1e99d6af0f111add01dcd61ddfed40d8eaae10ad2a19</field>
+        </record>
+        <record id="vta_brand_fiat" model="vta.vehicle.brand">
+            <field name="name">FIAT</field>
+            <field name="token">a509f8d7c6fad567f4edfcc84eb62a337da54aeaff9d3d7ec5c8d9d656f6f1a6669fa02e1b29563dd900985c03ad9f0c</field>
+        </record>
+        <record id="vta_brand_fica`s" model="vta.vehicle.brand">
+            <field name="name">FICA`S</field>
+            <field name="token">d03e2c75413eefe5a3f2151e8a4ecd41b03b25eb947ab4404fc9b0c372593336407438b965f1824228cb67d5ce1e4e11</field>
+        </record>
+        <record id="vta_brand_force" model="vta.vehicle.brand">
+            <field name="name">FORCE</field>
+            <field name="token">fc014f11f012119b1d84e9ce724359f33633f148e5bda9e4142df72e918c52fdb5d9e1e3de58b2f7e714d31cdbab2e86</field>
+        </record>
+        <record id="vta_brand_ford" model="vta.vehicle.brand">
+            <field name="name">FORD</field>
+            <field name="token">d4064d3b8dce7dedb969021349c687985de1f9965d4d31ca0e69adf4f9700d165f94da95d43f4638878147f6b2d77423</field>
+        </record>
+        <record id="vta_brand_formaca" model="vta.vehicle.brand">
+            <field name="name">FORMACA</field>
+            <field name="token">964e4210906b7f8709daed94dde60e9836b9e1eeeba93de6ca6f8b4e94328a7edb9dee179928981d74f728c528a92f04</field>
+        </record>
+        <record id="vta_brand_foton" model="vta.vehicle.brand">
+            <field name="name">FOTON</field>
+            <field name="token">ca4907e314f6f3ce3fdcd3e189d847f3b6f1d2ea201d59442c8451a2d867b538057c1ff0800549e56410a9b184f118cb</field>
+        </record>
+        <record id="vta_brand_frab" model="vta.vehicle.brand">
+            <field name="name">FRAB</field>
+            <field name="token">fd7225b9db8cc4eaffd4eba4f8bfa67b6ec63ee461c79bfbc3a7e72caef024b841391461705b3e65d9e283eb8234b92b</field>
+        </record>
+        <record id="vta_brand_free_ways" model="vta.vehicle.brand">
+            <field name="name">FREE WAYS</field>
+            <field name="token">5e9a24ca89afcf51b053fec9d76f82cb3d8f6f590f41c9bcf318092f4c4137a47ccbaa62955f281553638dbec19249fb</field>
+        </record>
+        <record id="vta_brand_freightliner" model="vta.vehicle.brand">
+            <field name="name">FREIGHTLINER</field>
+            <field name="token">23f2736ac87b50695ada9cbaaa6a628094fc700e4fb4fcd41baf62c91ff7d9c392d52dc62154d3c96c75b0a3fa3191b8</field>
+        </record>
+        <record id="vta_brand_frenos_de_aire_del_c" model="vta.vehicle.brand">
+            <field name="name">FRENOS DE AIRE DEL C</field>
+            <field name="token">35bc9a70f42c32fa042d96a483d825fd0be2fc80ce65118adf0122640d19bb7170955ffe251cf2b4b8bac5ff52b5d445</field>
+        </record>
+        <record id="vta_brand_fruehauf" model="vta.vehicle.brand">
+            <field name="name">FRUEHAUF</field>
+            <field name="token">a785253350a62da1aab067e80c9a72007803f9c2e21a243bca2b25df8d2273adcee25e25da6c2683b116c00b0f23130d</field>
+        </record>
+        <record id="vta_brand_furgo_estacas" model="vta.vehicle.brand">
+            <field name="name">FURGO ESTACAS</field>
+            <field name="token">7d3b9371625a3070067ad160e555e71660a4d02f52e590d2c7388fa536d7911949ace559fc5f76e6b7fdd2ffec05cfb4</field>
+        </record>
+        <record id="vta_brand_fym" model="vta.vehicle.brand">
+            <field name="name">FYM</field>
+            <field name="token">d79c70402cb46158bab1655d914b3a36a315da68da4d392e2c02416064b1a9e6025d1b32f7d79276c13556c16aecf1ac</field>
+        </record>
+        <record id="vta_brand_g_m_c" model="vta.vehicle.brand">
+            <field name="name">G.M.C</field>
+            <field name="token">85123fb0eb5a6c922c50612c2346911a5db96ad0a3774d3dffca319c5052951a9c4d30e9da595c66ce716831dca602c9</field>
+        </record>
+        <record id="vta_brand_g_m_c_truck" model="vta.vehicle.brand">
+            <field name="name">G.M.C. TRUCK</field>
+            <field name="token">067cd18ffbb0ecf8c924cb15555cc22e2c200073c74b94aaa7f0fea89e6bde18ffaae72e25f8f55a9740a8f32d04af3d</field>
+        </record>
+        <record id="vta_brand_geely" model="vta.vehicle.brand">
+            <field name="name">GEELY</field>
+            <field name="token">145275029fd92a48dd8b98b73250d085e9f4d2bddaa29cb007d8d9f07e53f4dbf451caea6a2f0a6338eea847a338db07</field>
+        </record>
+        <record id="vta_brand_general_motors" model="vta.vehicle.brand">
+            <field name="name">GENERAL MOTORS</field>
+            <field name="token">19e013ee1dad13fc143fad13abf9304b4cf933547b27a097516f66196c073cf0afc3c3a092d8824e6bb1a1d74456737f</field>
+        </record>
+        <record id="vta_brand_gilera" model="vta.vehicle.brand">
+            <field name="name">GILERA</field>
+            <field name="token">09e2e83042e32263892c47c37d7122233eaa6c69f360b867330d36c9c64fb603490e35bfc83e6ec15dbb83e12b046675</field>
+        </record>
+        <record id="vta_brand_great_dane" model="vta.vehicle.brand">
+            <field name="name">GREAT DANE</field>
+            <field name="token">31a689cbd92d5007cdcc04f2b57078351f69eedd76a27fdeac05c6a0f3de2230245f3a615a8629b9ab781664ea381e72</field>
+        </record>
+        <record id="vta_brand_great_wall" model="vta.vehicle.brand">
+            <field name="name">GREAT WALL</field>
+            <field name="token">c6bbeb060a4d1eca20238343c04dba6d72edd4b159f4cbef3f65d8fd870b3d549c309742325a840ffcc69dbef77d2e90</field>
+        </record>
+        <record id="vta_brand_grove" model="vta.vehicle.brand">
+            <field name="name">GROVE</field>
+            <field name="token">de07fb2f1179a3665b628e3dff1395b438dd7b70ccd44a7ed264364dd3a8092f7080c8c6ca5f1ef7e6a60f18737e18bb</field>
+        </record>
+        <record id="vta_brand_guasare" model="vta.vehicle.brand">
+            <field name="name">GUASARE</field>
+            <field name="token">f19d12a579da6b60fafeb11e0bc6e4e39bb3fc368dabadc8fc1ea6abd048db301a928a84f510292157fbb3e9a61fee3b</field>
+        </record>
+        <record id="vta_brand_guerra" model="vta.vehicle.brand">
+            <field name="name">GUERRA</field>
+            <field name="token">88716e457a41c0772bb00d04b7dff0bb4b42393f48a46ab4c7ff692065bdef29135987fec90cb37eca128ca8075f116c</field>
+        </record>
+        <record id="vta_brand_guri" model="vta.vehicle.brand">
+            <field name="name">GURI</field>
+            <field name="token">082d926875be2641b20e0ce9d24797be11c482316199c62aedbe2073833187b9995b4f9f1a0862bf77e42559d80d9111</field>
+        </record>
+        <record id="vta_brand_guzzi" model="vta.vehicle.brand">
+            <field name="name">GUZZI</field>
+            <field name="token">1ce39464d71fccbe7ae75031f8bc8495d9061949ad7edf2d7f8d456647018801874a4bbc15fc7a8ac624c177b9663dc7</field>
+        </record>
+        <record id="vta_brand_gwm" model="vta.vehicle.brand">
+            <field name="name">GWM</field>
+            <field name="token">d4f9afe0f529f52eb7b008001885cf257fa84da0e4a31e76f8eabadda698aad5a0161f8c4914aee321297b15991c3fc6</field>
+        </record>
+        <record id="vta_brand_hafei" model="vta.vehicle.brand">
+            <field name="name">HAFEI</field>
+            <field name="token">9631f049c6af2de5e6200698a07e60b20efb11eec38599192baf9f6000bca5075374203622f90f6e72376be3fe535c33</field>
+        </record>
+        <record id="vta_brand_haima" model="vta.vehicle.brand">
+            <field name="name">HAIMA</field>
+            <field name="token">0f4c224087af9cd9f8e630833793c5861e07ed19c77a13ac8b3a99a2967a8494859aa5feec4fcd4cb24c4626d550b627</field>
+        </record>
+        <record id="vta_brand_haojiang" model="vta.vehicle.brand">
+            <field name="name">HAOJIANG</field>
+            <field name="token">6ca66f5974d4e96138eafc44fb630f71dfbd35570ca4614110721cb84fd8d2290c8a173d577c0dab22fb2c5cf1ee25dd</field>
+        </record>
+        <record id="vta_brand_haojue" model="vta.vehicle.brand">
+            <field name="name">HAOJUE</field>
+            <field name="token">39feaa79ad43ed0fd15c26de3584638f3bd594b7fed7d9d8c94ed5bbf519ed3dfe2ac78e54587134abbe7ecad6d6c32f</field>
+        </record>
+        <record id="vta_brand_haotian" model="vta.vehicle.brand">
+            <field name="name">HAOTIAN</field>
+            <field name="token">d21c7f580f56fab1d9cf9662675ee0f77f1d49f6f8e57819126df5a9a582bb24f29eb465df03936daaaec99c027db8bd</field>
+        </record>
+        <record id="vta_brand_harley_davidson" model="vta.vehicle.brand">
+            <field name="name">HARLEY DAVIDSON</field>
+            <field name="token">9ea32a7c01a8e8b7305693e2e0f31e83bd4e7875f8e8dee00321cfeeb84fd85560c634efc1d27d44c3785c76c127bb05</field>
+        </record>
+        <record id="vta_brand_hillman" model="vta.vehicle.brand">
+            <field name="name">HILLMAN</field>
+            <field name="token">89e9745e3ac4c531e20e63e82d4eb8ce087171e70c555f097c43cc3fb74a2f3520ec26a11e0ba41a7b3630411e8b676c</field>
+        </record>
+        <record id="vta_brand_hino" model="vta.vehicle.brand">
+            <field name="name">HINO</field>
+            <field name="token">1bb7dbbc6afd8391ed1412ed73f8f9ec7fe45e82458ebc4f931d82db8c9d1930c763272b550c9cad22a7d5de719f2e92</field>
+        </record>
+        <record id="vta_brand_hino_motors_de_venezuela_ca" model="vta.vehicle.brand">
+            <field name="name">HINO MOTORS DE VENEZUELA CA</field>
+            <field name="token">836abe0c302a322bd3313ac650b31e829e7fc19bac94467b3bd17cecbe62b16809892c63446cb7ccc1b37ea4ce37ac58</field>
+        </record>
+        <record id="vta_brand_honda" model="vta.vehicle.brand">
+            <field name="name">HONDA</field>
+            <field name="token">bd75afd91c0b40796e42fbfa0b300192147c564ebe963c79ccce661fda8b61524c692b38f318b65f77a835f50cfc05fa</field>
+        </record>
+        <record id="vta_brand_hualong" model="vta.vehicle.brand">
+            <field name="name">HUALONG</field>
+            <field name="token">59aafe36f66a2159dc7f29c017b28b9f2eda7e9dd5e29fca99aa42275842afaa21693b78fb362adf1169cd398aabd397</field>
+        </record>
+        <record id="vta_brand_hummer" model="vta.vehicle.brand">
+            <field name="name">HUMMER</field>
+            <field name="token">80b92f8d6a5c88b15c231b0b65b4b633444b2d5daea3c6ad3defa997e1a54824a17e613cf56b3fcde97e06f1d321af02</field>
+        </record>
+        <record id="vta_brand_huoniao" model="vta.vehicle.brand">
+            <field name="name">HUONIAO</field>
+            <field name="token">b5b24345b74e44a2922001ac1931db2cca1c7fd42fb29a502fedd16513157b2004414143c0b7780b0c287431dff7559b</field>
+        </record>
+        <record id="vta_brand_husqvarna" model="vta.vehicle.brand">
+            <field name="name">HUSQVARNA</field>
+            <field name="token">8ea435107d160f43455a63a21894422e0bfcb16099438deda0b2646a62ddd7b020125238628e52878f877d0a20646755</field>
+        </record>
+        <record id="vta_brand_hyosung" model="vta.vehicle.brand">
+            <field name="name">HYOSUNG</field>
+            <field name="token">48969f50ba9582462eaae9510ed51032eefac5151e4ae34e05cbc458a6b95c31704e347dbbad8812df4b9e9fab3ad1fc</field>
+        </record>
+        <record id="vta_brand_hyundai" model="vta.vehicle.brand">
+            <field name="name">HYUNDAI</field>
+            <field name="token">7ca4a6d1526983bc676e569f4659231fd94865a3a1e7b82164f960aebecc414aaf09bff3453e619e8df12ccede787721</field>
+        </record>
+        <record id="vta_brand_hz-_aceto" model="vta.vehicle.brand">
+            <field name="name">HZ- ACETO</field>
+            <field name="token">2fe8dfefe9aae44a722efec2f47a96c59ae9bd5af6f7f56af1aa17c3053e83bfa39f15a497a98b5f380c0c0bda32ec93</field>
+        </record>
+        <record id="vta_brand_ibranca" model="vta.vehicle.brand">
+            <field name="name">IBRANCA</field>
+            <field name="token">004381ede6437aaa1dc76b24197b3be9bed5c60f1b9e448150e9e6492d718131df456b54ac2b631a015d67e66d7908ab</field>
+        </record>
+        <record id="vta_brand_immeca" model="vta.vehicle.brand">
+            <field name="name">IMMECA</field>
+            <field name="token">00f75839ec61ae1e3ce9b76aedd7f6078a9f0e8367fd3f964ea16c97d868f4f4fa67cdcc18961b5b7715d6d205594f8b</field>
+        </record>
+        <record id="vta_brand_immensa" model="vta.vehicle.brand">
+            <field name="name">IMMENSA</field>
+            <field name="token">9ac7707a06745e9bd042f4764a634add2b0f04a35a3607dcfe368ee45fe37b0d22e5a39480e0bcab4918477ad1e6fb6b</field>
+        </record>
+        <record id="vta_brand_inca" model="vta.vehicle.brand">
+            <field name="name">INCA</field>
+            <field name="token">404eedf973b0cd21a0ec5f82e636c9b0ed079c1e58c6c1ef11816300662dcdd8638d83700b8facc3c4545d66ab5a96ee</field>
+        </record>
+        <record id="vta_brand_ind_metalurgica_colon" model="vta.vehicle.brand">
+            <field name="name">IND. METALURGICA COLON</field>
+            <field name="token">348d390e5001fe7c102d65e55b570a6ddb4f24639071e04f2012b8626ace36a4d03057798a65cdaafc5578b5751f104f</field>
+        </record>
+        <record id="vta_brand_indianapolis" model="vta.vehicle.brand">
+            <field name="name">INDIANAPOLIS</field>
+            <field name="token">4a4d3a8e38252a85c47077027011ab34385abdcbb4e7a17919aa727e1fade3d6d590570733518612ab69641f089a411a</field>
+        </record>
+        <record id="vta_brand_induaga" model="vta.vehicle.brand">
+            <field name="name">INDUAGA</field>
+            <field name="token">920d79b70dd9856881f12d3a32b0b72183d24a437772a97824377263ef45b7f00926b4ea970d3917e8df7bb6dde91496</field>
+        </record>
+        <record id="vta_brand_indust_metal_hp" model="vta.vehicle.brand">
+            <field name="name">INDUST. METAL. HP</field>
+            <field name="token">b1fd27dda5627c75dbabb37be3f2ad8f605297f64170e32181d50678667385957eff16f2b90e7a6a67ff07c208257161</field>
+        </record>
+        <record id="vta_brand_inmecar" model="vta.vehicle.brand">
+            <field name="name">INMECAR</field>
+            <field name="token">f168c75b7639c053e74e746807b2624288aa06de3c8a85e45029d7bdd80228b40af0029a27044b56607ca9eae52133a8</field>
+        </record>
+        <record id="vta_brand_instalme" model="vta.vehicle.brand">
+            <field name="name">INSTALME</field>
+            <field name="token">1fde7d40ebe08c7285c2fcf0797865bd62eb9d0f9d70d4f16745dd526d8cdcb412f4339e2f606d15cb194e623ab05088</field>
+        </record>
+        <record id="vta_brand_internacional" model="vta.vehicle.brand">
+            <field name="name">INTERNACIONAL</field>
+            <field name="token">e839adf6c24a2063c1711dbc7595ffefe29dc31fcbdf5be02db4b16108d92f5be1d50e358b8ebe07e0c76d052211b5e4</field>
+        </record>
+        <record id="vta_brand_international" model="vta.vehicle.brand">
+            <field name="name">INTERNATIONAL</field>
+            <field name="token">ed5093bd1c4a64732c0bcadbdfa9fc04fd2a413577fbc36ed22beec139194129527b1e35c7c939e83937049a6caa6964</field>
+        </record>
+        <record id="vta_brand_intorca" model="vta.vehicle.brand">
+            <field name="name">INTORCA</field>
+            <field name="token">d1c816a647cce650b1b22a3f055a4edd26342959cf278af11d970ee3cdc1c59b08237ef034bb44ba4445314fd1ce1115</field>
+        </record>
+        <record id="vta_brand_isuzu" model="vta.vehicle.brand">
+            <field name="name">ISUZU</field>
+            <field name="token">f4ebcbc9dca289c2b6462bf119330b792522dd78cda5021cc899747cdbb4e6526b5763fb92fda26889845075418a2482</field>
+        </record>
+        <record id="vta_brand_iveco" model="vta.vehicle.brand">
+            <field name="name">IVECO</field>
+            <field name="token">7e9c003e16eaa4fb206f641dda034959d26eefc7d01f7d94fb966612033056c1fb8269851b84fdd4534c70499d1b365b</field>
+        </record>
+        <record id="vta_brand_jac" model="vta.vehicle.brand">
+            <field name="name">JAC</field>
+            <field name="token">7a3b9b775f737985a4216b11d0580fb2f5cbcba1e21823368c15eb01a06c9155e2bbe258d6059cc0f895f02a31ef4f5d</field>
+        </record>
+        <record id="vta_brand_jaguar" model="vta.vehicle.brand">
+            <field name="name">JAGUAR</field>
+            <field name="token">94e2e59f69fd899ff47f1f3f90d63043f0ed8f189340fe3ca4b081c1f09b45577edbe361ad258ea4c0c6bf0eb6573067</field>
+        </record>
+        <record id="vta_brand_jeep" model="vta.vehicle.brand">
+            <field name="name">JEEP</field>
+            <field name="token">48bda4f12f738bc15ed507540aba431fb604db07ab73f199e8b999c413164373635cde60f36ae394c5d7ddf0c0dcdc6e</field>
+        </record>
+        <record id="vta_brand_jhon_deere" model="vta.vehicle.brand">
+            <field name="name">JHON DEERE</field>
+            <field name="token">22ab11fe263555a50c66a39164a7b36aedab4c9c3ecd3135a4b5105b1c67ff55119325becc13c4fb342195ab36e51c47</field>
+        </record>
+        <record id="vta_brand_jialing" model="vta.vehicle.brand">
+            <field name="name">JIALING</field>
+            <field name="token">0794615cfa24627549ae86235104201cf1422a43dfa815b0803022379eb94b5f529d57f96f8fa4586e38df4b29ce798b</field>
+        </record>
+        <record id="vta_brand_jianshe" model="vta.vehicle.brand">
+            <field name="name">JIANSHE</field>
+            <field name="token">60c4df0411e426387bad63138e8f72076e636cf2cb608b2d69b1cecae6274749cf29e778e83c0636603c6217e22441d5</field>
+        </record>
+        <record id="vta_brand_jinlun" model="vta.vehicle.brand">
+            <field name="name">JINLUN</field>
+            <field name="token">5387039ad12771245c74211b5d54b5cac75bb7854d225eaf1ba371db220ea6d66cc2010be0df360e22af60a11edd3168</field>
+        </record>
+        <record id="vta_brand_jmc" model="vta.vehicle.brand">
+            <field name="name">JMC</field>
+            <field name="token">1b023aaa4f110d77b604fd276c5a0dbb4e44f65db948c6764e5220304a3a35a30ec0850666fb40f4a706f2a7b6dff276</field>
+        </record>
+        <record id="vta_brand_juve" model="vta.vehicle.brand">
+            <field name="name">JUVE</field>
+            <field name="token">f8d83b971a5a271a860042b7aaafebb3871a2eead509c524a81a300ef3cee84b40bd3fdb136c49a7bd5c282415024186</field>
+        </record>
+        <record id="vta_brand_kamaz" model="vta.vehicle.brand">
+            <field name="name">KAMAZ</field>
+            <field name="token">a5d5f4cecf0fcf7aaeea90e11654cc00f2ff513f49a47cbac953e226c6c1de3a42c374aedc8c8aa52093eb5f501d769b</field>
+        </record>
+        <record id="vta_brand_kawasaki" model="vta.vehicle.brand">
+            <field name="name">KAWASAKI</field>
+            <field name="token">d3c760cb147df18221e3ab9a68c65bfe3000dad3e86494331f5c70c7b90e9bdd191be4b788e21e6cb97e2446e8e67992</field>
+        </record>
+        <record id="vta_brand_kawuasuki" model="vta.vehicle.brand">
+            <field name="name">KAWUASUKI</field>
+            <field name="token">c0203718390b5d72c85a8466f7b349046f20dcef524bf1f99cda1f2b3be1ffa9845a41351abc6db65284f0ef27749786</field>
+        </record>
+        <record id="vta_brand_keeway" model="vta.vehicle.brand">
+            <field name="name">KEEWAY</field>
+            <field name="token">dfa8d32fad444a4d09ffb0452b7a3440d782029b59cc657a1515f572bfc01863ce9feb9f6161a017491ee773395b4ee1</field>
+        </record>
+        <record id="vta_brand_kenworth" model="vta.vehicle.brand">
+            <field name="name">KENWORTH</field>
+            <field name="token">f3848e8583ec00aa567dda3bed6c045a4dd67c8e798690d9f02ab1d36e3eafcf1f069ee5b036341ef22b62872e447415</field>
+        </record>
+        <record id="vta_brand_kia" model="vta.vehicle.brand">
+            <field name="name">KIA</field>
+            <field name="token">c2e7ac2ebe02884df3029da3ece80cb5d91dd32bdc113b3cdceac415897729c28f889e81c379ed89dc56628f9d4a29ea</field>
+        </record>
+        <record id="vta_brand_koraca" model="vta.vehicle.brand">
+            <field name="name">KORACA</field>
+            <field name="token">cce968fa97730a56d54897f5ec62f773c80f56c057719996696ea28e5447044b4b9680481b37b40be49f55a7a1629f56</field>
+        </record>
+        <record id="vta_brand_ktc" model="vta.vehicle.brand">
+            <field name="name">KTC</field>
+            <field name="token">1cc6de33a77c18827920de2f8b43da9677701551aa644884686684faa0ae6d2d23477a3586445135a117157637dc5887</field>
+        </record>
+        <record id="vta_brand_ktm" model="vta.vehicle.brand">
+            <field name="name">KTM</field>
+            <field name="token">4d8ce380b3d09238322c4d97a88c8f060d8515f5295ddf1b2faf2884b8a2a492a52edb2429db3ad48cbabf650a478500</field>
+        </record>
+        <record id="vta_brand_kymco" model="vta.vehicle.brand">
+            <field name="name">KYMCO</field>
+            <field name="token">62307fb2fe1963e32ed10da9149be24d9c4bb815ceb78c6668cdc5cc4949e7e888d72324449a93a26a0cdd8ac18b1159</field>
+        </record>
+        <record id="vta_brand_kyoto" model="vta.vehicle.brand">
+            <field name="name">KYOTO</field>
+            <field name="token">ad82d7134a1a041a2d91001e8706410d4f21683cf0df43ee98f5516e0da57710f7e68de7fd792fd64595bddb044d314c</field>
+        </record>
+        <record id="vta_brand_lada" model="vta.vehicle.brand">
+            <field name="name">LADA</field>
+            <field name="token">ea81762d7bb1ddea113ca7f22bf7f1894b27a1f68860f699b8ed8e7a3ccd4568b463627a8d8d75960d6dbb0585dfdabc</field>
+        </record>
+        <record id="vta_brand_land_rover" model="vta.vehicle.brand">
+            <field name="name">LAND ROVER</field>
+            <field name="token">c9671165a65f20aa629d79ccfa0810caff585eb4a462bac99626ef2277ae73c0d457e1c2b562bc7c3d738a03198ce6d1</field>
+        </record>
+        <record id="vta_brand_landolfo" model="vta.vehicle.brand">
+            <field name="name">LANDOLFO</field>
+            <field name="token">675876da7e470183292c759aac044db93dfbfce6b8250ae4d57d701b694b9edb3a418d6df438cd0eec7653019be75517</field>
+        </record>
+        <record id="vta_brand_laval" model="vta.vehicle.brand">
+            <field name="name">LAVAL</field>
+            <field name="token">3eafd28590962a55d96883998716ba9db9fe10efccb810d80afc9c2aca9f336c290f976f152f49b2695e0b9b3786f33a</field>
+        </record>
+        <record id="vta_brand_lexus" model="vta.vehicle.brand">
+            <field name="name">LEXUS</field>
+            <field name="token">a26fac63dcfb770833585f83791b8df2306140d51b12b6e644a08b4a13200b901e5af40182fa6f06743e0d370486bbac</field>
+        </record>
+        <record id="vta_brand_lh300t-b" model="vta.vehicle.brand">
+            <field name="name">LH300T-B</field>
+            <field name="token">a09bcae107bc46819c858cb8cfb50212e6523d27b49ccb180563bc36609841d58afb65de186422b9f1e8e66c6f6581b3</field>
+        </record>
+        <record id="vta_brand_lifan" model="vta.vehicle.brand">
+            <field name="name">LIFAN</field>
+            <field name="token">6b5a48888bb5e3f4c2416a7cacd04772df1072a864672e2817f497dea54f051db50d0280ee2350ae7d84bb4147d716d2</field>
+        </record>
+        <record id="vta_brand_lincoln" model="vta.vehicle.brand">
+            <field name="name">LINCOLN</field>
+            <field name="token">be6cd7a5c1b8eefbe08a6356c2dea8b1619a37005a6f04b02f6c73bc331ae0f7d6c63e0768f0f498ca600677f4c123c2</field>
+        </record>
+        <record id="vta_brand_linhai" model="vta.vehicle.brand">
+            <field name="name">LINHAI</field>
+            <field name="token">054c8b85ac9fe2e1addf9274865243f12d51a8d2a389d0b2376b0c9f83baccb55b60bfe08d79b0a6f178cf260e3006c1</field>
+        </record>
+        <record id="vta_brand_lml" model="vta.vehicle.brand">
+            <field name="name">LML</field>
+            <field name="token">663568bb84aec122f47397a87240394bfbb102e8c491cde03e4313347e51fc260856998d1c575cf047744f9b0269d617</field>
+        </record>
+        <record id="vta_brand_loncin" model="vta.vehicle.brand">
+            <field name="name">LONCIN</field>
+            <field name="token">b74b4c0f433150ace46367b9bb041c87a92400d99e542161276470a53979a7961484480a587ed07b4c0881bf194c90bc</field>
+        </record>
+        <record id="vta_brand_luberowi" model="vta.vehicle.brand">
+            <field name="name">LUBEROWI</field>
+            <field name="token">d94c67bd406db06f1307a7958a65e78498a9a8c2ecdbd6707e8c809f0e39d2c21463653c932fd5bd287aa0fb3e90b478</field>
+        </record>
+        <record id="vta_brand_mack" model="vta.vehicle.brand">
+            <field name="name">MACK</field>
+            <field name="token">8e10c02c12da907f535ffb20a4d9f3af9978352d23d44b3322e05e9ef7cd7682caa229efcc811196217003b4ee10acef</field>
+        </record>
+        <record id="vta_brand_manaure" model="vta.vehicle.brand">
+            <field name="name">MANAURE</field>
+            <field name="token">1c76b5847795461e2749cfc5c6d9a1103ee37068b86d250aac8620b0eb82f3984c16fd0f1cdaa16a4744a59b6bdb44ea</field>
+        </record>
+        <record id="vta_brand_marcopolo" model="vta.vehicle.brand">
+            <field name="name">MARCOPOLO</field>
+            <field name="token">6e88a2a6c90498ad5da08f9b32e7f4781f12183fb301b88095dfd6b669c7beac0044117d5b44b62107b710797a7cda6c</field>
+        </record>
+        <record id="vta_brand_massey_fergunson" model="vta.vehicle.brand">
+            <field name="name">MASSEY FERGUNSON</field>
+            <field name="token">e20abe725bcc3b2414c76b2e6ad74c1b24978f26410fa3ab631375ba97ab8fca2e42845afa239e11d43ae3c57c15da62</field>
+        </record>
+        <record id="vta_brand_mastro" model="vta.vehicle.brand">
+            <field name="name">MASTRO</field>
+            <field name="token">389d0ee55c29bfe2942f36e816ec00e0a3c9f64c0b5890cb9c0c92d52643825c7d62f6b28e07530371680ec713f89701</field>
+        </record>
+        <record id="vta_brand_max_motor" model="vta.vehicle.brand">
+            <field name="name">MAX MOTOR</field>
+            <field name="token">b7595425c6fbe770d366a751fd0661a193e7a8108763cba1ab4ecc079d5ecf7829fad55f093ae69b958ec0033f2790d3</field>
+        </record>
+        <record id="vta_brand_maxy_plus" model="vta.vehicle.brand">
+            <field name="name">MAXY PLUS</field>
+            <field name="token">8784abb09902d2fa616a7fcc1babffd0f15e105cc5c26ba740d51917816e00e6c9cc6fa37119b9a83d69b7f0fd71ff58</field>
+        </record>
+        <record id="vta_brand_maxys" model="vta.vehicle.brand">
+            <field name="name">MAXYS</field>
+            <field name="token">b807864f1dd55c7a3e419a7ece2cd116da66129d434cb72a6347b9652ded61d5e3770ddc80393fb903843ffa3dbece29</field>
+        </record>
+        <record id="vta_brand_maz" model="vta.vehicle.brand">
+            <field name="name">MAZ</field>
+            <field name="token">0855944116c6685ede54a8cfb1634c807c1c390225532517a26c4deb96b0e2d8d3af961e9757cffd14b9757603851156</field>
+        </record>
+        <record id="vta_brand_mazda" model="vta.vehicle.brand">
+            <field name="name">MAZDA</field>
+            <field name="token">94e5f074c6914ae4f31a210f16532778ada5a76cf635fde9c3aba4f5fa32fa75a673cfc796a7e02cd671c8e80f79e23d</field>
+        </record>
+        <record id="vta_brand_mazven" model="vta.vehicle.brand">
+            <field name="name">MAZVEN</field>
+            <field name="token">9b7466d3d80005b594b85a6ba7f0b9d3168ee8bdd63840d43c3e3209d8650bc21cfe4f71dc65428fd8695eb3af0d7be1</field>
+        </record>
+        <record id="vta_brand_md" model="vta.vehicle.brand">
+            <field name="name">MD</field>
+            <field name="token">626f499b912358a3040aa92960bc63cf4536f976c5f8166f6c276318fcc54f5ffe6574faf662727e0ceb735485698653</field>
+        </record>
+        <record id="vta_brand_md_haojin" model="vta.vehicle.brand">
+            <field name="name">MD HAOJIN</field>
+            <field name="token">ec49e303eaf8f8d23e2d368bebabfe7d345aed26c687bc0728c0f751d58e8af5b017db683adb955e7b5362729ba2b815</field>
+        </record>
+        <record id="vta_brand_mercedes_benz" model="vta.vehicle.brand">
+            <field name="name">MERCEDES BENZ</field>
+            <field name="token">6db324e5a6bbd30d6bbb8b6436da751859f8aae58c55d7ab308f73593f724036e5786f8d174e1b57dd28b9a806e84f55</field>
+        </record>
+        <record id="vta_brand_mercury" model="vta.vehicle.brand">
+            <field name="name">MERCURY</field>
+            <field name="token">09e6dbd2b4c1348710750731db6f2fe0a0c6be0a410ea8054ac19318fe35da3cff4ff8a1963694d2114aa42964b65a9d</field>
+        </record>
+        <record id="vta_brand_miller" model="vta.vehicle.brand">
+            <field name="name">MILLER</field>
+            <field name="token">48bc64906136745ecdd166b2a2c3d5d1dcc37a9dee14d33488f1d0ab512c4818889ef01aab74b0d8c4de125b07af5beb</field>
+        </record>
+        <record id="vta_brand_mini" model="vta.vehicle.brand">
+            <field name="name">MINI</field>
+            <field name="token">688201986cfe787d56d2a962c514b1410dc28a0c4838ceb7736cb18065233fa73e1cfb67c12c8dfbf1ec92f5f49bf6c3</field>
+        </record>
+        <record id="vta_brand_mitsubishi" model="vta.vehicle.brand">
+            <field name="name">MITSUBISHI</field>
+            <field name="token">c6c37840a201e517f2524e499d6a98c508d5ff11107e48169f46f7f03b1ecf2d06545c794d88ec7001b6231bd170786c</field>
+        </record>
+        <record id="vta_brand_moke" model="vta.vehicle.brand">
+            <field name="name">MOKE</field>
+            <field name="token">e3d4feb9736526402b7344d3d112adf1eb3b0007a75755049a4e36158edb0f881efec9da017c05359cf80c9a05292ee7</field>
+        </record>
+        <record id="vta_brand_moto_tuning" model="vta.vehicle.brand">
+            <field name="name">MOTO TUNING</field>
+            <field name="token">5fa3f4d5bfb7bfd43204ee482851e0220ecc4f5b94bf614a45d31d7072ba9137c216495f612089a6dac08be64e8d16a2</field>
+        </record>
+        <record id="vta_brand_motomarket" model="vta.vehicle.brand">
+            <field name="name">MOTOMARKET</field>
+            <field name="token">1b108aebd407caaa1aaa86bd889e87e914cb7397de4d15bb534857b94ae8e0d7a1d7ba13a767483fddb3f0a66f11501a</field>
+        </record>
+        <record id="vta_brand_motostar_de_vzla" model="vta.vehicle.brand">
+            <field name="name">MOTOSTAR DE VZLA.</field>
+            <field name="token">d24eeb88f1bc84e82b1beb1e3fe22b9f5fb61f7d7cc6a661ee35f6eeea9b5119bf036c0f03362430d44a91f8f665c8d5</field>
+        </record>
+        <record id="vta_brand_nacional" model="vta.vehicle.brand">
+            <field name="name">NACIONAL</field>
+            <field name="token">8874dcd372750e803159b9c49890766feb483f215921122bdd6dc5d22aa038564708ee9278f2f2298434d2f324d72d10</field>
+        </record>
+        <record id="vta_brand_naveira" model="vta.vehicle.brand">
+            <field name="name">NAVEIRA</field>
+            <field name="token">b2e7a20aa469c551599a7274cecb6945da3dfb141c61851d44f50f5be093603359f12d832af871e1c613a271dc913b7a</field>
+        </record>
+        <record id="vta_brand_new_holland" model="vta.vehicle.brand">
+            <field name="name">NEW HOLLAND</field>
+            <field name="token">9e9bef4966f00906f190bc33dca2ec1f79ff467bf64b17d9cb24fd36593873f80fa1d1d5b021b7c934766ecfd2e98c53</field>
+        </record>
+        <record id="vta_brand_new_jaguar" model="vta.vehicle.brand">
+            <field name="name">NEW JAGUAR</field>
+            <field name="token">b51a65c4beef34a1b4684f9801545f79a58d15b661b648680614a50f18707a1edb5377cfcca992e9956185a2bc1c0c8a</field>
+        </record>
+        <record id="vta_brand_nissan" model="vta.vehicle.brand">
+            <field name="name">NISSAN</field>
+            <field name="token">94c9b020a5973fb3bf32f7aab638505af2bccabbee2322939ec4f8978447c8a27484a2ee4b139ad5852d222c3e6bd872</field>
+        </record>
+        <record id="vta_brand_okio" model="vta.vehicle.brand">
+            <field name="name">OKIO</field>
+            <field name="token">d54c34c49b4417d0ba9d5d0cea8f5818e495ab43f05f44604582add5fc6c06d080058e074cc784adac87d5c901101f59</field>
+        </record>
+        <record id="vta_brand_oldsmobile" model="vta.vehicle.brand">
+            <field name="name">OLDSMOBILE</field>
+            <field name="token">f63c96d52af30bf431e3d6c21755a7ff3ae1b25606c7f391c4dfe4b1bdecda06922459538fe46dd1aaea03e904737d9c</field>
+        </record>
+        <record id="vta_brand_opel" model="vta.vehicle.brand">
+            <field name="name">OPEL</field>
+            <field name="token">356586b611505ee472cea82f2d3a9b75a5097a0a299ef459c14b59f3e0e4d987ba13df387171322bcf626072089f193f</field>
+        </record>
+        <record id="vta_brand_orinoco" model="vta.vehicle.brand">
+            <field name="name">ORINOCO</field>
+            <field name="token">88995d5aff9dcc921819f8c1887c8b563627657a5c98713a36cfd61c38416a449b831b70ec210800293e29a9550f7c57</field>
+        </record>
+        <record id="vta_brand_pantera" model="vta.vehicle.brand">
+            <field name="name">PANTERA</field>
+            <field name="token">a35233a9ac6bc1cc6d9221d49f8aefac1fe84eecc1482424f9826da7df36556f4fca60d1f63b61daf3846634f91e8cc6</field>
+        </record>
+        <record id="vta_brand_pegaso" model="vta.vehicle.brand">
+            <field name="name">PEGASO</field>
+            <field name="token">35d6deac506a820a1fa46e59d61028eded6148cc31a8d56c5c944ec77cb387c25761f44b9de89a13dee4f80b7861c3a4</field>
+        </record>
+        <record id="vta_brand_peter_bilt" model="vta.vehicle.brand">
+            <field name="name">PETER BILT</field>
+            <field name="token">bc25289124f58764f399b849910a260f56b97ca752478f6a142d40dd03abf4b251dbd0b2a246d0e41a15cda0e9a26869</field>
+        </record>
+        <record id="vta_brand_peugeot" model="vta.vehicle.brand">
+            <field name="name">PEUGEOT</field>
+            <field name="token">8618a79b2566fb89ffd1d55839af97e377a205c118d292f881ab6fc32b38328f7870855574a80c220cd76c2e9a7f2b8b</field>
+        </record>
+        <record id="vta_brand_piaggio" model="vta.vehicle.brand">
+            <field name="name">PIAGGIO</field>
+            <field name="token">8bcf5f0120417103cb00710405e21456172b4b2d835ba50ad409782ca1d170edbd4659fe6d80c773196998959ae91d5b</field>
+        </record>
+        <record id="vta_brand_plymouth" model="vta.vehicle.brand">
+            <field name="name">PLYMOUTH</field>
+            <field name="token">d05b6a9a3de7b90f76f615cdf8908e010fe75a81f80a511a8b21d80442c102965008dc94f946465334ccf8b76a66681d</field>
+        </record>
+        <record id="vta_brand_pontiac" model="vta.vehicle.brand">
+            <field name="name">PONTIAC</field>
+            <field name="token">4a56cbe52031e6b16b2acf91a6836697007506f0374fe461d9021522398bf16c141b23d50129dd5c7bcdee4bcc1fedb3</field>
+        </record>
+        <record id="vta_brand_porsche" model="vta.vehicle.brand">
+            <field name="name">PORSCHE</field>
+            <field name="token">edf0b0bde19613fba4fcc87685d3bacac76ae0469f8c8fd08d9d77003d71293330df8eac0556783276cc8b46053ec871</field>
+        </record>
+        <record id="vta_brand_pumax" model="vta.vehicle.brand">
+            <field name="name">PUMAX</field>
+            <field name="token">7a92c36a5795cfd8b2338ba4849699a326631f3d2d050da662432f66507245dc81e3911a7a209f94deafbd51d96f10b3</field>
+        </record>
+        <record id="vta_brand_qingqi" model="vta.vehicle.brand">
+            <field name="name">QINGQI</field>
+            <field name="token">3d7032f11f7f6a24d960acd19ae825398b66d34c8ff4aef2efaf4b07ae6962ada1e89dda60c3c8a7667c379d25403477</field>
+        </record>
+        <record id="vta_brand_qipai" model="vta.vehicle.brand">
+            <field name="name">QIPAI</field>
+            <field name="token">e410c5bf07e149ba4ea2f363c97c17d999971c8f5d38e266027f396a187a9c801d98a8fe6075f78e70c7a43f3b01869c</field>
+        </record>
+        <record id="vta_brand_rambler" model="vta.vehicle.brand">
+            <field name="name">RAMBLER</field>
+            <field name="token">6af6d18ab0fdecbbdc2f277d69e455dcb873e9671bb449eb5af400a5a9357d44725cee512ff90c8af66390bc1cc61163</field>
+        </record>
+        <record id="vta_brand_randon" model="vta.vehicle.brand">
+            <field name="name">RANDON</field>
+            <field name="token">3ddd13bf388d303bfea0a7fa964bd76efcacd7298cec119a45c0a5d2eb90a799315c3638d45e1c2d67dd6581e7cc1402</field>
+        </record>
+        <record id="vta_brand_remolques_dogui" model="vta.vehicle.brand">
+            <field name="name">REMOLQUES DOGUI</field>
+            <field name="token">33987f5beaf445a02eb79658fe82bbdbcb22f375099bb1cc15fca42f60c0070e637f9c91796e7da93a50ff1a8661c1f7</field>
+        </record>
+        <record id="vta_brand_remolques_kremezis" model="vta.vehicle.brand">
+            <field name="name">REMOLQUES KREMEZIS</field>
+            <field name="token">0390b1bdb8a6f4d25712fb98cdce5289e37e4a1fc6f15bfe8a28d4665b8b63a214bb88de2a589856093717b04576f6da</field>
+        </record>
+        <record id="vta_brand_remolques_wal" model="vta.vehicle.brand">
+            <field name="name">REMOLQUES WAL</field>
+            <field name="token">2829ba77915610f95be57f282f7549cd5d558642eab815dbce5e40b4d5f54b7920d066c3a77cdb1f28849f7e3767dacd</field>
+        </record>
+        <record id="vta_brand_remyveca" model="vta.vehicle.brand">
+            <field name="name">REMYVECA</field>
+            <field name="token">205050cbb1ef8895573fa7dc555b25caa26b239d43a5c37eeab836d4d6e2646198071fb60430da4a9abae48dfbd771e6</field>
+        </record>
+        <record id="vta_brand_renault" model="vta.vehicle.brand">
+            <field name="name">RENAULT</field>
+            <field name="token">537878a03b548cb0860cb755ab30d415b54a13e7c9459224256e5e699f4971814dacbd2704e8f0373341ea75b02d0d7e</field>
+        </record>
+        <record id="vta_brand_reo" model="vta.vehicle.brand">
+            <field name="name">REO</field>
+            <field name="token">abf3d32901c067c22028c1f9e4807cca2f08c4b2cf1d52cdaeaf0781805d9758487cd8dc1c1c3a72d98d8209635c1744</field>
+        </record>
+        <record id="vta_brand_retoó" model="vta.vehicle.brand">
+            <field name="name">RETOÓ</field>
+            <field name="token">e8e7a3e6876e03827bc4b98def97384be7c5daf1b12ac2d4c2728d545f374b42a08ff8e8fee4cce58e537219ccef5967</field>
+        </record>
+        <record id="vta_brand_rio" model="vta.vehicle.brand">
+            <field name="name">RIO</field>
+            <field name="token">e9454148b8211b8933f329e413306ee5fed738d5d3e37a48fbab2b5fe5531fc5694bc26cb46c13ad108ff8beab08c0c1</field>
+        </record>
+        <record id="vta_brand_roin_ca" model="vta.vehicle.brand">
+            <field name="name">ROIN CA</field>
+            <field name="token">756806f6a776bc6a414c41296b9b6afe3beea2b8f83a6fa6e72ae38e6bfe325e200252b916a2d8669f6ec4581937c3af</field>
+        </record>
+        <record id="vta_brand_rombauca" model="vta.vehicle.brand">
+            <field name="name">ROMBAUCA</field>
+            <field name="token">0cb1c272238bfebe5527b8b0bce81d0f04de231f37d8a2195a8ed0199caed0ebe0672281a3d6a17baf6d9b33718959b6</field>
+        </record>
+        <record id="vta_brand_rover" model="vta.vehicle.brand">
+            <field name="name">ROVER</field>
+            <field name="token">f5f6dd06bee9be555d3d9937913e6b36e56b8d9afec13fd7bf5fda8b41f97b9f97c368ccfde93d596c4918093fb03e53</field>
+        </record>
+        <record id="vta_brand_rozo" model="vta.vehicle.brand">
+            <field name="name">ROZO</field>
+            <field name="token">0c6440df824754b248bd85afcaa54129bce87dbcf3be3c107368dcc74195f207949486b69e6fdae981283c5693402117</field>
+        </record>
+        <record id="vta_brand_sacin" model="vta.vehicle.brand">
+            <field name="name">SACIN</field>
+            <field name="token">2e43b77ec35651bdf37efe7851cf4883f3ae7bd4b7f3465dd287a709453b7cea6e459802af9518465933bab53b4e4b37</field>
+        </record>
+        <record id="vta_brand_saic" model="vta.vehicle.brand">
+            <field name="name">SAIC</field>
+            <field name="token">4857134b80dac1a0d5a611f9139a36a3dd404eb3f10000d5817631fda5a407ac8f15292dd8015c4094cc1f1280530687</field>
+        </record>
+        <record id="vta_brand_saic_wuling" model="vta.vehicle.brand">
+            <field name="name">SAIC WULING</field>
+            <field name="token">d82f5ca2b642e668051d8b21e918d4e9fc45c2ec44a683563ed2802e185572444abbd95768bb7d433470dabef8fb8c7c</field>
+        </record>
+        <record id="vta_brand_sany" model="vta.vehicle.brand">
+            <field name="name">SANY</field>
+            <field name="token">3eeecce80225eb0a3fb27ea036c6173b1d94e1933db5649554d37537cdd1e851c56dfc6775225877919b9b019270e18c</field>
+        </record>
+        <record id="vta_brand_scania" model="vta.vehicle.brand">
+            <field name="name">SCANIA</field>
+            <field name="token">27e98dff637096d93fafa78ba6e314c9e2a5822ef66af8c203c69ff2eebf870f8ab7484c491e4953cbe452a583bfe2e9</field>
+        </record>
+        <record id="vta_brand_seat" model="vta.vehicle.brand">
+            <field name="name">SEAT</field>
+            <field name="token">3101e39fa57dfc4cc5bc7f00a0444ee3ff0b1ee0a6b88850c6242c22ec2fd3e8aa9c161319689e51ad1ed6a9c06838cc</field>
+        </record>
+        <record id="vta_brand_senke" model="vta.vehicle.brand">
+            <field name="name">SENKE</field>
+            <field name="token">95c7cbc25bd2856a36ef031498e134849b09f7fcd7751bb171263bdca6b6ad320c9302de0b653db39bbefa442bc1bd1d</field>
+        </record>
+        <record id="vta_brand_sergomel" model="vta.vehicle.brand">
+            <field name="name">SERGOMEL</field>
+            <field name="token">a8dd854a8eb7adbff4ffe8ac9b7fd274293d79ad56d348477f6d253df9226bdfcc6cb982c036035cd49276820f28045a</field>
+        </record>
+        <record id="vta_brand_serleca" model="vta.vehicle.brand">
+            <field name="name">SERLECA</field>
+            <field name="token">5071a26e092e16b9098cc0697f66988c2de926c42db51452f74a88bd1e302ed662fdde7e3a14433b16d40cd1b6b2d1a5</field>
+        </record>
+        <record id="vta_brand_servicar" model="vta.vehicle.brand">
+            <field name="name">SERVICAR</field>
+            <field name="token">9d07c2e5e871853b82360bbee4e80feae1ba520a32abc04d642b6d967ea71eed8b28f056c9747c1604ecfea6912374fa</field>
+        </record>
+        <record id="vta_brand_shuguang" model="vta.vehicle.brand">
+            <field name="name">SHUGUANG</field>
+            <field name="token">ce30789ccb16b75fb51107be760a65b11adc41415c8eea0c97806d064197adbfac9efcc3ed8a0127071600f777aca47a</field>
+        </record>
+        <record id="vta_brand_singlia" model="vta.vehicle.brand">
+            <field name="name">SINGLIA</field>
+            <field name="token">692d457a666b970b34bfc7688c75ecba8eb15562130b8db2327f391f1ce47e3b8efc0aab6234d639cfb36f0863ffbe05</field>
+        </record>
+        <record id="vta_brand_sinotruk" model="vta.vehicle.brand">
+            <field name="name">SINOTRUK</field>
+            <field name="token">be9359a7dcf8f74ade3a6da8a584974f85b86c4d3bbb83cf944cbf7b4e47d4bfcf3039f198e95d3e25aa2107a5f81a03</field>
+        </record>
+        <record id="vta_brand_skoda" model="vta.vehicle.brand">
+            <field name="name">SKODA</field>
+            <field name="token">b9459c823b7545c542d6c782822fa93331b20fbe83ea0dcab2a6cd65059583bc5f27e085ce3ec410978d4136a9a311f8</field>
+        </record>
+        <record id="vta_brand_skygo" model="vta.vehicle.brand">
+            <field name="name">SKYGO</field>
+            <field name="token">7110b27955fbe23394da9716da4891aecce1da95c7316d280f796462a352f61a8240bf5c500c5cf4c346f5949983f379</field>
+        </record>
+        <record id="vta_brand_spazzio" model="vta.vehicle.brand">
+            <field name="name">SPAZZIO</field>
+            <field name="token">318d14009b807e129825681ae1f0dbf1b96762aae39d25422eae7e2aa14b2086ebf6e62dc3b607554f26e915281a296d</field>
+        </record>
+        <record id="vta_brand_ssangyong" model="vta.vehicle.brand">
+            <field name="name">SSANGYONG</field>
+            <field name="token">141f547f2235f3c9f1c6256cef7657aebbdd644811efc0e27e8d65cdbe753928780d2b6b897813fe8bbfc380255c4a63</field>
+        </record>
+        <record id="vta_brand_star" model="vta.vehicle.brand">
+            <field name="name">STAR</field>
+            <field name="token">53bc6245e39a060464359ac798a1bedf203feb4aa4f853b0167bcb3dd6ca83227a5c741abf509245b53ae77ec5d4cf13</field>
+        </record>
+        <record id="vta_brand_steyr" model="vta.vehicle.brand">
+            <field name="name">STEYR</field>
+            <field name="token">467defa278e8663fadc65728d4639989e5b0f63de8a4c0173262fed7bd0d012d2a4d7f54b610f4288c1e4a86d036ae2b</field>
+        </record>
+        <record id="vta_brand_stri" model="vta.vehicle.brand">
+            <field name="name">STRI</field>
+            <field name="token">9c8e12b3a18697abd71db90b66479820b707f7644307b504f5e903d37834a5c5630d2047f0dc9663cea918e90dd20b11</field>
+        </record>
+        <record id="vta_brand_strick" model="vta.vehicle.brand">
+            <field name="name">STRICK</field>
+            <field name="token">80c679030b2551aa3b52550fbc85933ab28dde52306dc8b51e4a2fdbbb82d4d853029ba9541692b50a2919b8f01a0f21</field>
+        </record>
+        <record id="vta_brand_subaru" model="vta.vehicle.brand">
+            <field name="name">SUBARU</field>
+            <field name="token">57a1789265e638287eb7aaf46938b115c2e044cd1f4f689f48f1b5dd480bdb28ab38f220583a8fe33188426e0f6e166a</field>
+        </record>
+        <record id="vta_brand_suescun" model="vta.vehicle.brand">
+            <field name="name">SUESCUN</field>
+            <field name="token">0500a8b5df9bdf01ef11fdeca886baccf05fac210f8759f23e9da06eefc857ce3f21a09188e9962c3af56ac08e344c34</field>
+        </record>
+        <record id="vta_brand_sukida" model="vta.vehicle.brand">
+            <field name="name">SUKIDA</field>
+            <field name="token">876e9deba0344c31abb3f44924e748795ced803e741667d61759dd8c6547feb02e11f6981e6602b7a226a1a97be6ed1b</field>
+        </record>
+        <record id="vta_brand_sumo" model="vta.vehicle.brand">
+            <field name="name">SUMO</field>
+            <field name="token">7d5d4323b79648b3068d2e624e34e3337f3c6baa538feee7461df407e426c3de4f73041903695526fb4b8175c097f70a</field>
+        </record>
+        <record id="vta_brand_suzuki" model="vta.vehicle.brand">
+            <field name="name">SUZUKI</field>
+            <field name="token">f3bc4f590ed43457da3ad47225cf3fce47539d23a3597200d3f1d964226d32c49c980c3e499a423b10716624cffb64c2</field>
+        </record>
+        <record id="vta_brand_taller_eulin_e_hijos,_ca" model="vta.vehicle.brand">
+            <field name="name">TALLER EULIN E HIJOS, CA</field>
+            <field name="token">f73815f44289f8b099b6c40909df06b5a38bbd8ebccb77733ad25104ee1dc3968fe356624d141a6437bd9c798094ab52</field>
+        </record>
+        <record id="vta_brand_taller_valero" model="vta.vehicle.brand">
+            <field name="name">TALLER VALERO</field>
+            <field name="token">246e073fdd6c91aa48f6d2bd6149b3e0306393c6cd724915e846c5e80a7f10ee0f19215991d87d485f14451167868232</field>
+        </record>
+        <record id="vta_brand_tamelmeca" model="vta.vehicle.brand">
+            <field name="name">TAMELMECA</field>
+            <field name="token">25cde7ffd8d9f86935f1bfbd3d2efdf1ac185f36d73ef07c48cfdaaa91fc2beefb54fac7ff2c15290a86b172356d840d</field>
+        </record>
+        <record id="vta_brand_tamoi" model="vta.vehicle.brand">
+            <field name="name">TAMOI</field>
+            <field name="token">2de62e3fbfa18bcfe06e8719bbfe3861105e5d06c18c8a77742e42a1f21c520bfc01e7957f3b0c90d77f110e11261ea4</field>
+        </record>
+        <record id="vta_brand_tasca" model="vta.vehicle.brand">
+            <field name="name">TASCA</field>
+            <field name="token">57c0bd580d67ed999fcd29a3175b391c449ea7bfbc8f103ada7290fe32e64ae7945077de521fd2a784191a2ef4866256</field>
+        </record>
+        <record id="vta_brand_tata" model="vta.vehicle.brand">
+            <field name="name">TATA</field>
+            <field name="token">228da85c2d2eb4a320d9998834b8d85931ca5d37505d83ec765c91c76d2f5723c2b320ba58c9fd0c667ad5797ed0a0cf</field>
+        </record>
+        <record id="vta_brand_titan" model="vta.vehicle.brand">
+            <field name="name">TITAN</field>
+            <field name="token">57e1dea82a372b4a1211e7959fec5040139fd83b9ed3e322a1baef30144cf12a8eaeb8230b0cc043b0826eadc919c474</field>
+        </record>
+        <record id="vta_brand_tiuna" model="vta.vehicle.brand">
+            <field name="name">TIUNA</field>
+            <field name="token">fb4f00c506e43a449af4463e7801bbe5aae2cf0d9ad4cb6c305769dce2633e349771e1abfccd4f55ece97d4c8e70fb60</field>
+        </record>
+        <record id="vta_brand_topaz" model="vta.vehicle.brand">
+            <field name="name">TOPAZ</field>
+            <field name="token">d49a5bfd809e7f72701e970539d9f4ae7ee46c20468ef579ec4b435b88c2d2c7bad39bce6de5080d0a1302abff0ae1c6</field>
+        </record>
+        <record id="vta_brand_toyota" model="vta.vehicle.brand">
+            <field name="name">TOYOTA</field>
+            <field name="token">3f056a0290923d76e81d428ec5833032832f13789e80f1e8acfaf6f16eda690ce392ae39ccb7d53dacda6f9f5d1821f0</field>
+        </record>
+        <record id="vta_brand_transp_y_mq_hnos_jr" model="vta.vehicle.brand">
+            <field name="name">TRANSP. Y MQ HNOS.JR</field>
+            <field name="token">901240947977fb9de121fe41b97b3c87b59673520963a76682f6b450966a79c978ebdab4846b9926286334316451a1f3</field>
+        </record>
+        <record id="vta_brand_traylers" model="vta.vehicle.brand">
+            <field name="name">TRAYLERS</field>
+            <field name="token">0cba83f790c360702c887f3ef8d7119f209dd5db1cd5159d4a4e35d7630e192b83e18c0063648691acbfc4ac869d273c</field>
+        </record>
+        <record id="vta_brand_triumph" model="vta.vehicle.brand">
+            <field name="name">TRIUMPH</field>
+            <field name="token">68dfb9ec8eac5cedfbb8d4243b0eeaf1c5c1e3ddf3ac0d19cb2f8e7a615ee03c9a188c2c62acdb6c48f1ed1121f3b491</field>
+        </record>
+        <record id="vta_brand_ts" model="vta.vehicle.brand">
+            <field name="name">TS</field>
+            <field name="token">08cb140b60818599414384da09f1dd73f93fbdcdf94bf0b39e79ff7cb625ea851b8f793bc8e022c943637f9bdfcc6ac0</field>
+        </record>
+        <record id="vta_brand_tuning" model="vta.vehicle.brand">
+            <field name="name">TUNING</field>
+            <field name="token">f81cf42d0bbc74528f1a5fee5bff8a689b3526c59f34f01bbc4ef326a9412c62cf28041b06d85784804815c4d0ab8e4c</field>
+        </record>
+        <record id="vta_brand_tytal" model="vta.vehicle.brand">
+            <field name="name">TYTAL</field>
+            <field name="token">7cd8b513d350228fe4fe4747a62633911f3b189d9208d620c49c9919d3c7bab913b27d38a25bf86e52610b0c42bccb21</field>
+        </record>
+        <record id="vta_brand_um" model="vta.vehicle.brand">
+            <field name="name">UM</field>
+            <field name="token">2de1cb2c61bc4183ba859334a8d59c30a2188eed974837e8f4c85e6034c4d7e1d20adceaf2368e9ffcbbbd1318e6b8a6</field>
+        </record>
+        <record id="vta_brand_unico" model="vta.vehicle.brand">
+            <field name="name">UNICO</field>
+            <field name="token">2ce7724c9bc4264a83f1c5a73ae696c54605817d364fc8985e427eafa563c0fd525421a026a07f74dfec5ad4e70ddff3</field>
+        </record>
+        <record id="vta_brand_united_motors" model="vta.vehicle.brand">
+            <field name="name">UNITED MOTORS</field>
+            <field name="token">13e654325a83825460e1c46d877b607497668761ba8b60046c49d40088e876ee28c0fb68fdad6a2c3f1d6333e308b108</field>
+        </record>
+        <record id="vta_brand_vanguard" model="vta.vehicle.brand">
+            <field name="name">VANGUARD</field>
+            <field name="token">50fab4714ccd1e7b24b9191091a70c38bd8cb9a0b260449f69bbb2fa1606553ea806d4858d701b6620797c181a322783</field>
+        </record>
+        <record id="vta_brand_veloce" model="vta.vehicle.brand">
+            <field name="name">VELOCE</field>
+            <field name="token">b1545b899b065620d90f326ed6a5a84d65bf8b9344096b89ce3d6a33d0279c5f044bf7303bb4577132c173bffaf73508</field>
+        </record>
+        <record id="vta_brand_venchi" model="vta.vehicle.brand">
+            <field name="name">VENCHI</field>
+            <field name="token">65d1a22b009f718d29416190a11873ac3a67fc80e8b1cad5298be25a0e74ed149e276814b0b078be66588c04b111f2b5</field>
+        </record>
+        <record id="vta_brand_venirauto" model="vta.vehicle.brand">
+            <field name="name">VENIRAUTO</field>
+            <field name="token">bbd41e487972fdc39d5e4f1f5aa1220952e63ac69aaa2dc6f7b99ff3efca0afb05bd04c8b266cae9d08a3b44056b3d74</field>
+        </record>
+        <record id="vta_brand_vensun" model="vta.vehicle.brand">
+            <field name="name">VENSUN</field>
+            <field name="token">192be20f9450f42539feb1b412aece52d90a0f04b3d10a765189e54655e1a400f81dad2f4b2c485fe3dafb04fb8c2887</field>
+        </record>
+        <record id="vta_brand_vento" model="vta.vehicle.brand">
+            <field name="name">VENTO</field>
+            <field name="token">cd2e95f1cce8a1656db0ec2f3b276a62594657e58512766bff2ea51df6b790c5b5687e33e71984f2e2b54454517853a3</field>
+        </record>
+        <record id="vta_brand_verucci" model="vta.vehicle.brand">
+            <field name="name">VERUCCI</field>
+            <field name="token">84659b8ac2b0bb5c7f17eb6fb3bd9679f4907645d4e113de8e28ba182815c18f6217ff166ef7e691e34fb5dd9fb291e3</field>
+        </record>
+        <record id="vta_brand_vespa" model="vta.vehicle.brand">
+            <field name="name">VESPA</field>
+            <field name="token">f4ddca193e56846f44d165763d3775e7b7084bb5d31d0fe7432959172c1a30574880abfc81517eab74ab6fec74adebe2</field>
+        </record>
+        <record id="vta_brand_volkswagen" model="vta.vehicle.brand">
+            <field name="name">VOLKSWAGEN</field>
+            <field name="token">b724c72abf5804a17c37bc17b44dc9d40598557cd5ccb4e728f6e7cbb3f7769b3031cc96b6f09f0f661dd0671ab07fcb</field>
+        </record>
+        <record id="vta_brand_voltrailer" model="vta.vehicle.brand">
+            <field name="name">VOLTRAILER</field>
+            <field name="token">ab68ae4b98431366747f9427f7f1a960d4c6c1575847c3717fc73287b07f0fca67266f961f5a4bdfbb7509921dbccabd</field>
+        </record>
+        <record id="vta_brand_volvo" model="vta.vehicle.brand">
+            <field name="name">VOLVO</field>
+            <field name="token">0d1bfd3167ffc3351ab6e50cd6ffa4b533812813ddd848fcd2627e7aa3acdc4d0f3aa842a74335c2baf8f7f6bb2bdd1f</field>
+        </record>
+        <record id="vta_brand_vstars" model="vta.vehicle.brand">
+            <field name="name">VSTARS</field>
+            <field name="token">e67060aec4b74551827cf0e700dac68dbd3b8edd6838fcceb9de29c32af7ca4dbc6521cfcecc509e80505e9e31ceb8d9</field>
+        </record>
+        <record id="vta_brand_wangye" model="vta.vehicle.brand">
+            <field name="name">WANGYE</field>
+            <field name="token">cb3f2a0a8bfe8dc55f32db6effca4c9f9e85f3e258bd4d80a380c1218ab8dd6d520836665cee11deda2d8672c69b46f7</field>
+        </record>
+        <record id="vta_brand_white" model="vta.vehicle.brand">
+            <field name="name">WHITE</field>
+            <field name="token">062354b2a1920632d48c5ddbba32f0ac8521c3764ae9ec3d95e9f9be001188d6894278761e99f7134b5077150a9bc95d</field>
+        </record>
+        <record id="vta_brand_willys" model="vta.vehicle.brand">
+            <field name="name">WILLYS</field>
+            <field name="token">5e329cc4ec792378af731ac1259efcd5092103645cccc777a290a92c5b25b95fc1d8ff13ec35ab4b39200304b56a90b1</field>
+        </record>
+        <record id="vta_brand_yagusa" model="vta.vehicle.brand">
+            <field name="name">YAGUSA</field>
+            <field name="token">7f83b28ec42643dec0556a3722a97ed15042824762ec44cf49caa16881b54089fc0b1e0843a3798caa3128da0cebebf6</field>
+        </record>
+        <record id="vta_brand_yamaha" model="vta.vehicle.brand">
+            <field name="name">YAMAHA</field>
+            <field name="token">d2fec18356af21f1df58e3ddff885317905f890083a655e9eca3454490910db856ca655d7221b5f4961558938ee2659d</field>
+        </record>
+        <record id="vta_brand_yamati" model="vta.vehicle.brand">
+            <field name="name">YAMATI</field>
+            <field name="token">564116e83bc3cebb830e2c5b9b1d82724f45739e09baf3cb19e969069251cc949f45bbb62d24339dbcdcbb5c3cc6f4a7</field>
+        </record>
+        <record id="vta_brand_yamazaki" model="vta.vehicle.brand">
+            <field name="name">YAMAZAKI</field>
+            <field name="token">e1154c10e242adfcc89ed77c4f3fd7c21188926736c9e3ba056faeb7af3a0374ac66d3136c1099ad76d83eac7b102284</field>
+        </record>
+        <record id="vta_brand_yasuki" model="vta.vehicle.brand">
+            <field name="name">YASUKI</field>
+            <field name="token">421f9d65752435e1f421eb88b988f9be2c5aa7232b82a1412127876f906a4abfd098f04abe4b064c7ab7c2d755a4af75</field>
+        </record>
+        <record id="vta_brand_yingang" model="vta.vehicle.brand">
+            <field name="name">YINGANG</field>
+            <field name="token">c87225cbab2b91bb8b35af384317c065648c028b830d8cf22f9b4ea97d037192384e0393880b1b68a7b4dafddc223337</field>
+        </record>
+        <record id="vta_brand_yuexin" model="vta.vehicle.brand">
+            <field name="name">YUEXIN</field>
+            <field name="token">dd778eedb70cb1461c70881a41c6b6de3f13709aca3cacc11bdb7262987381cb6af8cc12b1bfcc429c6eb75adcca6097</field>
+        </record>
+        <record id="vta_brand_yutong_bus" model="vta.vehicle.brand">
+            <field name="name">YUTONG BUS</field>
+            <field name="token">71088fd3da919127b5046c52cff3221ae5a7c2fdbbdb2ed46aaad928c78f9e3c3075f3280606843f6fee885e3dcc071a</field>
+        </record>
+        <record id="vta_brand_zhongneng" model="vta.vehicle.brand">
+            <field name="name">ZHONGNENG</field>
+            <field name="token">c82af19cdae445b623e2192ece831ea6ecc19485ea681271abbced9acbecd58e714913b59245180ce1d5f353beba596d</field>
+        </record>
+        <record id="vta_brand_zhongxing" model="vta.vehicle.brand">
+            <field name="name">ZHONGXING</field>
+            <field name="token">6b4b8428c29fff777e94f8e5c99e3ef7a8893f51236967995aaaeadec6b7108d95a053d4447976814aa22b156f5bd666</field>
+        </record>
+        <record id="vta_brand_zongshen" model="vta.vehicle.brand">
+            <field name="name">ZONGSHEN</field>
+            <field name="token">e951380fdd21a120d32cf81d02ee64281661e9be37f67b5885c8a4b07d7f4537d06c6d97a8a5c62d445fe6ee95aa4b8a</field>
+        </record>
+        <record id="vta_brand_zotye" model="vta.vehicle.brand">
+            <field name="name">ZOTYE</field>
+            <field name="token">053b983d4bcc2d8ff28c3c64ae03db8ec157c00502020b58854557e63974b5a11cddf3eda0f035eef2f7daf2d9469e60</field>
+        </record>
+        <record id="vta_brand_zxmco" model="vta.vehicle.brand">
+            <field name="name">ZXMCO</field>
+            <field name="token">ea2ee3434c2520d27cb703cb241179eb75f6a843762ff73a0ecf78d7ed91d43d008587c391e06b38437bd49591afda02</field>
+        </record>
+    </data>
+</odoo>

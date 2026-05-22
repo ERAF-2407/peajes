@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_partner_form_view">
+            <field name="name">vta.partner.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form" />
+            <field name="arch" type="xml">
+                <field name="name" position="replace">
+                    <field name="name" placeholder="Name" attrs="{'required': [('type', '=', 'contact')]}" style="margin:2px 5px 0 5px" />
+                    <span attrs="{'invisible': [('company_type', '!=', 'person')]}">
+                        <field name="last_name" placeholder="Last Name" attrs="{'required': [('type', '=', 'contact'), ('id', '&gt;', 2)]}" style="margin:2px 5px 0 5px" />
+                        <span class="oe_read_only">(</span><field name="identification" placeholder="99999999" style="margin:2px 0 0 5px" /><span class="oe_read_only">) </span>
+                    </span>
+                </field>
+
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="readonly_token" invisible="1"/>
+                    <!-- <field name="token" groups="base.group_no_one" attrs="{'readonly': [('readonly_token', '=', True)]}" /> -->
+                </xpath>
+
+                <xpath expr="//field[@name='vat']" position="attributes">
+                    <attribute name="string">RIF</attribute>
+                </xpath>
+                <xpath expr="//span[hasclass('o_vat_label')]" position="replace">
+                    <span class="o_vat_label">RIF</span>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="base_vat.view_partner_form">
+            <field name="active" eval="False" />
+        </record>
+    </data>
+</odoo>

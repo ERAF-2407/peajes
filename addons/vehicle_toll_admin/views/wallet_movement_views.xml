@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_wallet_movement_form_view">
+            <field name="name">vta.wallet.movement.form.view</field>
+            <field name="model">vta.wallet.movement</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group> 
+                            <group string="Payment">
+                                <field name="reference" />
+                                <field name="payment_date" />
+                                <field name="amount" />
+                                <field name="balance" />
+                                <field name="recharge_phone" attr="{'invisible': [('type', '!=', 'recharge')]}" />
+                                <field name="recharge_id" attr="{'invisible': [('type', '!=', 'recharge')]}" />
+                                <field name="order_id" attr="{'invisible': [('order_id', '=', False)]" />
+                            </group>
+                                
+                            <group string="User Info">
+                                <field name="user_id" />
+                                <field name="wallet_id" attr="{'invisible': [('wallet_id', '=', False)]}" string="Billetera Digital" />
+                                <field name="wallet_prepaid_id" attr="{'invisible': [('wallet_prepaid_id', '=', False)]}" string="Billetera Prepagada" />
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree definition -->
+        <record model="ir.ui.view" id="vta_wallet_movement_tree_view">
+            <field name="name">vta.wallet.movement.tree.view</field>
+            <field name="model">vta.wallet.movement</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" delete="0" decoration-danger="amount &lt; 0" decoration-success="amount &gt; 0" default_order='payment_date desc, create_date desc'>
+                    <field name="user_id" invisible="context.get('prepaid')" />
+                    <field name="type" />
+                    <field name="amount" />
+                    <field name="balance" />
+                    <field name="reference" />
+                    <field name="payment_date" />
+                    <field name="create_date" string="Movement date" />
+                    <field name="document" />
+                    <field name="company_id" string="Peaje" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- View search definition-->
+        <record id="vta_wallet_movement_view_search" model="ir.ui.view">
+            <field name="name">vta.wallet.movement.view.search</field>
+            <field name="model">vta.wallet.movement</field>
+            <field name="arch" type="xml">
+                <search string="View search Movement">
+                    <field name="wallet_id" invisible="context.get('prepaid')" />
+                    <field name="phone" />
+                    <field name="recharge_phone" />
+                    <field name="reference" />
+                    <field name="payment_date" />
+                    <field name="document" />
+                    <field name="company_id" />
+                    <filter name="wallet_id" string="Billetera Prepagada" context="{'group_by': 'wallet_id'}" invisible="context.get('prepaid')" />
+                    <filter name="payment_date" string="Payment Date" context="{'group_by': 'payment_date'}" />
+                    <filter name="type" string="Type" context="{'group_by': 'type'}" />
+                </search>
+            </field>
+        </record>
+
+        <record id="vta_wallet_movement_act_window" model="ir.actions.act_window">
+            <field name="name">Movimientos</field>
+            <field name="res_model">vta.wallet.movement</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('wallet_type', '=', 'digital')]</field>
+            <field name="context">{'digital': True}</field>
+        </record>
+
+        <record id="vta_wallet_movement_prepaid_act_window" model="ir.actions.act_window">
+            <field name="name">Movimientos</field>
+            <field name="res_model">vta.wallet.movement</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('wallet_type', '=', 'prepaid')]</field>
+            <field name="context">{'prepaid': True}</field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <record id="view_vta_turn_report_wizard" model="ir.ui.view">
+            <field name="name">vta.turn.report.wizard.form</field>
+            <field name="model">vta.turn.report.wizard</field>
+            <field name="inherit_id" ref="vehicle_toll_admin.vta_base_report_wizard" />
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='filter_dates']" position="replace" />
+                <xpath expr="//div[@name='div_filter_dates']" position="replace">
+                    <group>
+                        <field name="date_from" required="1"/>
+                        <field name="turn_ids" required="1" widget="many2many_tags" domain="['|', ('check_in', '!=', 0), ('check_out', '!=', 0)]" />
+                    </group>
+                    <field name="detailed" class="oe_inline" nolabel="1" />
+                    <label for="detailed" string="¿Imprimir en formato detallado?" />
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_vta_turn_report_wizard_act_window" model="ir.actions.act_window">
+            <field name="name">Reporte de Cierre por Turnos</field>
+            <field name="res_model">vta.turn.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_vta_turn_report_wizard" />
+        </record> 
+    </data>
+</odoo>

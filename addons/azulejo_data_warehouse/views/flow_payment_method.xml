@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="flow_payment_method_view_tree" model="ir.ui.view">
+            <field name="name">flow_payment_method_view_tree</field>
+            <field name="model">flow.payment.method</field>
+            <field name="arch" type="xml">
+                <tree string="">
+                    <field name="state" />
+                    <field name="day" />   
+                    <field name="warehouse_toll_id" />    
+                    <field name="payment_method_id" />      
+                    <field name="qty" /> 
+                    <field name="amount" /> 
+                    <field name="amount_digital" />   
+                    <field name="amount_prepaid" />  
+                    <field name="amount_exonerated" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="flow_payment_method_view_form" model="ir.ui.view">
+            <field name="name">flow_payment_method.view.form</field>
+            <field name="model">flow.payment.method</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="state" />
+                            <field name="day" />   
+                            <field name="warehouse_toll_id" />    
+                            <field name="payment_method_id" />      
+                            <field name="qty" /> 
+                            <field name="amount" />  
+                            <field name="amount_digital" />   
+                            <field name="amount_prepaid" />  
+                            <field name="amount_exonerated" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="flow_payment_method_action" model="ir.actions.act_window">
+            <field name="name">flow_payment_method</field>
+            <field name="res_model">flow.payment.method</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+            id="flow_payment_method_menu"
+            name="Flujo Metodos de pago"
+            sequence="15"
+            action="flow_payment_method_action"
+            parent="daily_collections_action_root"
+        />
+
+
+    </data>
+</odoo>

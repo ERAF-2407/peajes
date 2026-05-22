@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- View Form definition -->
+        <record model="ir.ui.view" id="vta_recharge_prepaid_tree_view">
+            <field name="name">vta.recharge.prepaid.tree.view</field>
+            <field name="model">vta.wallet.prepaid.recharge</field>
+            <field name="arch" type="xml">
+                <tree string="Recargas" default_order="date desc, create_date desc" decoration-success="state == 'confirmed'" decoration-muted="state == 'draft'" decoration-danger="state == 'cancelled'">
+                   <field name="date" string="Fecha"/>
+                   <field name="reference" string="Referencia"/>
+                   <field name="amount" string="Monto"/>
+                   <field name="state" string="Estatus"/>
+                   <field name="user_conciliator" string="Conciliador"/>
+                   <field name="recharge_method_id" string="Método"/>
+                   <field name="company_id" />
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="vta_wallet_prepaid_form_views">
+            <field name="name">vta.recharge.prepaid.form.view</field>
+            <field name="model">vta.wallet.prepaid.recharge</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_confirm" type="object" class="oe_highlight" string="Conciliar" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <button name="action_cancel" type="object" class="btn btn-danger" string="Cancelar" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,canceled" colors='{"canceled":"red","confirmed":"blue"}'/>
+                    </header>
+                    <sheet>
+                        <h1 class="oe_title">
+                            <field name="correlative" class="oe_inline"/>
+                        </h1>
+                        <group>
+                            <group string="Informacion de Recarga">
+                                <field name="wallet_prepaid_id" string="Billetera Prepagada" required="1" attrs="{'readonly': [('state', '=', 'confirmed')]}" />
+                                <field name="user_conciliator" string="Conciliador" readonly="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="company_id" readonly="1" />
+                            </group>
+                            <group string="Datos del Pago">
+                                <field name="date" string="Fecha" required="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="reference" string="Referencia" required="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="recharge_method_id" string="Método de Recarga" required="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="amount" string="Monto" required="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="vta_recharge_prepaid_act_window" model="ir.actions.act_window">
+            <field name="name">Wallets Prepaid</field>
+            <field name="res_model">vta.wallet.prepaid.recharge</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+       
+    </data>
+</odoo>

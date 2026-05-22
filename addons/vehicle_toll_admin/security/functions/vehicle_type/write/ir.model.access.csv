@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vta_vehicle_type_vta_group_write_vehicle_type,vta.vehicle.type,model_vta_vehicle_type,vehicle_toll_admin.vta_group_write_vehicle_type,0,1,0,0

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="pos_ticket_mail_template" model="mail.template">
+            <field name="name">Ticket Azulejo Instance</field>
+            <field name="model_id" ref="vehicle_toll_admin.model_pos_order"/>
+            <field name="email_from">${object.user_id.company_id.email|safe}</field>
+            <field name="email_to">${object.partner_id.email}</field>
+            <field name="subject">Cobro Peaje</field>
+            <field name="body_html">
+                <![CDATA[
+                    <div>
+                        <strong>${object.user_id.name}, </strong>
+                        <br /><br />
+                        <p>Le informamos que su recibo de pago ya se encuentra disponible.</p>
+                    </div>
+                ]]>    
+            </field>
+        </record>
+    
+    </data>
+
+</odoo>

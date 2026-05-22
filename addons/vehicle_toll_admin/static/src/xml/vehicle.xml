@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <!-- Boton para abrir modal y editar informacion del vehiculo -->
+    <t t-name="vehicle_toll_admin.vehicle_info_edit_button">
+        <button type="button" t-att-class="'btn btn-default col-index-catch call-modal ' + (extra_class or '')" data-modal="vehicle_add" t-att-data-url="'/vehicle/wizard/open/details/' + vehicle_id" t-att-data-guard-catched="vehicle_id">
+            <i class="fa fa-edit" />
+        </button>
+    </t>
+
+    <t t-name="vehicle_toll_admin.vehicle_delete_button">
+        <button type="button" id="btn-trash" t-att-class="'btn btn-danger col-index-catch call-modal ' + (extra_class or '')" data-modal="vehicle_delete_confirm" t-att-data-url="'/vehicle/wizard/open/delete/confirm/' + vehicle_id" t-att-data-guard-catched="vehicle_id">
+            <i class="fa fa-trash" />
+        </button>
+    </t>
+
+    <t t-name="vehicle_toll_admin.vehicle_actions">
+        <t t-call="vehicle_toll_admin.vehicle_info_edit_button" />
+        <t t-call="vehicle_toll_admin.vehicle_delete_button" />
+    </t>
+
+    <t t-name="vehicle_toll_admin.vehicle_image">
+        <img width="60px" height="60px" t-att-src="img_datas ? 'data:image/jpg;base64,' + img_datas : '/web/static/src/img/placeholder.png'" />
+    </t>
+
+    <!-- información de los vehiculos -->
+    <t t-name="vehicle_toll_admin.vehicle_info">
+        <div class="card text-white" id="card-vehicles">
+            <div class="card-header header-gradient">
+                <h5 class="card-title text-center"></h5>
+            </div>
+            <div class="card-body">
+                <t t-if="completed">
+                    <table class="table table-striped table-hover" style="border:hidden; font-size:12px;" data-table_id='table.vehicle'>
+                        <thead>
+                            <tr class="text-white" style="background-color: #fbfbfb;">
+                                <th style="width:8%; max-width:120px;">Image</th>
+                                <th style="width:6%; max-width:120px;">Plate</th>
+                                <th style="width:11%;">Brand</th>
+                                <th style="width:13%;">Model</th>
+                                <th style="">Vehicle</th>
+                                <th style="width:10%;">Type</th>
+                                <th style="width:15%;">Use</th>
+                                <th style="width:4%; min-width:100px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="data" t-as="vehicle">
+                                <t t-set="vehicle_id" t-value="vehicle['id']" />
+                                <tr t-att-for="vehicle_id">
+                                    <td>
+                                        <t t-set="img_datas" t-value="vehicle['img_datas']" />
+                                        <t t-call="vehicle_toll_admin.vehicle_image" />
+                                    </td>
+                                    <td><t t-esc="vehicle['plate']" /></td>
+                                    <td><t t-esc="vehicle['brand_id'][1]" /></td>
+                                    <td><t t-esc="vehicle['model']" /></td>
+                                    <td><t t-esc="vehicle['product_id'][1]" /></td>
+                                    <td><t t-esc="vehicle['vehicle_type_id'][1]" /></td>
+                                    <td><t t-esc="vehicle['vehicle_use']" /></td>
+                                    <td>
+                                        <t t-call="vehicle_toll_admin.vehicle_actions" />
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-else="">
+                    <div class="row">
+                        <p class="col-6"><i class="fa fa-warning" /> You need complete your profile before add your vehicles</p>
+                    </div>
+                </t>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex flex-row-reverse">
+                    <button t-if="completed" class="btn az-dark-medium call-modal" data-modal="vehicle_add" data-url="/vehicle/wizard/open">
+                        Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- <t t-name="vehicle_toll_admin.product_selection">
+        <label class="col-lg-3 col-md-3 col-form-label" for="product_id" style="padding-left: 60px;">Vehicle</label>
+        <div class="col-lg-7 col-md-7">
+            <t t-if="!product_id">
+                <select id="product_id" name="product_id" class="form-control" style="max-height: 34px" required="1" data-special-type="int">
+                    <t t-set="hide_product" t-value="0" />
+                    <t t-if="product_id">
+                        <option t-att-value="product_id[0]"><t t-esc="product_id[1]" /></option>
+                        <t t-set="hide_product" t-value="product_id[0]" />
+                    </t>
+                    <option value="">-Select-</option>
+                    <t t-foreach="products" t-as="product">
+                        <t t-if="hide_product != product['id']">
+                            <option t-att-value="product['id']"><t t-esc="product['name']" /></option> 
+                        </t>
+                    </t>
+                </select>
+            </t>
+            <t t-else="">
+                <label class="form-control disable" id="product_id" style="max-height: 34px; margin-bottom:0"><t t-esc="product_id[1]" /></label>
+            </t>
+            <span class="underline bg-primary" for="product_id"></span>
+        </div>        
+    </t> -->
+    
+    <!-- Add vehicle modal -->
+    <t t-name="vehicle_toll_admin.modal_vehicle_add">
+        <t t-set="modal_id">modal_add</t>
+        <t t-set="title">Add Vehicle</t>
+        <t t-set="form_attrs" t-value="{
+           'action': action,
+           'model': 'vta.vehicle',
+           'success_page': success_page,
+           'enctype': 'multipart/form-data',
+           'method': 'POST'
+        }" />
+
+        <t t-set="body">
+            <input type="hidden" id="photo_max_size" t-att-value="max_size" />
+
+            <div class="row text-left mb-3">
+                <div class="col-10 offset-1">
+                    <strong t-if="!id" class="text-muted">
+                        All information is required except the photo of the vehicle. <br/>
+                        Please note that the information on the plate cannot be modified nor can the associated product be modified once the registration has been created.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <label class="col-lg-3 col-md-3 col-form-label" for="plate" style="padding-left: 60px;">Plate</label>
+                <div class="col-lg-7 col-md-7">
+                    <t t-if="readonly_plate">
+                        <label class="form-control disable" id="plate" style="max-height: 34px; margin-bottom:0"><t t-esc="plate" /></label>
+                    </t>
+                    <t t-else="">
+                        <input type="text" id="plate" name="plate" t-att-value="plate" class="form-control" style="max-height: 34px" required="" />
+                    </t>
+                    <span class="underline bg-primary" for="plate"></span>
+                </div>
+            </div>
+            
+            <!-- <div class="row form-group" id='category_div'> -->
+            <div class="row form-group">
+                <label class="col-lg-3 col-md-3 col-form-label" for="product_id" style="padding-left: 60px;">Vehicle</label>
+                <div class="col-lg-7 col-md-7">
+                    <t t-if="!product_id">
+                        <select id="product_id" name="product_id" class="form-control" style="max-height: 34px" required="1" data-special-type="int">
+                            <t t-set="hide_product" t-value="0" />
+                            <t t-if="product_id">
+                                <!-- Si esta habilitado el valor -->
+                                <option t-att-value="product_id[0]"><t t-esc="product_id[1]" /></option>
+                                <t t-set="hide_product" t-value="product_id[0]" />
+                            </t>
+                            <option value="">--Select--</option>
+                            <t t-foreach="products" t-as="product">
+                                <t t-if="hide_product != product['id']">
+                                    <option t-att-value="product['id']"><t t-esc="product['name']" /></option> 
+                                </t>
+                            </t>
+                        </select>
+                    </t>
+                    <t t-else="">
+                        <label class="form-control disable" id="product_id" style="max-height: 34px; margin-bottom:0"><t t-esc="product_id[1]" /></label>
+                    </t>
+                    <span class="underline bg-primary" for="product_id"></span>
+                </div> 
+<!--                 
+                <label class="col-lg-3 col-md-3 col-form-label" for="vehicle_type_id" style="padding-left: 60px;">Category</label>
+                <div class="col-lg-7 col-md-7">
+                    <t t-if="!vehicle_type_id">
+                        <select id="vehicle_type_id" name="vehicle_type_id" class="form-control" style="max-height: 34px" required="1" data-special-type="int">
+                            <t t-set="hide_type" t-value="0" />
+                            <t t-if="vehicle_type_id">
+                                <!- Si esta habilitado el valor ->
+                                <option t-att-value="vehicle_type_id[0]"><t t-esc="vehicle_type_id[1]" /></option>
+                                <t t-set="hide_type" t-value="vehicle_type_id[0]" />
+                            </t>
+                            <option value="">-Select-</option>
+                            <t t-foreach="types" t-as="ttype">
+                                <t t-if="hide_type != ttype['id']">
+                                    <option t-att-value="ttype['id']"><t t-esc="ttype['name']" /></option> 
+                                </t>
+                            </t>
+                        </select>
+                        <span class="underline bg-primary" for="vehicle_type_id"></span>
+                    </t>
+                    <t t-else="">
+                        <label class="form-control disable" id="vehicle_type_id_label" style="max-height: 34px; margin-bottom:0"><t t-esc="vehicle_type_id[1]" /></label>
+                        <span class="underline bg-primary" for="vehicle_type_id_label"></span>
+                    </t>
+                </div> -->
+            </div>
+
+            <!-- <div class="row form-group" id='products_div'></div> -->
+
+            <div class="row form-group">
+                <label class="col-lg-3 col-md-3 col-form-label" for="brand_id" style="padding-left: 60px;">Brand</label>
+                <div class="col-lg-7 col-md-7">
+                    <select id="brand_id" name="brand_id" class="form-control" style="max-height: 34px" required="1" data-special-type="int">
+                        <t t-set="hide_brand" t-value="0" />
+                        <t t-if="brand_id">
+                            <!-- Si esta habilitado el valor -->
+                            <option t-att-value="brand_id[0]"><t t-esc="brand_id[1]" /></option>
+                            <t t-set="hide_brand" t-value="brand_id[0]" />
+                        </t>
+                        <option value="">--Select--</option>
+                        <t t-foreach="brands" t-as="brand">
+                            <t t-if="hide_brand != brand['id']">
+                                <option t-att-value="brand['id']"><t t-esc="brand['name']" /></option> 
+                            </t>
+                        </t>
+                    </select>
+                    <span class="underline bg-primary" for="brand_id"></span>
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <label class="col-lg-3 col-md-3 col-form-label" for="model" style="padding-left: 60px;">Model</label>
+                <div class="col-lg-7 col-md-7">
+                    <input id="model" name="model" t-att-value="model" type="text" class="form-control" style="max-height: 34px" required="1" />
+                    <span class="underline bg-primary" for="model"></span>
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <label class="col-lg-3 col-md-3 col-form-label" for="color" style="padding-left: 60px;">Color</label>
+                <div class="col-lg-7 col-md-7">
+                    <select id="color" name="color" class="form-control" style="max-height: 34px" required="1">
+                        <t t-set="hide_color" t-value="''" />
+                        <t t-if="color">
+                            <!-- Si esta habilitado el valor -->
+                            <option t-att-value="color[0]"><t t-esc="color[1]" /></option>
+                            <t t-set="hide_color" t-value="color[0]" />
+                        </t>
+                        <option value="">--Select--</option>
+                        <t t-foreach="colors" t-as="color">
+                            <t t-if="hide_color != color[0]">
+                                <option t-att-value="color[0]"><t t-esc="color[1]" /></option>
+                            </t>
+                        </t>
+                    </select>
+                    <span class="underline bg-primary" for="color"></span>
+                </div>
+            </div> 
+
+            <hr class="col-7"/>
+            <!-- Vehicle Use & Vehicle Image -->
+            <div class="row pt-10" style="display:flex; justify-content: space-between;">
+                <div class="radios" style="margin-top:15px;">
+                    <t t-set="index" t-value="0" />
+                    <t t-foreach="uses" t-as="use">
+                        <t t-if="vehicle_use">
+                            <t t-set="checked_radio" t-value="vehicle_use[0] == use[0]" />
+                        </t>
+                        <t t-else="">
+                            <t t-set="checked_radio" t-value="index == 0" />
+                        </t>
+
+                        <div class="form-check col-12" style="border-top-color:primary; padding-left:80px; margin-bottom:10px;">
+                            <input name="vehicle_use" 
+                                t-att-data-selection-key="use[0]" 
+                                class="form-check-input" 
+                                type="radio" 
+                                t-att-checked="checked_radio"  
+                                required="1"/>
+                            
+                            <label class="form-check-label">
+                                <t t-esc="use[1]" />
+                            </label>
+                        </div>
+                        <t t-set="index" t-value="index + 1" />
+                    </t>
+                </div>
+
+                <!-- Add image Vehicle -->
+                <div class="row form-group" style="margin-right: 120px;">
+                    <label class="col-lg-3 col-md-3 col-form-label" for="Attachments"></label>
+                    <div class="col-lg-7 col-md-7">
+                        <input id="attachment" 
+                            name="attachment" 
+                            accept="image/*" 
+                            t-att-value="attachment" 
+                            type="file" 
+                            style="max-height: 34px; margin-top: 5px; display:none;"/>
+
+                        <!-- Image Content -->
+                        <div class="image-content" style="display:flex; wrap: 10px; width: 150px; height:150px;">
+                            <div class="img-info" style="display:flex; flex-direction:column; text-align:center; height:150px;">
+                                <img id="preview_img" 
+                                width="150px"
+                                style="border-radius: 3px; border: 1px solid gray; height:150px;" 
+                                t-att-src="img_datas ? 'data:image/jpg;base64,' + img_datas : '/web/static/src/img/placeholder.png'" 
+                                t-att-data-img_default="img_name == 'placeholder.png' ? '1': '0'"
+                                data-img_default_path="/web/static/src/img/placeholder.png"
+                                />                                
+                                <label> </label>                            
+                            </div>
+                            
+                            <!-- Buttons  -->
+                            <div class="buttons-img" style="width:150px; position:absolute; justify-content: space-between; background-color: rgba(138, 43, 226, .4); display:none; ">
+                                <label id="edit_img" width="10px" class="btn btn-default" style="width:30px; height:30px; margin: 5px; border:1px solid gray; background-color:white; align-items:center; display:flex; justify-content:center;" for="attachment">
+                                    <i class="fa fa-edit" />
+                                </label>
+
+                                <button width="10px" id="del_img" type="button" class="btn btn-danger col-index-catch" style="margin: 5px; width:30px; height:30px; align-items:center; display:flex; justify-content:center; background-color: #005280;border-color: #005280;">
+                                    <i class="fa fa-trash" />
+                                </button>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-10 offset-1">
+                    <input type="checkbox" id="im_sure" /> <strong class="ml-2">I confirm that the indicated information is correct.</strong>
+                </div>
+            </div>
+        </t>
+
+        <!-- footer Confirm string : default Confirm -->
+        <t t-set="confirm">Confirm</t>
+        <t t-set="confirm_disabled" t-value="true" />
+        
+        <t t-call="vehicle_toll_admin.modal_util_base" />        
+    </t>
+    
+    <!-- Modal confirm para eliminar elemento -->
+    <t t-name="vehicle_toll_admin.modal_vehicle_delete_confirm">
+        <t t-set="modal_id">modal_delete</t>
+        <t t-set="title">Confirm</t>
+
+        <t t-set="form_attrs" t-value="{
+            'action': '/vehicle/wizard/open/delete/confirm/' + id,
+            'model': 'vta.vehicle',
+            'success_page': success_page,
+        }"/>
+
+        <t t-set="body">
+            <div class="row form-group">
+                <div class="col-lg-12 col-md-12" style="padding-left: 60px;">
+                    <p class="">Confirm that you want delete vehicle with the plate <strong><t t-esc="plate" /> </strong>?.</p>
+                    <p class="text-danger">Note: This action not be reversed.</p>
+                </div>
+            </div>
+        </t>
+
+        <t t-call="vehicle_toll_admin.modal_util_base" />
+    </t>
+
+</templates>
